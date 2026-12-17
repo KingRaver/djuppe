@@ -1560,37 +1560,51 @@ a {
   aspect-ratio: 4 / 3;
 }
 
-/* Observation Tower only. The title wraps to two lines, leaving a notch to the
-   right of "TOWER" and under "OBSERVATION". On wider screens the inset sits in
-   that notch, so the letters frame it on two sides: its bottom edge rests on
-   TOWER's baseline and its right edge meets the end of OBSERVATION. The
-   multipliers are the display face's measurements in em (the title's fluid
-   font size): OBSERVATION is 3.69em wide, the baseline sits 0.0275em above
-   the title box's bottom, and one line is 0.82em tall. */
+/* Observation Tower only. The title drops a little below the "Works register"
+   link, and the header photo sits flush with the page's right edge at 2.4 times
+   the title's fluid font size (588px at 1440px wide). From 561px up the photo is
+   pulled up beside "TOWER", 100px under "OBSERVATION", so there is little empty
+   space above it. The em multipliers are the display face's measurements:
+   OBSERVATION's baseline sits 0.793em below the title box's top, a line is
+   0.82em, and TOWER's baseline sits 0.0275em above the box's bottom. Narrower
+   screens keep the photo under the title, 12px below TOWER's baseline. */
 .project-page[data-project="observation-tower"] .project-page-title-row {
   --title-size: clamp(6rem, 17vw, 18rem);
   position: relative;
+  padding-top: calc(var(--title-size) * 0.3);
+  row-gap: 0;
 }
 
 .project-page[data-project="observation-tower"] .project-page-title-media {
-  /* Narrow screens: no room to nest, so the inset stays under the title with
-     its right edge on the end of "OBSERVATION". */
-  width: clamp(210px, 33vw, 480px);
-  margin-left: max(0px, calc(var(--title-size) * 3.69 - clamp(210px, 33vw, 480px)));
+  width: max(210px, calc(var(--title-size) * 2.4));
+  margin: calc(12px - var(--title-size) * 0.0275) 0 0.5rem auto;
 }
 
-@media (min-width: 901px) {
+@media (min-width: 561px) {
+  .project-page[data-project="observation-tower"] .project-page-title-row {
+    /* The photo hangs below the title box; reserve that space. */
+    margin-bottom: calc(var(--title-size) * 0.76 + 105px);
+  }
+
   .project-page[data-project="observation-tower"] .project-page-title-media {
     position: absolute;
-    left: calc(var(--title-size) * 2.58);
-    bottom: calc(var(--title-size) * 0.0275);
-    width: calc(var(--title-size) * 1.11);
+    right: 0;
+    top: calc(var(--title-size) * 1.101 + 97px);
+    width: calc(var(--title-size) * 2.4);
     margin: 0;
-    aspect-ratio: 3 / 2;
   }
 }
 
-/* Phones set the title in a different fluid size; keep the offset in step. */
+/* On narrow screens the header would stretch to the full screen height and push
+   the title to the bottom, leaving a wide empty band above it. Let it be as
+   tall as its content instead. */
+@media (max-width: 900px) {
+  .project-page[data-project="observation-tower"] .project-page-hero {
+    min-height: 0;
+  }
+}
+
+/* Phones set the title in a different fluid size; keep the offsets in step. */
 @media (max-width: 560px) {
   .project-page[data-project="observation-tower"] .project-page-title-row {
     --title-size: clamp(5rem, 25vw, 9rem);
