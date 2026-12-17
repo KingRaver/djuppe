@@ -94,13 +94,6 @@ export const projects: Project[] = [
         width: 1586,
         height: 1330,
       },
-      {
-        src: "/images/projects/observation-tower-05.webp",
-        alt: "The tower seen through reeds on the shore, silhouetted against clouds and reflected in the reservoir",
-        variant: "horizon",
-        width: 1536,
-        height: 2048,
-      },
     ],
   },
   {
