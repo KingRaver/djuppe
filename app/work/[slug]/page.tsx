@@ -2,23 +2,27 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/SiteFooter";
+import { FeaturedWork } from "@/components/sections/FeaturedWork";
 import { ProjectMedia } from "@/components/ui/ProjectMedia";
-import { getProject, projects } from "@/data/projects";
+import { getWork, projects, works } from "@/data/projects";
+import styles from "./page.module.css";
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return projects.map(({ slug }) => ({ slug }));
+  return works.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = getWork(slug);
   if (!project) return {};
 
   return {
     title: project.title,
-    description: `${project.description} ${project.type} by Djuppe, ${project.year}.`,
+    description: "year" in project
+      ? `${project.description} ${project.type} by Djuppe, ${project.year}.`
+      : project.description,
     alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
       title: `${project.title} — DJUPPE`,
@@ -30,8 +34,25 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = getWork(slug);
   if (!project) notFound();
+
+  if ("layout" in project) {
+    return (
+      <main id="main-content" className={styles.featuredPage}>
+        <div className="container-wide">
+          <Link className={`mono ${styles.back}`} href="/#works-register">
+            <span aria-hidden="true">↖</span> Works register
+          </Link>
+        </div>
+        <FeaturedWork work={project} detail />
+        <div className="project-page-footer">
+          <div className="container-wide"><SiteFooter /></div>
+        </div>
+      </main>
+    );
+  }
+
   const currentIndex = projects.findIndex((item) => item.slug === slug);
   const next = projects[(currentIndex + 1) % projects.length];
   const gallery = project.images.slice(2);

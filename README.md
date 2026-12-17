@@ -29,6 +29,8 @@ npm start
 
 ## Replacing project images
 
+For the photo-led entries in `featuredWorks`, the first photo is the lead. Add the source pixel width, height and alt text for every frame. The gallery preserves the saved aspect ratio and shows the optional `caption` below the photograph. Update the title and description in the same record.
+
 Place optimized files in `public/images/projects/` named `project-slug-01`, `-02`, and so on, then add `src: "/images/projects/project-slug-01.jpg"` to the matching image object in `data/projects.ts`. The existing `variant` stays as a procedural fallback and loading treatment. Use descriptive alt text that says what is visible, not “project image.”
 
 Order within a project's `images` array decides where each frame lands, so it is not a free list:

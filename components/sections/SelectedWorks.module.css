@@ -1,0 +1,12 @@
+.archive :global(.project-note) {
+  color: #4d5252;
+}
+
+.registerTitle {
+  scroll-margin-top: 96px;
+}
+
+.index a {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+}
