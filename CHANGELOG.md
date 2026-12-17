@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- **The Observation Tower header photo now lines up with the title.** The inset sits right-aligned beneath the title, its edge meeting the end of "OBSERVATION" at every viewport width from 320px up. Scoped to this page; Quinta Mira Rio's header is unchanged.
+
 ### Fixed
 
 - **A photograph that does not show the Observation Tower was removed from its gallery.** The shoreline frame (`observation-tower-05.webp`) showed a different object and had been attributed to the tower by mistake. The tower's gallery is back to its four confirmed photographs.

@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   };
 
   return (
-    <main id="main-content" className="project-page">
+    <main id="main-content" className="project-page" data-project={project.slug}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className="project-page-hero container-wide">
         <Link className="project-back mono" href="/#work">

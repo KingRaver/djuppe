@@ -1560,6 +1560,27 @@ a {
   aspect-ratio: 4 / 3;
 }
 
+/* Observation Tower only: the title wraps to two lines and the inset drops
+   beneath it. Push the inset right so its edge lines up with the end of
+   "OBSERVATION", the longer line. 3.69em is that word's measured width in
+   the display face, so the offset follows the title's fluid font size. */
+.project-page[data-project="observation-tower"] .project-page-title-row {
+  --title-size: clamp(6rem, 17vw, 18rem);
+  --inset-width: clamp(210px, 33vw, 480px);
+}
+
+.project-page[data-project="observation-tower"] .project-page-title-media {
+  width: var(--inset-width);
+  margin-left: max(0px, calc(var(--title-size) * 3.69 - var(--inset-width)));
+}
+
+/* Phones set the title in a different fluid size; keep the offset in step. */
+@media (max-width: 560px) {
+  .project-page[data-project="observation-tower"] .project-page-title-row {
+    --title-size: clamp(5rem, 25vw, 9rem);
+  }
+}
+
 .project-page-meta {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
