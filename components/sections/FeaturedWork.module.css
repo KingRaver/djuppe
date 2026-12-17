@@ -50,11 +50,23 @@
 }
 
 .title {
+  --title-size: clamp(4.35rem, 7.6vw, 8.6rem);
   max-width: 11ch;
-  font-size: clamp(4.35rem, 7.6vw, 8.6rem);
+  font-size: var(--title-size);
   line-height: 0.94;
   text-wrap: balance;
   overflow-wrap: anywhere;
+}
+
+.work[data-layout="landscape"] .intro {
+  container-type: inline-size;
+}
+
+.work[data-layout="landscape"] .title {
+  max-width: none;
+  /* Keep the longest word, SCULPTURE, within the text column. */
+  font-size: min(var(--title-size), 30cqi);
+  overflow-wrap: normal;
 }
 
 .description {
@@ -128,7 +140,7 @@
   }
 
   .title {
-    font-size: clamp(3.2rem, 8vw, 5.2rem);
+    --title-size: clamp(3.2rem, 8vw, 5.2rem);
   }
 }
 
@@ -158,8 +170,8 @@
   }
 
   .title {
+    --title-size: clamp(3.25rem, 13.6vw, 6rem);
     max-width: none;
-    font-size: clamp(3.25rem, 13.6vw, 6rem);
     text-wrap: wrap;
   }
 
