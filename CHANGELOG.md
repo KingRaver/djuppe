@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **The Observation Tower header photo now nests into the title.** From 901px up it sits in the corner to the right of "TOWER" and under "OBSERVATION": its bottom edge rests on TOWER's baseline and its right edge meets the end of OBSERVATION, so the letters frame it on two sides. Below 901px it stays under the title. Scoped to this page; Quinta Mira Rio's header is unchanged.
 - **The Observation Tower header photo now lines up with the title.** The inset sits right-aligned beneath the title, its edge meeting the end of "OBSERVATION" at every viewport width from 320px up. Scoped to this page; Quinta Mira Rio's header is unchanged.
 
 ### Fixed
