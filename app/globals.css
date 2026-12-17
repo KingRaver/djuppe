@@ -1560,18 +1560,34 @@ a {
   aspect-ratio: 4 / 3;
 }
 
-/* Observation Tower only: the title wraps to two lines and the inset drops
-   beneath it. Push the inset right so its edge lines up with the end of
-   "OBSERVATION", the longer line. 3.69em is that word's measured width in
-   the display face, so the offset follows the title's fluid font size. */
+/* Observation Tower only. The title wraps to two lines, leaving a notch to the
+   right of "TOWER" and under "OBSERVATION". On wider screens the inset sits in
+   that notch, so the letters frame it on two sides: its bottom edge rests on
+   TOWER's baseline and its right edge meets the end of OBSERVATION. The
+   multipliers are the display face's measurements in em (the title's fluid
+   font size): OBSERVATION is 3.69em wide, the baseline sits 0.0275em above
+   the title box's bottom, and one line is 0.82em tall. */
 .project-page[data-project="observation-tower"] .project-page-title-row {
   --title-size: clamp(6rem, 17vw, 18rem);
-  --inset-width: clamp(210px, 33vw, 480px);
+  position: relative;
 }
 
 .project-page[data-project="observation-tower"] .project-page-title-media {
-  width: var(--inset-width);
-  margin-left: max(0px, calc(var(--title-size) * 3.69 - var(--inset-width)));
+  /* Narrow screens: no room to nest, so the inset stays under the title with
+     its right edge on the end of "OBSERVATION". */
+  width: clamp(210px, 33vw, 480px);
+  margin-left: max(0px, calc(var(--title-size) * 3.69 - clamp(210px, 33vw, 480px)));
+}
+
+@media (min-width: 901px) {
+  .project-page[data-project="observation-tower"] .project-page-title-media {
+    position: absolute;
+    left: calc(var(--title-size) * 2.58);
+    bottom: calc(var(--title-size) * 0.0275);
+    width: calc(var(--title-size) * 1.11);
+    margin: 0;
+    aspect-ratio: 3 / 2;
+  }
 }
 
 /* Phones set the title in a different fluid size; keep the offset in step. */
