@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **The Observation Tower header was reworked.** The photo sits flush with the page's right edge at 588px wide (1440px screen), pulled up beside "TOWER" and 100px under "OBSERVATION" from 561px up, so there is little empty space above it; on phones it stays under the title, 12px below TOWER's baseline. The title now clears the "Works register" link instead of touching it, and on screens 900px wide or less the header is only as tall as its content, so the title no longer sits at the bottom of a tall screen under a wide empty band. Scoped to this page; Quinta Mira Rio's header is unchanged.
 - **The Observation Tower header photo now nests into the title.** From 901px up it sits in the corner to the right of "TOWER" and under "OBSERVATION": its bottom edge rests on TOWER's baseline and its right edge meets the end of OBSERVATION, so the letters frame it on two sides. Below 901px it stays under the title. Scoped to this page; Quinta Mira Rio's header is unchanged.
 - **The Observation Tower header photo now lines up with the title.** The inset sits right-aligned beneath the title, its edge meeting the end of "OBSERVATION" at every viewport width from 320px up. Scoped to this page; Quinta Mira Rio's header is unchanged.
 
