@@ -34,6 +34,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   if (!project) notFound();
   const currentIndex = projects.findIndex((item) => item.slug === slug);
   const next = projects[(currentIndex + 1) % projects.length];
+  const gallery = project.images.slice(2);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -92,17 +93,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </div>
       </section>
 
-      {/* images[1] runs as the inset next to the title, so the gallery picks
-          up from images[2]. A work with nothing left there has no detail
-          gallery; rendering the section empty would leave a grid's worth of
-          dead space. */}
-      {project.images.length > 2 && (
+      {gallery.length > 0 && (
         <section className="project-gallery container-wide" aria-label={`${project.title} details`}>
-          {project.images.slice(2).map((visual, index) => (
+          {gallery.map((visual, index) => (
             <ProjectMedia
               key={`${visual.variant}-${index}`}
               visual={visual}
-              sizes="(max-width: 560px) 100vw, 50vw"
+              sizes={index % 2 === 0 && index === gallery.length - 1
+                ? "100vw"
+                : "(max-width: 560px) 100vw, 50vw"}
               label={`DETAIL / ${String(index + 1).padStart(2, "0")}`}
             />
           ))}
