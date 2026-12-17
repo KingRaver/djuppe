@@ -94,6 +94,13 @@ export const projects: Project[] = [
         width: 1586,
         height: 1330,
       },
+      {
+        src: "/images/projects/observation-tower-05.webp",
+        alt: "The tower seen through reeds on the shore, silhouetted against clouds and reflected in the reservoir",
+        variant: "horizon",
+        width: 1536,
+        height: 2048,
+      },
     ],
   },
   {
@@ -126,6 +133,13 @@ export const projects: Project[] = [
         datumLabel: "TAGUS",
         width: 720,
         height: 385,
+      },
+      {
+        src: "/images/projects/quinta-mira-rio-03.webp",
+        alt: "A close view of the Quinta Mira Rio stage with projecting timber canopy slats, hanging speakers and the Tagus behind the deck",
+        variant: "horizon",
+        width: 2048,
+        height: 1536,
       },
     ],
   },

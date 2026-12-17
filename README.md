@@ -39,10 +39,12 @@ images[1]        small inset beside the title in the page header
 images.slice(2)  two-up detail gallery
 ```
 
+An unpaired final photograph is centered on its own row. Include its saved width and height so the row keeps the photograph's aspect ratio.
+
 Give every frame except the lead a `width`/`height` matching the saved file. That caps its display box under the source's own size so a lower-resolution photograph is never upscaled to fill a slot built for a larger one. **Leave them off the lead**: it runs full-bleed at `82svh`, and a cap there collapses it to a fraction of the viewport.
 
 `datum` draws a survey hairline at the frame's real horizon, as a fraction of the photograph's height. It is only accurate when the display box carries the photograph's own aspect ratio — which is what setting `width`/`height` does. On the uncapped lead the box is wider than most frames, so `object-fit: cover` crops the image vertically by an amount that changes with the viewport and a fixed fraction drifts off the horizon. Omit `datum` there unless the source is wider than the lead box at every size.
 
-Each `<ProjectMedia>` call site already passes a `sizes` value matching the slot that media occupies (full-bleed feature, narrow study column, paired grid, gallery half). If you change a layout’s column widths, update that slot’s `sizes` too, or the browser will download the wrong resolution.
+Each `<ProjectMedia>` call site passes a `sizes` value for its slot, including paired gallery columns and the full-width row for an unpaired photograph. If you change a layout’s column widths, update that slot’s `sizes` too, or the browser will download the wrong resolution.
 
 Replace the placeholder domain `https://djuppe.example`, placeholder email, Instagram URL, portrait treatment, and location before launch. Update the domain in `app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts`, and the structured data in `app/page.tsx`.

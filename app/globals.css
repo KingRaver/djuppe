@@ -1652,6 +1652,14 @@ a {
   margin-top: 18vw;
 }
 
+.project-gallery > .is-photographic:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+}
+
 .project-next {
   display: block;
   padding: clamp(5rem, 9vw, 9rem) 0;
