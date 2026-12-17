@@ -1,0 +1,77 @@
+.frame {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #22211f;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.3rem 1rem;
+  padding-block: 0.4rem;
+  border-bottom: 1px solid currentColor;
+  font-size: 0.88rem;
+}
+
+.caption a {
+  display: inline-flex;
+  min-height: 44px;
+  margin-left: auto;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.caption a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(94rem, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 12px;
+  border: 1px solid #625b53;
+  background: #181714;
+  color: #eeece5;
+  overflow: auto;
+}
+
+.dialog::backdrop {
+  background: rgb(8 8 7 / 92%);
+}
+
+.dialog img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 112px);
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.controls button {
+  min-height: 44px;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid #625b53;
+  cursor: pointer;
+}

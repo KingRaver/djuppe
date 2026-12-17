@@ -1,11 +1,16 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { getProject, projects } from "../data/projects";
+import { featuredWorks, getProject, getWork, projects, works } from "../data/projects";
 
 describe("project content registry", () => {
   it("provides unique, route-safe projects", () => {
-    expect(projects.length).toBeGreaterThan(0);
-    expect(new Set(projects.map((project) => project.slug)).size).toBe(projects.length);
-    projects.forEach((project) => expect(project.slug).toMatch(/^[a-z0-9-]+$/));
+    expect(works.length).toBeGreaterThan(0);
+    expect(new Set(works.map((work) => work.slug)).size).toBe(works.length);
+    works.forEach((work) => {
+      expect(work.slug).toMatch(/^[a-z0-9-]+$/);
+      expect(getWork(work.slug)).toBe(work);
+    });
   });
 
   it("keeps every detail route content-complete", () => {
@@ -16,6 +21,16 @@ describe("project content registry", () => {
       expect(project.images.length).toBeGreaterThanOrEqual(1);
       expect(project.images.every((image) => image.alt.length > 12)).toBe(true);
     });
+    featuredWorks.forEach((work) => {
+      expect(work.title.trim()).not.toBe("");
+      expect(work.photos.length).toBeGreaterThan(0);
+      work.photos.forEach((photo) => {
+        expect(photo.alt.length).toBeGreaterThan(12);
+        expect(photo.width).toBeGreaterThan(0);
+        expect(photo.height).toBeGreaterThan(0);
+        expect(existsSync(join(process.cwd(), "public", photo.src))).toBe(true);
+      });
+    });
   });
 
   // Measured data is not published. This guards every field that reaches a
@@ -25,17 +40,18 @@ describe("project content registry", () => {
     const measurement = /\d\s*(mm|cm|kg|kN|dBA|°)\b/i;
     const dimensions = /\d\s*×\s*\d/;
 
-    projects.forEach((project) => {
-      const prose = [
-        project.title,
-        project.type,
-        project.location,
-        project.note,
-        project.description,
-        ...project.statement,
-        ...(project.fabricationNotes ?? []),
-        ...project.images.map((image) => image.alt),
-      ].join(" ");
+    works.forEach((work) => {
+      const captions = "photos" in work
+        ? [work.category, ...work.photos.flatMap((photo) => [photo.alt, photo.caption])]
+        : [
+            work.type,
+            work.location,
+            work.note,
+            ...work.statement,
+            ...(work.fabricationNotes ?? []),
+            ...work.images.map((image) => image.alt),
+          ];
+      const prose = [work.title, work.description, ...captions].join(" ");
 
       expect(prose).not.toMatch(measurement);
       expect(prose).not.toMatch(dimensions);

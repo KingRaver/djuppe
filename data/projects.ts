@@ -143,146 +143,79 @@ export const projects: Project[] = [
       },
     ],
   },
-  {
-    slug: "tension-study-no-04",
-    number: "W–041",
-    title: "Tension Study No. 04",
-    year: "2026",
-    type: "Freestanding sculpture",
-    location: "Lisbon, PT",
-    note: "Cold steel, blackened and waxed, still holding its breath.",
-    description: "A four-millimetre sheet persuaded into a load-bearing line.",
-    statement: [
-      "Tension Study began as a test of how little material could hold a monumental posture. Its two folded edges act as hidden beams; the broad face carries the marks of rollers, clamps and the final adjustment by heat.",
-      "From a distance the work reads as one continuous gesture. Up close, the logic becomes legible: welded interruptions, minute changes in radius, and a base that transfers the apparent instability cleanly into the ground.",
-    ],
-    fabricationNotes: ["Full-scale paper profiles", "Controlled heat corrections", "Final joint closed by hand"],
-    images: [
-      { alt: "Dark steel arc rising against a furnace-lit ground", variant: "arc" },
-      { alt: "Detail of a heat-marked steel edge", variant: "temper" },
-      { alt: "Technical elevation of the folded sculpture", variant: "mesh" },
-    ],
-  },
-  {
-    slug: "black-arc",
-    number: "W–036",
-    title: "Black Arc",
-    year: "2025",
-    type: "Architectural installation",
-    location: "Setúbal, PT",
-    note: "Dark rolled steel, touching nothing but the two walls it spans.",
-    description: "An eight-metre compression arc balanced between two existing walls.",
-    statement: [
-      "Black Arc was designed for a passage that already carried the memory of industrial use. The piece avoids touching the floor. Its force travels laterally into two concealed bearing plates, leaving a dark interval overhead.",
-      "The surface was ground directionally before blackening, so daylight catches the structure in long, uneven bands. Nothing is ornamental; every visible thickening corresponds to a real change in load.",
-    ],
-    fabricationNotes: ["Built in transport sections", "Pinned site joints", "Deflection checked on installation"],
-    images: [
-      { alt: "A monumental black steel arc spanning a shadowed passage", variant: "horizon" },
-      { alt: "Graphite steel surface catching a narrow band of light", variant: "arc" },
-      { alt: "Connection plate drawing for the suspended arc", variant: "mesh" },
-    ],
-  },
-  {
-    slug: "weight-of-air",
-    number: "W–029",
-    title: "Weight of Air",
-    year: "2025",
-    type: "Kinetic object",
-    location: "Copenhagen, DK",
-    note: "Bronze and stainless, tuned until the movement almost disappears.",
-    description: "A slow instrument moved by pressure changes too small to notice.",
-    statement: [
-      "Two counterweighted planes rotate around a shared axis. They never repeat the same alignment: rising air, a nearby body or a door opening is enough to alter the balance.",
-      "The mechanism is exposed but visually quiet. Bronze bushes and adjustable weights allow the work to be tuned on site until movement sits just above the threshold of perception.",
-    ],
-    fabricationNotes: ["Static balance within 2 g", "Hand-lapped bronze bushes", "Rotation limited mechanically to 274°"],
-    images: [
-      { alt: "Two pale steel planes balanced in a dark volume", variant: "fold" },
-      { alt: "Bronze bearing assembly and machined fastener", variant: "machine" },
-      { alt: "Circular movement diagram with balance coordinates", variant: "mesh" },
-    ],
-  },
-  {
-    slug: "folded-horizon",
-    number: "W–023",
-    title: "Folded Horizon",
-    year: "2024",
-    type: "Wall work",
-    location: "Berlin, DE",
-    note: "One fold, carrying every colour the heat put into it.",
-    description: "One long fold carrying the colours of its own making.",
-    statement: [
-      "Folded Horizon is made from six sheets joined into a line longer than the workshop. Heat from the welds was not erased. It was drawn outward and controlled, allowing amber, violet and deep blue to register the fabrication sequence.",
-      "The shallow V-section changes with the room: a bright edge at midday, almost absent at night. The work is both a record of temperature and an instrument for available light.",
-    ],
-    images: [
-      { alt: "A long heat-coloured steel fold crossing a dark wall", variant: "temper" },
-      { alt: "Blue, violet and bronze oxidation on stainless steel", variant: "horizon" },
-      { alt: "Close view of an almost invisible ground weld", variant: "seam" },
-    ],
-  },
-  {
-    slug: "furnace-table",
-    number: "W–018",
-    title: "Furnace Table",
-    year: "2024",
-    type: "Functional sculpture",
-    location: "London, UK",
-    note: "Cut steel and cast glass, heavy exactly where it needs to be.",
-    description: "A table whose apparent mass is split by a seam of transmitted light.",
-    statement: [
-      "The base is assembled from flame-cut plates whose rough edges face inward. A narrow cast-glass channel occupies the centre, catching light and revealing the otherwise hidden cutting history.",
-      "Its top appears to be a single slab, but is relieved underneath through a pattern derived from bending calculations. The object retains weight without wasting it.",
-    ],
-    fabricationNotes: ["Relieved underside", "Mass removed to a calculated pattern", "Adjustable floor contacts"],
-    images: [
-      { alt: "A massive dark metal table split by warm glass light", variant: "seam" },
-      { alt: "Flame-cut steel edge with amber reflection", variant: "machine" },
-      { alt: "Underside stiffening pattern of the table", variant: "mesh" },
-    ],
-  },
-  {
-    slug: "counterforce",
-    number: "W–012",
-    title: "Counterforce",
-    year: "2023",
-    type: "Outdoor sculpture",
-    location: "Porto, PT",
-    note: "Weathering steel, unsealed, finishing itself in the rain.",
-    description: "Two leaning frames made stable by the force pulling them together.",
-    statement: [
-      "Counterforce is structurally incomplete without tension. Two weathering-steel frames lean away from one another while a single stainless cable draws them into equilibrium.",
-      "Rain continues the finishing process. Rust migrates down the broad planes but stops sharply at the polished tension hardware, making maintenance and ageing part of the work's visible logic.",
-    ],
-    images: [
-      { alt: "Two rusted steel frames held in tension outdoors", variant: "arc" },
-      { alt: "Weathering steel surface after rain", variant: "temper" },
-      { alt: "Polished cable termination under tension", variant: "machine" },
-    ],
-  },
-  {
-    slug: "the-quiet-machine",
-    number: "W–007",
-    title: "The Quiet Machine",
-    year: "2023",
-    type: "Mechanical sculpture",
-    location: "Lisbon, PT",
-    note: "Blued steel turning slowly toward no particular purpose.",
-    description: "A machine that performs one precise movement with no useful outcome.",
-    statement: [
-      "A reduction drive turns a folded aluminium arm once every forty-three minutes. Its endpoint presses lightly against a sprung steel surface, releases it, and begins again.",
-      "The movement is deliberately over-engineered. Backlash, vibration and sound were treated as sculptural materials until the remaining action felt inevitable rather than automated.",
-    ],
-    fabricationNotes: ["One slow cycle", "Runs close to silent", "Service access through the rear datum plate"],
-    images: [
-      { alt: "A blued steel mechanism in a pool of cool light", variant: "machine" },
-      { alt: "Folded aluminium arm and sprung contact surface", variant: "fold" },
-      { alt: "Drive sequence and timing drawing", variant: "mesh" },
-    ],
-  },
 ];
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
+}
+
+export type GalleryPhoto = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+};
+
+export type FeaturedWork = {
+  slug: string;
+  title: string;
+  description: string;
+  category: string;
+  layout: "landscape" | "portrait" | "wide";
+  photos: [GalleryPhoto, ...GalleryPhoto[]];
+};
+
+export const featuredWorks: FeaturedWork[] = [
+  {
+    slug: "white-folded-sculpture",
+    title: "White folded sculpture",
+    description: "A folded white form rises from a rough stone base. Gallery light casts a long shadow across the floor.",
+    category: "Sculpture",
+    layout: "landscape",
+    photos: [
+      {
+        src: "/images/projects/white-folded-sculpture-01.jpg",
+        alt: "White folded sculpture leaning upward from a rough ochre stone, with a long cast shadow",
+        width: 2048,
+        height: 1536,
+      },
+    ],
+  },
+  {
+    slug: "illuminated-lattice",
+    title: "Illuminated lattice",
+    description: "Light traces the structure after dark and continues upward into the night sky.",
+    category: "Structure",
+    layout: "portrait",
+    photos: [
+      {
+        src: "/images/projects/illuminated-lattice-01.jpg",
+        alt: "An illuminated lattice rises into the night, with beams above it and trees lit red to one side",
+        width: 1536,
+        height: 2048,
+      },
+    ],
+  },
+  {
+    slug: "stone-displays",
+    title: "Stone displays",
+    description: "A row of low display units holds stone, objects, and textiles in a room full of people.",
+    category: "Display",
+    layout: "wide",
+    photos: [
+      {
+        src: "/images/projects/stone-displays-01.jpg",
+        alt: "A row of dark metal display units framing large rough stones and supporting objects and textiles",
+        width: 2048,
+        height: 1152,
+      },
+    ],
+  },
+];
+
+export const works = [...featuredWorks, ...projects];
+
+export function getWork(slug: string) {
+  return works.find((work) => work.slug === slug);
 }

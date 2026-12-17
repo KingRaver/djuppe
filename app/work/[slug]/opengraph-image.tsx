@@ -2,20 +2,20 @@ import { ImageResponse } from "next/og";
 import { brandFonts } from "@/app/_brand/fonts";
 import { Motif } from "@/app/_brand/motif";
 import { brand, display, grain, mono, scanlines } from "@/app/_brand/tokens";
-import { getProject, projects } from "@/data/projects";
+import { getWork, works } from "@/data/projects";
 
 // Deliberately a static `alt` rather than a per-project one via generateImageMetadata.
 // That API moves the route to /opengraph-image/[__metadata_id__] and drops all seven
 // cards out of the prerender manifest, so each would rasterise on demand the first
 // time a scraper asked — the exact cold-render latency that loses a preview.
 // twitter:title and twitter:description are already per-project, so the trade is cheap.
-export const alt = "DJUPPE project card — title, location, classification and year over a forge-lit ground";
+export const alt = "DJUPPE project card";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Mirrors the page's own params so all seven cards are rasterised at build time.
+// Mirrors the page's own params so the cards are rasterised at build time.
 export function generateStaticParams() {
-  return projects.map(({ slug }) => ({ slug }));
+  return works.map(({ slug }) => ({ slug }));
 }
 
 const FILL = { position: "absolute", top: 0, right: 0, bottom: 0, left: 0 } as const;
@@ -38,7 +38,7 @@ function Spec({ label, value }: { label: string; value: string }) {
 
 export default async function ProjectOpenGraphImage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const project = getProject(slug);
+  const project = getWork(slug);
 
   // The route is generated from generateStaticParams, so this is a safety net only.
   if (!project) {
@@ -64,7 +64,10 @@ export default async function ProjectOpenGraphImage({ params }: { params: Promis
     );
   }
 
-  const variant = project.images[0]?.variant ?? "machine";
+  const featured = "layout" in project;
+  const variant = featured
+    ? ({ landscape: "fold", portrait: "mesh", wide: "seam" } as const)[project.layout]
+    : project.images[0]?.variant ?? "machine";
 
   return new ImageResponse(
     (
@@ -125,9 +128,9 @@ export default async function ProjectOpenGraphImage({ params }: { params: Promis
           >
             <div style={{ display: "flex", alignItems: "center" }}>
               <div style={{ width: 9, height: 9, background: brand.ember, marginRight: 15 }} />
-              <span>DJUPPE / {project.number}</span>
+              <span>{featured ? "DJUPPE" : `DJUPPE / ${project.number}`}</span>
             </div>
-            <span>{project.type.toUpperCase()}</span>
+            <span>{(featured ? project.category : project.type).toUpperCase()}</span>
           </div>
 
           {/* Title block, held clear of the motif. */}
@@ -162,11 +165,13 @@ export default async function ProjectOpenGraphImage({ params }: { params: Promis
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", height: 1, background: "rgba(217,221,220,0.16)", marginBottom: 26 }} />
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-              <div style={{ display: "flex", gap: 56 }}>
-                <Spec label="LOCATION" value={project.location} />
-                <Spec label="CLASSIFICATION" value={project.type} />
-                <Spec label="YEAR" value={project.year} />
-              </div>
+              {featured ? <span>SELECTED WORKS</span> : (
+                <div style={{ display: "flex", gap: 56 }}>
+                  <Spec label="LOCATION" value={project.location} />
+                  <Spec label="CLASSIFICATION" value={project.type} />
+                  <Spec label="YEAR" value={project.year} />
+                </div>
+              )}
               <span style={{ fontSize: 15, letterSpacing: 4, color: brand.silver }}>DJUPPE.ART</span>
             </div>
           </div>
