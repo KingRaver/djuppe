@@ -25,6 +25,7 @@ npm start
 
 - Studio copy, contact details, social link, and biography: `data/site.ts`
 - Project titles, statements, specifications, and image references: `data/projects.ts`
+- Steel and stone gallery sections, captions, and image references: `data/steelAndStone.ts`
 - Workshop capabilities: `data/capabilities.ts`
 
 ## Replacing project images
@@ -32,6 +33,14 @@ npm start
 For the photo-led entries in `featuredWorks`, the first photo is the lead. Add the source pixel width, height and alt text for every frame. The gallery preserves the saved aspect ratio and shows the optional `caption` below the photograph. Update the title and description in the same record.
 
 Headings in the landscape layout scale with the text column and wrap between words on the homepage and project page.
+
+### Steel and stone
+
+The gallery keeps the existing `/work/stone-displays` URL. The order of `steelSections` in `data/steelAndStone.ts` controls the page navigation and viewer sequence. Visitors can open any frame, move between photos with the arrow keys, and press Escape to close the viewer. With JavaScript disabled, each photo links directly to the image file.
+
+Frame 55 is the full-resolution lead. The other ten frames use lower-resolution contact sheet copies. Match each replacement to the frame number in its caption, save it in `public/images/projects/`, and update the saved width, height, and file path in `data/steelAndStone.ts`.
+
+### Observation Tower and Quinta Mira Rio
 
 Place optimized files in `public/images/projects/` named `project-slug-01`, `-02`, and so on, then add `src: "/images/projects/project-slug-01.jpg"` to the matching image object in `data/projects.ts`. The existing `variant` stays as a procedural fallback and loading treatment. Use descriptive alt text that says what is visible, not “project image.”
 

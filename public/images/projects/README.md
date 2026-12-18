@@ -4,4 +4,6 @@ Name files `project-slug-01`, `project-slug-02`, and so on, and reference them i
 
 The `featuredWorks` entries use `photos` with the source width, height and alt text. The first photo leads the project. Later photos appear below it, each at its saved aspect ratio with an optional caption.
 
+Steel and stone uses `stone-displays-01.jpg` for frame 55 and `steel-and-stone-NN.webp` for the other frames, where `NN` is the contact sheet number. Edit the four groups and saved image dimensions in `data/steelAndStone.ts`.
+
 Observation Tower and Quinta Mira Rio use the `images` array. The first image is the full-bleed lead, the second is the title inset, and the rest fill the two-up detail gallery. An unpaired final photograph is centered on its own row. See "Replacing project images" in the root README for the `width`/`height` cap and the `datum` hairline.

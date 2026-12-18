@@ -20,13 +20,19 @@ const links = [
 const NAV_HEIGHT = 66;
 
 export function Navigation() {
+  const pathname = usePathname();
+  // The Steel and stone gallery has its own section navigation.
+  if (pathname === "/work/stone-displays") return null;
+  return <SiteNavigation pathname={pathname} />;
+}
+
+function SiteNavigation({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState<string | null>(null);
   const [condensed, setCondensed] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
-  const pathname = usePathname();
   // Starts true so the homepage never paints two wordmarks on the first frame; gated by the
   // route below rather than reset here, since only the homepage renders a display title.
   const [heroTitleVisible, setHeroTitleVisible] = useState(true);

@@ -3,8 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FeaturedWork } from "@/components/sections/FeaturedWork";
+import { SteelAndStone } from "@/components/sections/SteelAndStone";
 import { ProjectMedia } from "@/components/ui/ProjectMedia";
 import { getWork, projects, works } from "@/data/projects";
+import { steelAndStone } from "@/data/steelAndStone";
 import styles from "./page.module.css";
 
 type ProjectPageProps = { params: Promise<{ slug: string }> };
@@ -36,6 +38,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = getWork(slug);
   if (!project) notFound();
+
+  if (project.slug === steelAndStone.slug) return <SteelAndStone />;
 
   if ("layout" in project) {
     return (
