@@ -26,6 +26,7 @@ npm start
 - Studio copy, contact details, social link, and biography: `data/site.ts`
 - Project titles, statements, specifications, and image references: `data/projects.ts`
 - Steel and stone gallery sections, captions, and image references: `data/steelAndStone.ts`
+- Workshop & fabrication gallery sections, captions, and image references: `data/workshopAndFabrication.ts`
 - Workshop capabilities: `data/capabilities.ts`
 
 ## Replacing project images
@@ -33,6 +34,12 @@ npm start
 For the photo-led entries in `featuredWorks`, the first photo is the lead. Add the source pixel width, height and alt text for every frame. The gallery preserves the saved aspect ratio and shows the optional `caption` below the photograph. Update the title and description in the same record.
 
 Headings in the landscape layout scale with the text column and wrap between words on the homepage and project page.
+
+### Workshop & fabrication
+
+The homepage and works register link to `/work/workshop-and-fabrication`. Frame 38 opens the gallery. The four groups in `workshopSections` set the section links and the order of all 14 photos in the viewer. Keep the two-digit source numbers in the filenames and captions.
+
+The layout pairs portraits with landscape photos at their original proportions. When changing a group, check its grid in `components/sections/WorkshopAndFabrication.module.css` and the corresponding image sizes in `WorkshopAndFabrication.tsx`. The two galleries share navigation and the full-frame viewer in `ProjectGallery.tsx`.
 
 ### Steel and stone
 

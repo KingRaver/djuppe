@@ -165,7 +165,7 @@ export default async function ProjectOpenGraphImage({ params }: { params: Promis
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", height: 1, background: "rgba(217,221,220,0.16)", marginBottom: 26 }} />
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-              {featured ? <span>SELECTED WORKS</span> : (
+              {featured ? <span style={{ color: brand.steel }}>SELECTED WORKS</span> : (
                 <div style={{ display: "flex", gap: 56 }}>
                   <Spec label="LOCATION" value={project.location} />
                   <Spec label="CLASSIFICATION" value={project.type} />

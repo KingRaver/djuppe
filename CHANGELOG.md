@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- **Workshop & fabrication** brings 14 original photographs to the portfolio. Visitors can compare folded sheets, stands, enclosures and workshop objects in four sections, then open any photo at full frame.
+
 ### Changed
 
 - **Stone Displays is now Steel and stone.** The existing project URL opens an 11-photo gallery with vanilla cream and slate charcoal backgrounds. Visitors can jump to the low displays, wall display, stands or table and compare views using the full-frame viewer.

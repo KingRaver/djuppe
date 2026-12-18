@@ -21,8 +21,8 @@ const NAV_HEIGHT = 66;
 
 export function Navigation() {
   const pathname = usePathname();
-  // The Steel and stone gallery has its own section navigation.
-  if (pathname === "/work/stone-displays") return null;
+  // These galleries have their own section navigation.
+  if (pathname === "/work/stone-displays" || pathname === "/work/workshop-and-fabrication") return null;
   return <SiteNavigation pathname={pathname} />;
 }
 

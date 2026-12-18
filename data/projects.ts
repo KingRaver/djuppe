@@ -1,4 +1,5 @@
 import { steelAndStone } from "./steelAndStone";
+import { workshopAndFabrication } from "./workshopAndFabrication";
 
 export type ProjectVisual = {
   src?: string;
@@ -193,6 +194,7 @@ export const featuredWorks: FeaturedWork[] = [
     ],
   },
   steelAndStone,
+  workshopAndFabrication,
 ];
 
 export const works = [...featuredWorks, ...projects];

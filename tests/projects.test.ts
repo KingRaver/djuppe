@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { featuredWorks, getProject, getWork, projects, works } from "../data/projects";
+import { workshopAndFabrication, workshopSections } from "../data/workshopAndFabrication";
 
 describe("project content registry", () => {
   it("provides unique, route-safe projects", () => {
@@ -30,6 +31,18 @@ describe("project content registry", () => {
         expect(photo.height).toBeGreaterThan(0);
         expect(existsSync(join(process.cwd(), "public", photo.src))).toBe(true);
       });
+    });
+  });
+
+  it("keeps the workshop lead, section links and viewer in the approved photo order", () => {
+    expect(getWork("workshop-and-fabrication")).toBe(workshopAndFabrication);
+    expect(workshopSections.map(({ id }) => id)).toEqual(["forming", "stands", "enclosures", "objects"]);
+    const numbers = ["38", "39", "40", "43", "30", "29", "32", "42", "48", "47", "41", "18", "01", "02"];
+    expect(workshopAndFabrication.photos.map(({ src }) => src)).toEqual(
+      numbers.map((number) => `/images/projects/workshop-and-fabrication-${number}.jpg`),
+    );
+    workshopAndFabrication.photos.forEach(({ caption }, index) => {
+      expect(caption).toMatch(new RegExp(`^${numbers[index]} / .+`));
     });
   });
 
