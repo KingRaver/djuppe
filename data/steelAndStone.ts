@@ -94,7 +94,7 @@ const table = [
 export const steelSections = [
   { id: "displays", title: "Low displays", photos: displays },
   { id: "wall", title: "Wall display", photos: wall },
-  { id: "stands", title: "Stone-topped stands", photos: stands },
+  { id: "stands", title: "Stone-topped stands", label: "Stands", photos: stands },
   { id: "table", title: "Table", photos: table },
 ] as const;
 
