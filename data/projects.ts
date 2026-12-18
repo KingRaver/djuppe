@@ -1,3 +1,5 @@
+import { steelAndStone } from "./steelAndStone";
+
 export type ProjectVisual = {
   src?: string;
   alt: string;
@@ -190,21 +192,7 @@ export const featuredWorks: FeaturedWork[] = [
       },
     ],
   },
-  {
-    slug: "stone-displays",
-    title: "Stone displays",
-    description: "A row of low display units holds stone, objects, and textiles in a room full of people.",
-    category: "Display",
-    layout: "wide",
-    photos: [
-      {
-        src: "/images/projects/stone-displays-01.jpg",
-        alt: "A row of dark metal display units framing large rough stones and supporting objects and textiles",
-        width: 2048,
-        height: 1152,
-      },
-    ],
-  },
+  steelAndStone,
 ];
 
 export const works = [...featuredWorks, ...projects];
