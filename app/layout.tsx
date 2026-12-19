@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     url: "/",
     title: site.title,
     description: site.description,
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "DJUPPE — Metal, Given Intent" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "DJUPPE — Form follows fascination." }],
   },
   // WhatsApp reads the apple-touch icon when it cannot fetch og:image in time.
   appleWebApp: { title: "DJUPPE", statusBarStyle: "black-translucent", capable: true },

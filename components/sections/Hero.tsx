@@ -88,8 +88,9 @@ export function Hero() {
       >
         <h1 id="hero-title" className="hero-title display">Djuppe</h1>
         <div className="hero-copy">
-          <p className="section-kicker">Metal, given intent</p>
-          <h2>{site.statement}</h2>
+          <h2>
+            {site.statement.lead} <em>{site.statement.emphasis}</em>
+          </h2>
           <p>{site.intro}</p>
         </div>
         <div className="hero-bottom mono">
