@@ -13,7 +13,7 @@ export const site = {
   instagramLabel: "@djuppe",
   availability: "Selected commissions / 2026",
   statement: { lead: "An instinct for", emphasis: "the in-between." },
-  intro: "Sometimes I know the shape. Sometimes I have to find it.",
+  intro: "Sometimes I know the shape. Sometimes the shape finds me.",
   biography: [
     "Djuppe works between engineering, industrial design, metal fabrication and contemporary sculpture. Each object starts with a load, a tolerance or a stubborn piece of material.",
     "The workshop is a place for full-scale thinking: cut, tack, test, fail, revise. The finished work keeps evidence of that negotiation—heat at an edge, a seam held under tension, weight made unexpectedly quiet.",

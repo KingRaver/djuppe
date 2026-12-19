@@ -31,7 +31,9 @@ npm start
 
 ### Homepage and shared links
 
-In `data/site.ts`, `statement.lead` and `statement.emphasis` set the two lines of the homepage headline. The second line is italic. The paragraph below uses `intro`. The browser title and saved app name use `title`, and link previews use `description`.
+In `data/site.ts`, `statement.lead` and `statement.emphasis` set the two lines of the homepage headline. The second line is italic. The paragraph below uses `intro`. When editing it, check that the two “Sometimes” sentences each fit on one line on phones and desktops.
+
+The browser title and saved app name use `title`, and link previews use `description`.
 
 The homepage share image uses its own headline in `app/opengraph-image.tsx` and the Filament drawing in `app/_brand/filament.ts`. Keep the image alt text in sync in that route and `app/layout.tsx`. Project links use their own titles and images.
 
