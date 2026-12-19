@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **The homepage introduction now ends with “Sometimes the shape finds me.”** The second sentence echoes “Sometimes I know the shape.” and leaves room for discovery in the making.
 - **Djuppe introduces the work in his own words.** The homepage opens with “An instinct for the in-between.” The title and footer use DJUPPE alone to leave room for work across media. Shared homepage links pair “Form follows fascination.” with the Filament drawing and a first-person description.
 - **Stone Displays is now Steel and stone.** The existing project URL opens an 11-photo gallery with vanilla cream and slate charcoal backgrounds. Visitors can jump to the low displays, wall display, stands or table and compare views using the full-frame viewer.
 - **The Observation Tower header was reworked.** The photo sits flush with the page's right edge at 588px wide (1440px screen), pulled up beside "TOWER" and 100px under "OBSERVATION" from 561px up, so there is little empty space above it; on phones it stays under the title, 12px below TOWER's baseline. The title now clears the "Works register" link instead of touching it, and on screens 900px wide or less the header is only as tall as its content, so the title no longer sits at the bottom of a tall screen under a wide empty band. Scoped to this page; Quinta Mira Rio's header is unchanged.
