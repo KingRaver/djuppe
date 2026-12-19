@@ -33,7 +33,12 @@ export function FeaturedWork({ work, detail = false }: { work: Work; detail?: bo
           )}
         </div>
         <div className={styles.lead}>
-          <GalleryFrame photo={lead} sizes={featuredSizes[work.layout]} eager={detail} />
+          <GalleryFrame
+            photo={lead}
+            sizes={featuredSizes[work.layout]}
+            eager={detail}
+            link={!detail && work.linkLead ? { href: `/work/${work.slug}`, label: `${work.title} gallery` } : undefined}
+          />
         </div>
       </div>
       {detail && details.length > 0 && (

@@ -27,6 +27,7 @@ npm start
 - Project titles, statements, specifications, and image references: `data/projects.ts`
 - Steel and stone gallery sections, captions, and image references: `data/steelAndStone.ts`
 - Workshop & fabrication gallery sections, captions, and image references: `data/workshopAndFabrication.ts`
+- Flowers gallery sections, captions, and image references: `data/flowers.ts`
 - Workshop capabilities: `data/capabilities.ts`
 
 ### Homepage and shared links
@@ -46,6 +47,10 @@ The homepage share image uses its own headline in `app/opengraph-image.tsx` and 
 For the photo-led entries in `featuredWorks`, the first photo is the lead. Add the source pixel width, height and alt text for every frame. The gallery preserves the saved aspect ratio and shows the optional `caption` below the photograph. Update the title and description in the same record.
 
 Headings in the landscape layout scale with the text column and wrap between words on the homepage and project page.
+
+### Flowers
+
+The homepage and works register link to `/work/flowers`. Frame 26 is the lead, and `linkLead` makes its homepage image open the gallery. The order of `flowerSections` in `data/flowers.ts` controls the page navigation and viewer sequence. When changing a group, check its grid in `components/sections/Flowers.module.css` and the matching image sizes in `Flowers.tsx`.
 
 ### Workshop & fabrication
 

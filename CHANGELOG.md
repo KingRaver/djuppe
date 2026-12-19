@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- **Flowers** brings 11 original photographs to the portfolio, from the workbench to a terrace above the sea. The homepage entry leads with a waterfront photograph that opens the gallery.
 - **Workshop & fabrication** brings 14 original photographs to the portfolio. Visitors can compare folded sheets, stands, enclosures and workshop objects in four sections, then open any photo at full frame.
 
 ### Changed

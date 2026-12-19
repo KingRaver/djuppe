@@ -3,9 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FeaturedWork } from "@/components/sections/FeaturedWork";
+import { Flowers } from "@/components/sections/Flowers";
 import { SteelAndStone } from "@/components/sections/SteelAndStone";
 import { WorkshopAndFabrication } from "@/components/sections/WorkshopAndFabrication";
 import { ProjectMedia } from "@/components/ui/ProjectMedia";
+import { flowers } from "@/data/flowers";
 import { getWork, projects, works } from "@/data/projects";
 import { steelAndStone } from "@/data/steelAndStone";
 import { workshopAndFabrication } from "@/data/workshopAndFabrication";
@@ -41,6 +43,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const project = getWork(slug);
   if (!project) notFound();
 
+  if (project.slug === flowers.slug) return <Flowers />;
   if (project.slug === steelAndStone.slug) return <SteelAndStone />;
   if (project.slug === workshopAndFabrication.slug) return <WorkshopAndFabrication />;
 

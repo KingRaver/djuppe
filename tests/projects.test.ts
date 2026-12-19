@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { flowers, flowerSections } from "../data/flowers";
 import { featuredWorks, getProject, getWork, projects, works } from "../data/projects";
 import { workshopAndFabrication, workshopSections } from "../data/workshopAndFabrication";
 
@@ -44,6 +45,16 @@ describe("project content registry", () => {
     workshopAndFabrication.photos.forEach(({ caption }, index) => {
       expect(caption).toMatch(new RegExp(`^${numbers[index]} / .+`));
     });
+  });
+
+  it("leads Flowers with a waterfront photograph and keeps the approved order", () => {
+    expect(getWork("flowers")).toBe(flowers);
+    expect(flowers.linkLead).toBe(true);
+    expect(flowerSections.map(({ id }) => id)).toEqual(["waterfront", "workbench", "details"]);
+    const numbers = ["26", "24", "35", "27", "19", "20", "34", "10", "21", "22", "23"];
+    expect(flowers.photos.map(({ src }) => src)).toEqual(
+      numbers.map((number) => `/images/projects/flowers-${number}.jpg`),
+    );
   });
 
   // Measured data is not published. This guards every field that reaches a

@@ -1,3 +1,4 @@
+import { flowers } from "./flowers";
 import { steelAndStone } from "./steelAndStone";
 import { workshopAndFabrication } from "./workshopAndFabrication";
 
@@ -160,6 +161,8 @@ export type FeaturedWork = {
   category: string;
   layout: "landscape" | "portrait" | "wide";
   photos: [GalleryPhoto, ...GalleryPhoto[]];
+  /** Makes the homepage lead photograph itself a link to the project. */
+  linkLead?: boolean;
 };
 
 export const featuredWorks: FeaturedWork[] = [
@@ -195,6 +198,7 @@ export const featuredWorks: FeaturedWork[] = [
   },
   steelAndStone,
   workshopAndFabrication,
+  flowers,
 ];
 
 export const works = [...featuredWorks, ...projects];
