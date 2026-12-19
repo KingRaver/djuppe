@@ -10,6 +10,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **DJUPPE on the homepage is now drawn in ivory over stepped copper layers.** The wordmark stands out from the rotating ribbon at desktop and phone sizes.
 - **The homepage introduction now ends with “Sometimes the shape finds me.”** The second sentence echoes “Sometimes I know the shape.” and leaves room for discovery in the making.
 - **Djuppe introduces the work in his own words.** The homepage opens with “An instinct for the in-between.” The title and footer use DJUPPE alone to leave room for work across media. Shared homepage links pair “Form follows fascination.” with the Filament drawing and a first-person description.
 - **Stone Displays is now Steel and stone.** The existing project URL opens an 11-photo gallery with vanilla cream and slate charcoal backgrounds. Visitors can jump to the low displays, wall display, stands or table and compare views using the full-frame viewer.
