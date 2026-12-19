@@ -8,4 +8,6 @@ Steel and stone uses `stone-displays-01.jpg` for frame 55 and `steel-and-stone-N
 
 Workshop & fabrication uses full-resolution `workshop-and-fabrication-NN.jpg` files. Keep the original frame number, including the leading zero for 01 and 02. Set the dimensions, caption and alt text in `data/workshopAndFabrication.ts`.
 
+Flowers uses full-resolution `flowers-NN.jpg` files. Set the dimensions, caption and alt text in `data/flowers.ts`.
+
 Observation Tower and Quinta Mira Rio use the `images` array. The first image is the full-bleed lead, the second is the title inset, and the rest fill the two-up detail gallery. An unpaired final photograph is centered on its own row. See "Replacing project images" in the root README for the `width`/`height` cap and the `datum` hairline.

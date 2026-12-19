@@ -22,7 +22,7 @@ const NAV_HEIGHT = 66;
 export function Navigation() {
   const pathname = usePathname();
   // These galleries have their own section navigation.
-  if (pathname === "/work/stone-displays" || pathname === "/work/workshop-and-fabrication") return null;
+  if (["/work/stone-displays", "/work/workshop-and-fabrication", "/work/flowers"].includes(pathname)) return null;
   return <SiteNavigation pathname={pathname} />;
 }
 
