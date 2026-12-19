@@ -5,6 +5,7 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } fro
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { site } from "@/data/site";
 import { ForgeFallback } from "@/components/three/ForgeFallback";
+import { HeroWordmark } from "@/components/sections/HeroWordmark";
 
 const ForgeScene = dynamic(() => import("@/components/three/ForgeScene"), { ssr: false });
 
@@ -86,7 +87,10 @@ export function Hero() {
         className="hero-content container-wide"
         style={reduceMotion ? undefined : { y: contentY, opacity: contentOpacity }}
       >
-        <h1 id="hero-title" className="hero-title display">Djuppe</h1>
+        <h1 id="hero-title" className="hero-title display">
+          Djuppe
+          <HeroWordmark />
+        </h1>
         <div className="hero-copy">
           <h2>
             {site.statement.lead} <em>{site.statement.emphasis}</em>

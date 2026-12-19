@@ -405,14 +405,35 @@ a {
 }
 
 .hero-title {
+  position: relative;
   align-self: center;
   margin: 0;
-  max-width: 9ch;
+  width: min(85.5%, 52.35vw, 893px);
   font-size: clamp(7rem, 20vw, 22rem);
   letter-spacing: -0.06em;
-  color: #e7e9e5;
-  text-shadow: 0 1px 0 white, 0 16px 60px rgb(0 0 0 / 38%);
+  /* The word only holds the space; .hero-wordmark draws what is seen. */
+  color: transparent;
   pointer-events: none;
+}
+
+.hero-wordmark {
+  position: absolute;
+  top: 50%;
+  left: -3.45%;
+  display: block;
+  width: 106.5%;
+  height: auto;
+  transform: translateY(-49%);
+}
+
+@media (forced-colors: active) {
+  .hero-title {
+    color: CanvasText;
+  }
+
+  .hero-wordmark {
+    display: none;
+  }
 }
 
 .hero-copy {
@@ -1820,8 +1841,15 @@ a {
 
   .hero-title {
     align-self: start;
+    width: min(91.2%, 81.7vw, 499px);
     margin-top: 9vh;
     font-size: clamp(6.3rem, 30vw, 12rem);
+  }
+
+  .hero-wordmark {
+    top: 0;
+    left: -3.75%;
+    transform: translateY(-10.6%);
   }
 
   .hero-copy {
