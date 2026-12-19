@@ -1,6 +1,6 @@
-# DJUPPE — Metal, Given Intent
+# DJUPPE
 
-A production-ready Next.js portfolio for Djuppe: artist, designer, engineer, and metal fabricator. The site is conceived as a digital foundry, combining engineering notation, procedural metal studies, heavy editorial typography, and one interactive forged object.
+Djuppe’s Next.js portfolio brings together work across materials and scales, from folded sculptures to a floating observation tower.
 
 ## Run locally
 
@@ -28,6 +28,12 @@ npm start
 - Steel and stone gallery sections, captions, and image references: `data/steelAndStone.ts`
 - Workshop & fabrication gallery sections, captions, and image references: `data/workshopAndFabrication.ts`
 - Workshop capabilities: `data/capabilities.ts`
+
+### Homepage and shared links
+
+In `data/site.ts`, `statement.lead` and `statement.emphasis` set the two lines of the homepage headline. The second line is italic. The paragraph below uses `intro`. The browser title and saved app name use `title`, and link previews use `description`.
+
+The homepage share image uses its own headline in `app/opengraph-image.tsx` and the Filament drawing in `app/_brand/filament.ts`. Keep the image alt text in sync in that route and `app/layout.tsx`. Project links use their own titles and images.
 
 ## Replacing project images
 

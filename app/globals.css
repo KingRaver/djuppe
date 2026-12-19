@@ -416,6 +416,7 @@ a {
 }
 
 .hero-copy {
+  container-type: inline-size;
   position: relative;
   z-index: 2;
   align-self: center;
@@ -427,25 +428,29 @@ a {
 .hero-copy h2 {
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(2.8rem, 5.1vw, 6rem);
+  font-size: 16cqi;
   font-weight: 600;
   letter-spacing: -0.025em;
-  line-height: 0.88;
+  line-height: 0.96;
   text-transform: uppercase;
 }
 
-/* The kicker is also a <p>; without the exclusion it inherited body size and colour here
-   and rendered at roughly 16px, unlike every other section kicker on the site. */
-.hero-copy .section-kicker {
-  margin: 0 0 1.1rem;
+.hero-copy h2 em {
+  display: block;
+  font: italic 15.5cqi/1 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.055em;
+  color: #f1e6db;
+  text-transform: none;
+  white-space: nowrap;
 }
 
-.hero-copy p:not(.section-kicker) {
+.hero-copy p {
   max-width: 34ch;
   margin: 1.5rem 0 0;
-  color: #b9bdbc;
-  font-size: clamp(0.9rem, 1.1vw, 1.06rem);
-  line-height: 1.6;
+  color: #e1dbd3;
+  font: normal clamp(1.125rem, 5.7cqi, 1.5625rem)/1.3 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
 }
 
 .hero-bottom {
@@ -1806,18 +1811,13 @@ a {
   .hero-copy {
     justify-self: start;
     width: 80%;
+    max-width: 385px;
     margin: 0 0 5vh;
   }
 
-  .hero-copy h2 {
-    font-size: clamp(2.7rem, 12vw, 5rem);
-  }
-
-  /* Was display:none — which deleted the site's only positioning line on the busiest breakpoint. */
-  .hero-copy p:not(.section-kicker) {
+  .hero-copy p {
     max-width: 32ch;
     margin-top: 1rem;
-    font-size: 0.92rem;
   }
 
   .hero-bottom {

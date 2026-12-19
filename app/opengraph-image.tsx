@@ -1,8 +1,9 @@
 import { ImageResponse } from "next/og";
+import { filament } from "./_brand/filament";
 import { brandFonts } from "./_brand/fonts";
 import { brand, display, grain, mono, scanlines } from "./_brand/tokens";
 
-export const alt = "DJUPPE — Metal, Given Intent";
+export const alt = "DJUPPE — Form follows fascination.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -71,7 +72,7 @@ export default async function OpenGraphImage() {
             <span>LISBON / PT</span>
           </div>
 
-          {/* Headline + forge ring */}
+          {/* Headline and filament */}
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", flexDirection: "column" }}>
               <div
@@ -80,16 +81,16 @@ export default async function OpenGraphImage() {
                   flexDirection: "column",
                   fontFamily: display,
                   fontWeight: 800,
-                  fontSize: 150,
-                  // Big Shoulders has a tall cap height and a long comma tail; below ~1.0
-                  // the comma of "METAL," collides with the I of the line beneath it.
+                  fontSize: 125,
+                  height: 306,
+                  justifyContent: "center",
                   lineHeight: 1.02,
                   letterSpacing: -5,
                   color: brand.white,
                 }}
               >
-                <span>METAL,</span>
-                <span>GIVEN INTENT.</span>
+                <span>FORM FOLLOWS</span>
+                <span>FASCINATION.</span>
               </div>
               <div style={{ display: "flex", alignItems: "center", marginTop: 34 }}>
                 <div
@@ -106,31 +107,13 @@ export default async function OpenGraphImage() {
               </div>
             </div>
 
-            {/* Billet at welding heat — the one purely alchemical element. */}
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: 188,
-                height: 188,
-                borderRadius: 94,
-                border: `2px solid rgba(155,160,162,0.62)`,
-                marginBottom: 26,
-                marginLeft: 40,
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  width: 116,
-                  height: 116,
-                  borderRadius: 58,
-                  background: `radial-gradient(circle at 42% 36%, #ffd9a8 0%, ${brand.ember} 42%, #8f3617 100%)`,
-                  boxShadow: `0 0 90px 22px rgba(215,91,42,0.55)`,
-                }}
-              />
-            </div>
+            <img
+              src={filament()}
+              alt=""
+              width={400}
+              height={400}
+              style={{ position: "absolute", right: -18, top: -15 }}
+            />
           </div>
 
           {/* Bottom rail */}
@@ -149,7 +132,7 @@ export default async function OpenGraphImage() {
           </div>
         </div>
 
-        <img src={grain(0.06, 0.22)} width={1200} height={630} style={{ ...FILL }} alt="" />
+        <img src={grain(0.045, 0.22)} width={1200} height={630} style={{ ...FILL }} alt="" />
       </div>
     ),
     { ...size, fonts: await brandFonts() },
