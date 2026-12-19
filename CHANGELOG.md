@@ -19,6 +19,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **Bright reflections on the rotating ribbon could obscure the homepage text.** A thin dark outline keeps the headline and both lines of the introduction legible as the ribbon turns.
 - **The White Folded Sculpture heading keeps “SCULPTURE” on one line.** The title scales to fit its text column on the homepage and project page.
 - **A photograph that does not show the Observation Tower was removed from its gallery.** The shoreline frame (`observation-tower-05.webp`) showed a different object and had been attributed to the tower by mistake. The tower's gallery is back to its four confirmed photographs.
 - **The stage was described as facing the river when it is angled off it.** The photographs show the booth and both hanging arrays aimed across the field, with the estuary beyond the deck rather than in front of it — the structure is set at an angle that puts the sunset behind the stage and in the crowd's line of sight. `description` said the opposite outright ("turned to face the river") and `note` implied it ("built to carry sound over water"); both are corrected, and the statement now names the angle as the design move it is rather than leaving orientation to inference. The error predates the rename and was carried through it unchecked.
