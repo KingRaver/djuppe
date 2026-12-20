@@ -1,8 +1,9 @@
 # DOCS_REORG — documentation organization plan
 
 Type: plan  
-Status: open  
-Last verified: 2026-12-20 at `d3628fe`  
+Status: complete-with-open-items (live placeholder contact address and structured-data URL have no plan yet; Instagram account unconfirmed)  
+Last verified: 2026-12-20 at `060ee24`, in production  
+Completed: 2026-12-20 at `060ee24`  
 Source audit: [audits/2026-12-20_DOCS_AUDIT.md](../audits/2026-12-20_DOCS_AUDIT.md)
 
 **Goal:** Make every document's job clear from where it lives and what its header says.
@@ -124,11 +125,14 @@ The check that the old image note URL is gone needs a release, and is listed und
 - [x] **C-10** `README.md`: link to `guides/project-images.md`. (A8)
   - Verified: 2026-12-20, C-01 to C-10. Each new statement was checked against the code at `d3628fe`, and `origin/main` had not moved. The dated notes leave the recorded text as it was. 142 relative links checked: the only missing target is the removed file in the palette audit, now noted under DA-15. `npm run lint` and `npm run typecheck` exited 0, and `npm test` passed 45 of 45. Changelog entry extended. The preview scripts were not run.
 
-### [ ] R6 — Keeping it current
+### [x] R6 — Keeping it current
 
-- [ ] Update `Last verified` whenever a document's claims are checked again.
-- [ ] Record progress only in the plan that owns it.
-- [ ] After release, confirm `https://djuppe.art/images/projects/README.md` returns 404. (DA-11)
+- [x] Update `Last verified` whenever a document's claims are checked again.
+  - Verified: 2026-12-20. All 14 labeled documents carry `Type`, `Status` and `Last verified`. This plan and the plans index were updated at closing. This is a standing rule for later changes.
+- [x] Record progress only in the plan that owns it.
+  - Verified: 2026-12-20. The plans index copies each plan's header status and holds no progress summaries. This is a standing rule for later changes.
+- [x] After release, confirm `https://djuppe.art/images/projects/README.md` returns 404. (DA-11)
+  - Verified: 2026-12-20. PR #39 merged as `060ee24`, and the production deployment of that commit succeeded. The old address returned 404, while the homepage and `/images/projects/flowers-26.jpg` returned 200.
 
 ## Audit coverage
 
