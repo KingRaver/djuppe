@@ -77,6 +77,16 @@ describe("project content registry", () => {
       : `/images/projects/steel-and-stone-${number}.jpg`));
   });
 
+  it("keeps the Structure & sound photographs in the approved order and rows", () => {
+    const work = featuredWorks[1];
+    const numbers = ["01", "31", "33", "12", "08"];
+    expect(work.slug).toBe("illuminated-lattice");
+    expect(work.photos.map(({ src }) => src)).toEqual(
+      numbers.map((number) => `/images/projects/illuminated-lattice-${number}.jpg`),
+    );
+    expect(work.detailRows).toEqual([1, 3]);
+  });
+
   // Measured data is not published. This guards every field that reaches a
   // page, an OG card or structured data against a dimension or tolerance
   // creeping back in with new content.
