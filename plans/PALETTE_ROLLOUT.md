@@ -132,6 +132,8 @@ Counts are hex plus `rgb()` literals at `93b4114`. R2 replaces them with palette
 
 Approved 2026-12-20 (A25) from the preview tool's test browser, applied to a production build of `f5d5480`. [Captures of the approved roles](../research/palette/captures/) show Blue & Limestone on the left and Slate & Chalk on the right. Since R2 the colors and roles live in [`palette.ts`](../app/_palette/palette.ts), and [`map.mjs`](../scripts/palette-preview/map.mjs) previews the surfaces not yet converted.
 
+> **Correction 2026-12-20 ([documentation audit](../audits/2026-12-20_DOCS_AUDIT.md) DA-14):** Every surface has been converted, and `map.mjs` holds only the palette names and labels. The original text above is kept as recorded.
+
 ### Pairs
 
 | Pair | Blue & Limestone background / text / copper | Slate & Chalk background / text / copper |

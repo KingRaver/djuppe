@@ -6,6 +6,8 @@ Last verified: 2026-12-20 at `f5d5480`
 
 The role map proposed for R1 and the questions it raised. The operator approved it on 2026-12-20. The approved copy, which governs the build, is in [the palette rollout plan](../../plans/PALETTE_ROLLOUT.md#approved-role-map). The [preview tool](../../scripts/palette-preview/README.md) applies these roles from [`map.mjs`](../../scripts/palette-preview/map.mjs).
 
+> **Correction 2026-12-20 ([documentation audit](../../audits/2026-12-20_DOCS_AUDIT.md) DA-14):** The roles are in [`app/_palette/palette.ts`](../../app/_palette/palette.ts). `map.mjs` holds only the palette names and labels. The original text above is kept as recorded.
+
 ## Pairs
 
 | Pair | Blue & Limestone background / text / copper | Slate & Chalk background / text / copper |

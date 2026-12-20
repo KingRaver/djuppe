@@ -20,6 +20,7 @@ Source audit: [audits/2026-12-20_DOCS_AUDIT.md](../audits/2026-12-20_DOCS_AUDIT.
 | A5 | 2026-12-20 | `PLAN.md` moves to `plans/SITE_BUILD.md` (Q2). |
 | A6 | 2026-12-20 | Content instructions stay in the README only. Nothing is extracted (Q3). |
 | A7 | 2026-12-20 | One pull request, with a separate commit for each phase (Q4). |
+| A8 | 2026-12-20 | The README links to the image note, which moved away from the images. |
 
 ## Folder purposes
 
@@ -109,17 +110,19 @@ The check that the old image note URL is gone needs a release, and is listed und
 - [x] Nothing to extract (A6). Record that here when R3 lands.
   - Verified: 2026-12-20. No content was copied and no file was written for this phase.
 
-### [ ] R5 — Content corrections
+### [x] R5 — Content corrections
 
-- [ ] **C-01** `README.md`: replace the homepage headline and `.hero-copy` instructions with what the code does. (DA-06)
-- [ ] **C-02** `README.md`: replace the before-launch paragraph with where the domain and contact details are set, naming what is still a placeholder. (DA-07)
-- [ ] **C-03** `README.md`: state that the palette migration is finished. (DA-08)
-- [ ] **C-04** `README.md`: three galleries share `ProjectGallery.tsx`. (DA-09)
-- [ ] **C-05** `assets/fonts/README.md`: name both share-image routes. (DA-10)
-- [ ] **C-06** `scripts/palette-preview/README.md`: mark it complete, describe release verification and add `START=viewer`. (DA-13)
-- [ ] **C-07** Dated notes on the role map proposal and the rollout plan: roles are in `palette.ts`. (DA-14)
-- [ ] **C-08** Dated note on the palette audit: `ForgeFallback.tsx` was removed. (DA-15)
-- [ ] **C-09** Dated note on the build plan: what the palette rollout replaced. (DA-12)
+- [x] **C-01** `README.md`: replace the homepage headline and `.hero-copy` instructions with what the code does. (DA-06)
+- [x] **C-02** `README.md`: replace the before-launch paragraph with where the domain and contact details are set, naming what is still a placeholder. (DA-07)
+- [x] **C-03** `README.md`: state that the palette migration is finished. (DA-08)
+- [x] **C-04** `README.md`: three galleries share `ProjectGallery.tsx`. (DA-09)
+- [x] **C-05** `assets/fonts/README.md`: name both share-image routes. (DA-10)
+- [x] **C-06** `scripts/palette-preview/README.md`: mark it complete, describe release verification and add `START=viewer`. (DA-13)
+- [x] **C-07** Dated notes on the role map proposal and the rollout plan: roles are in `palette.ts`. (DA-14)
+- [x] **C-08** Dated note on the palette audit: `ForgeFallback.tsx` was removed. (DA-15)
+- [x] **C-09** Dated note on the build plan: what the palette rollout replaced. (DA-12)
+- [x] **C-10** `README.md`: link to `guides/project-images.md`. (A8)
+  - Verified: 2026-12-20, C-01 to C-10. Each new statement was checked against the code at `d3628fe`, and `origin/main` had not moved. The dated notes leave the recorded text as it was. 142 relative links checked: the only missing target is the removed file in the palette audit, now noted under DA-15. `npm run lint` and `npm run typecheck` exited 0, and `npm test` passed 45 of 45. Changelog entry extended. The preview scripts were not run.
 
 ### [ ] R6 — Keeping it current
 
@@ -136,7 +139,7 @@ The check that the old image note URL is gone needs a release, and is listed und
 | DA-08 | C-03 |
 | DA-09 | C-04 |
 | DA-10 | C-05 |
-| DA-11 | R3 move (A4) |
+| DA-11 | R3 move (A4), C-10 |
 | DA-12 | C-09 |
 | DA-13 | C-06 |
 | DA-14 | C-07 |

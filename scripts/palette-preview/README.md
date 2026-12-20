@@ -1,10 +1,10 @@
 # Palette preview
 
 Type: guide  
-Status: open  
-Last verified: 2026-12-20 at `63adcc1` plus the R8 verification script
+Status: complete  
+Last verified: 2026-12-20 at `d3628fe`
 
-The R1 preview tool for [the palette rollout plan](../../plans/PALETTE_ROLLOUT.md). It applies either palette to the real pages through `<html data-palette>`, following [the approved role map](../../plans/PALETTE_ROLLOUT.md#approved-role-map).
+Preview and release checks for the site's two palettes, first built for [the palette rollout plan](../../plans/PALETTE_ROLLOUT.md). `verify.mjs` checks a release. The preview scripts apply either palette to the real pages through `<html data-palette>`, following [the approved role map](../../plans/PALETTE_ROLLOUT.md#approved-role-map).
 
 | File | What it does |
 |---|---|
@@ -28,7 +28,7 @@ BASE_URL=http://localhost:3123 PLAYWRIGHT_CORE=/path/to/node_modules/playwright-
 BASE_URL=http://localhost:3123 PLAYWRIGHT_CORE=/path/to/node_modules/playwright-core/index.mjs node scripts/palette-preview/live.mjs
 ```
 
-Without `BASE_URL` the scripts read `https://djuppe.art`, which shows the released build. To narrow a run, set `ROUTES=/,/work/flowers`, `WIDTHS=390` or `PALETTES=bl`. Add `today` to `PALETTES` for a baseline.
+Without `BASE_URL` the scripts read `https://djuppe.art`, which shows the released build. To narrow a run, set `ROUTES=/,/work/flowers`, `WIDTHS=390` or `PALETTES=bl`. Add `today` to `PALETTES` for a baseline. `START=viewer` opens `live.mjs` on a gallery photo viewer in Slate & Chalk.
 
 ## Verifying a release
 
