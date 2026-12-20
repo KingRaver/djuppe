@@ -4,8 +4,8 @@
 //   BASE_URL=http://localhost:3000 PLAYWRIGHT_CORE=... node scripts/palette-preview/render.mjs
 // Filters: ROUTES=/,/work/flowers  WIDTHS=1440,390,320  PALETTES=bl,sc (add "today" for a baseline).
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { PALETTES, PALETTE_NAMES, css } from "./map.mjs";
-import { BASE, CHROME, GPU_ARGS, OUT, captureStill, chromium } from "./shared.mjs";
+import { PALETTES, PALETTE_NAMES } from "./map.mjs";
+import { BASE, CHROME, GPU_ARGS, OUT, chromium } from "./shared.mjs";
 
 const list = (name, fallback) => (process.env[name] ? process.env[name].split(",") : fallback);
 const WIDTHS = { 1440: 900, 390: 844, 320: 700 };
@@ -104,9 +104,7 @@ async function load(browser, path, palette, width, options = {}) {
   await page.goto(BASE + path, { waitUntil: "networkidle" });
   await page.addStyleTag({ content: "html,body{scroll-behavior:auto !important}" });
   if (palette !== "today") {
-    // Surfaces already on palette roles switch by the attribute; the rest by the overrides.
     await page.evaluate((name) => { document.documentElement.dataset.palette = name; }, PALETTE_NAMES[palette]);
-    await page.addStyleTag({ content: css(palette) });
   }
   await page.evaluate(() => document.fonts.ready);
   // Walk the page once so reveals run and lazy photographs load.
@@ -292,13 +290,9 @@ async function routeJob(browser, route, palette, width) {
   }
 }
 
-// Reduced motion and no-WebGL: the site still shows the flat drawing (retired by A17), so the
-// preview lays the still over the hero in its place.
-async function stillJob(browser, palette, width, still, scene, options) {
+async function stillJob(browser, palette, width, scene, options) {
   const { context, page } = await load(browser, "/", palette, width, options);
   try {
-    const data = readFileSync(still).toString("base64");
-    await page.addStyleTag({ content: `.hero-static{visibility:hidden !important}.hero::before{content:"";position:absolute;z-index:1;inset:0;background:url(data:image/png;base64,${data}) center/cover no-repeat;pointer-events:none}` });
     await record(page, { scene, route: "/", palette, width });
   } finally {
     await context.close();
@@ -334,12 +328,10 @@ for (const width of widths) {
   }
 }
 if (ROUTES.includes("/")) {
-  for (const width of widths.filter((w) => w !== 320)) {
-    const still = `${OUT}ribbon-still-${width}.png`;
-    await captureStill(browser, width, WIDTHS[width], still);
+  for (const width of widths) {
     for (const palette of palettes.filter((p) => p !== "today")) {
-      jobs.push({ name: `reduced motion ${palette} ${width}`, run: () => stillJob(browser, palette, width, still, "hero-reduced-motion", { context: { reducedMotion: "reduce" } }) });
-      jobs.push({ name: `no WebGL ${palette} ${width}`, run: () => stillJob(browser, palette, width, still, "hero-no-webgl", { init: () => {
+      jobs.push({ name: `reduced motion ${palette} ${width}`, run: () => stillJob(browser, palette, width, "hero-reduced-motion", { context: { reducedMotion: "reduce" } }) });
+      jobs.push({ name: `no WebGL ${palette} ${width}`, run: () => stillJob(browser, palette, width, "hero-no-webgl", { init: () => {
         const real = HTMLCanvasElement.prototype.getContext;
         HTMLCanvasElement.prototype.getContext = function (type, ...rest) { return /webgl/.test(type) ? null : real.call(this, type, ...rest); };
       } }) });
@@ -389,7 +381,7 @@ writeFileSync(OUT + "index.html", `<!doctype html><meta charset="utf-8"><title>D
 summary{cursor:pointer;background:#fff;padding:8px 12px;margin-top:6px;font-weight:600}div{display:flex;gap:16px;align-items:flex-start;padding:12px 0}
 figure{margin:0;flex:1;min-width:0}.narrow figure{flex:0 0 320px}img{display:block;width:100%}figcaption{background:#111;color:#fff;padding:4px 8px}
 table{border-collapse:collapse}td{border:1px solid #ccc;padding:3px 8px;vertical-align:top}td span{padding:0 6px;white-space:nowrap}</style>
-<section><h1>Djuppe palette preview</h1><p>${esc(BASE)} · ${shots.length} captures · roles approved 2026-12-20. The reduced-motion and no-WebGL still is simulated until R5.</p>
+<section><h1>Djuppe palette preview</h1><p>${esc(BASE)} · ${shots.length} captures · roles approved 2026-12-20.</p>
 <h2>Problems while capturing: ${errors.length}</h2><ul>${errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>
 <h2>Direct image links</h2><ul>${links.sort().map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
 <h2>Text below the contrast minimum: ${report.length}</h2><table>${rows}</table></section>

@@ -367,7 +367,7 @@ a {
   z-index: 1;
   inset: 0;
   pointer-events: none;
-  /* Keep the live canvas and the fallback out of the expanded header, then fade them in. */
+  /* Keep both renderings out of the expanded header, then fade them in. */
   mask-image: linear-gradient(180deg, transparent 0 var(--header-clearance), black calc(var(--header-clearance) + 56px));
   mask-repeat: no-repeat;
 }
@@ -375,29 +375,47 @@ a {
 .hero-scene {
   position: absolute;
   inset: clamp(42px, 8svh, 84px) 0 0;
+  isolation: isolate;
 }
 
-.hero-static {
+.hero-still,
+.hero-live {
   position: absolute;
-  inset: 10% -4% 7% 22%;
-  opacity: 0.82;
-  filter: drop-shadow(0 40px 80px black);
-  transition: opacity 1100ms cubic-bezier(.16, 1, .3, 1);
-  translate: 0 clamp(22px, 4svh, 42px);
+  inset: 0;
 }
 
-/* The forge canvas is alpha-transparent, so the static ribbon has to leave once it is live. */
-.hero-static[data-dimmed="true"] {
+.hero-still img {
+  position: absolute;
+  left: 50%;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  translate: -50% 0;
+}
+
+.hero-live {
   opacity: 0;
+  /* Add the weighted transparent layers so matching pixels keep their brightness mid-fade. */
+  mix-blend-mode: plus-lighter;
 }
 
-.hero-static path {
-  fill: none;
-  stroke-linecap: round;
+.hero-scene:is([data-scene="fading"], [data-scene="live"]) :is(.hero-still, .hero-live) {
+  transition: opacity 360ms ease;
+}
+
+.hero-scene:not([data-scene="still"]) .hero-still { opacity: 0; }
+.hero-scene:not([data-scene="still"]) .hero-live { opacity: 1; }
+
+/* The ribbon ends just above the bottom labels, which would otherwise lose contrast when they
+   rise over it. Moves with them; the fallback covers the first paint and disabled JavaScript. */
+.hero-fade {
+  position: absolute;
+  inset: calc(var(--row-top, 100% - 9rem) - 32px) 0 -100px;
+  background: linear-gradient(180deg, transparent, var(--surface-bg) 56px);
 }
 
 /* Vignette, scanlines and film grain, in that stacking order. Kept at z-index 2 so it sits
-   over the canvas and the fallback ribbon but under .hero-content — a vignette strong enough
+   over the ribbon but under .hero-content — a vignette strong enough
    to shape the imagery would otherwise dim the spec row in the bottom corners. */
 .hero-grain {
   position: absolute;
@@ -790,14 +808,14 @@ a {
   transition: background 700ms cubic-bezier(.16, 1, .3, 1);
 }
 
-.material-section[data-stage="0"] .material-backdrop { background: radial-gradient(circle at 80% 45%, #566064, #101314 34%); }
-.material-section[data-stage="1"] .material-backdrop { background: linear-gradient(115deg, #0a0b0c 30%, #727778 50%, #121415 51%); }
-.material-section[data-stage="2"] .material-backdrop { background: radial-gradient(ellipse at 74% 48%, #7e5744, #30232d 20%, #101314 48%); }
-.material-section[data-stage="3"] .material-backdrop { background: radial-gradient(circle at 72% 48%, #d9d4bc 0 1%, #ad572c 2%, #2a1a19 14%, #101314 42%); }
-.material-section[data-stage="4"] .material-backdrop { background: linear-gradient(100deg, #101314 54%, #516675 60%, #81586d 68%, #ae794e 74%, #121415 83%); }
-.material-section[data-stage="5"] .material-backdrop { background: radial-gradient(circle at 72% 45%, #8c9190, #262a2b 24%, #101314 52%); }
-.material-section[data-stage="6"] .material-backdrop { background: linear-gradient(155deg, #111415 50%, #5d6262 50.2%, #0d0f10 53%); }
-.material-section[data-stage="7"] .material-backdrop { background: radial-gradient(ellipse at 78% 50%, #d0d1ca, #4b5051 9%, #141718 37%, #101314 60%); }
+.material-section[data-stage="0"] .material-backdrop { background: var(--material-light-cutting); }
+.material-section[data-stage="1"] .material-backdrop { background: var(--material-light-folding); }
+.material-section[data-stage="2"] .material-backdrop { background: var(--material-light-welding); }
+.material-section[data-stage="3"] .material-backdrop { background: var(--material-light-grinding); }
+.material-section[data-stage="4"] .material-backdrop { background: var(--material-light-heating); }
+.material-section[data-stage="5"] .material-backdrop { background: var(--material-light-joining); }
+.material-section[data-stage="6"] .material-backdrop { background: var(--material-light-balancing); }
+.material-section[data-stage="7"] .material-backdrop { background: var(--material-light-finishing); }
 
 .material-layout {
   position: relative;
@@ -829,17 +847,17 @@ a {
 .specimen-ring {
   position: absolute;
   inset: 8% 12%;
-  border: clamp(28px, 5vw, 68px) solid rgb(193 199 198 / 32%);
-  border-top-color: rgb(236 237 230 / 72%);
+  border: clamp(28px, 5vw, 68px) solid color-mix(in srgb, var(--surface-text) 30%, transparent);
+  border-top-color: color-mix(in srgb, var(--surface-text) 68%, transparent);
   border-radius: 50%;
-  box-shadow: inset 30px 20px 50px black, 20px 40px 100px black;
+  box-shadow: inset 30px 20px 50px var(--material-specimen-shadow), 20px 40px 100px var(--material-specimen-shadow);
   transform: perspective(700px) rotateX(63deg) rotateZ(-22deg);
   transition: transform 900ms cubic-bezier(.16, 1, .3, 1), border-color 600ms ease;
 }
 
 .material-section[data-stage="4"] .specimen-ring {
-  border-top-color: #aa7c59;
-  border-right-color: #465d76;
+  border-top-color: var(--palette-glow);
+  border-right-color: var(--palette-cool);
   transform: perspective(700px) rotateX(58deg) rotateZ(14deg) scale(1.08);
 }
 
@@ -854,7 +872,7 @@ a {
 .specimen-axis-x,
 .specimen-axis-y {
   position: absolute;
-  background: rgb(255 255 255 / 18%);
+  background: var(--surface-separator);
 }
 
 .specimen-axis-x { top: 50%; left: 0; width: 100%; height: 1px; }
@@ -1570,10 +1588,6 @@ a {
     display: none;
   }
 
-  .hero-static {
-    inset: 10% -45% 21% 0;
-  }
-
   .works-header,
   .process-header,
   .capabilities-head {
@@ -1809,16 +1823,19 @@ a {
     transition-duration: 0.01ms !important;
   }
 
+  .hero-scene .hero-still { opacity: 1 !important; transition-property: none !important; }
+  .hero-live { visibility: hidden; }
+
   /* With transitions collapsed, the scroll-driven backdrop and specimen would hard-cut
      between eight states on the way down the section. Hold them still instead. */
   .material-section .material-backdrop {
-    background: radial-gradient(circle at 78% 45%, #2b3033, #101314 46%) !important;
+    background: var(--material-light-rest) !important;
   }
 
   .material-section .specimen-ring {
     transform: perspective(700px) rotateX(63deg) rotateZ(-22deg) !important;
-    border-top-color: rgb(236 237 230 / 72%) !important;
-    border-right-color: rgb(193 199 198 / 32%) !important;
+    border-top-color: color-mix(in srgb, var(--surface-text) 68%, transparent) !important;
+    border-right-color: color-mix(in srgb, var(--surface-text) 30%, transparent) !important;
   }
 
   .material-stage.is-active {

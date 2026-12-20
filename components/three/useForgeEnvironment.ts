@@ -3,6 +3,7 @@
 import { useThree } from "@react-three/fiber";
 import { useEffect, useState } from "react";
 import * as THREE from "three";
+import { forgeColors, glslSrgb } from "@/app/_palette/palette";
 import { GLSL_COLOR } from "./forgeShaders";
 
 const vertexShader = /* glsl */ `
@@ -41,17 +42,17 @@ void main() {
   float sweep = 0.5 + 0.5 * sin(lon * 6.2831853 * 2.0);
   float sweepAlt = 0.5 + 0.5 * sin(lon * 6.2831853 * 3.0 + 2.1);
 
-  vec3 col = vec3(0.004, 0.005, 0.006);
-  col += vec3(0.016, 0.019, 0.022) * smoothstep(0.35, 1.0, lat);
+  vec3 col = ${glslSrgb(forgeColors.studioFloor)};
+  col += ${glslSrgb(forgeColors.studioCeiling)} * smoothstep(0.35, 1.0, lat);
 
   // Key: warm white, high and narrow.
-  col += srgbToLinear(vec3(1.000, 0.969, 0.910)) * 7.5 * strip(lat, 0.82, 0.055) * (0.35 + 0.65 * sweep);
+  col += ${glslSrgb(forgeColors.keyLight)} * 7.5 * strip(lat, 0.82, 0.055) * (0.35 + 0.65 * sweep);
   // Fill: cool and broad.
-  col += srgbToLinear(vec3(0.906, 0.929, 0.941)) * 2.2 * strip(lat, 0.58, 0.100) * (0.45 + 0.55 * sweepAlt);
+  col += ${glslSrgb(forgeColors.fillLight)} * 2.2 * strip(lat, 0.58, 0.100) * (0.45 + 0.55 * sweepAlt);
   // Rim: temper blue, opposite the key.
-  col += srgbToLinear(vec3(0.278, 0.416, 0.529)) * 2.6 * strip(lat, 0.34, 0.050) * (0.30 + 0.70 * (1.0 - sweep));
+  col += ${glslSrgb(forgeColors.blue)} * 2.6 * strip(lat, 0.34, 0.050) * (0.30 + 0.70 * (1.0 - sweep));
   // Forge pool: ember, below the horizon.
-  col += srgbToLinear(vec3(0.843, 0.357, 0.165)) * 1.6 * strip(lat, 0.10, 0.090);
+  col += ${glslSrgb(forgeColors.ember)} * 1.6 * strip(lat, 0.10, 0.090);
 
   // Fine horizontal structure. Perfectly smooth strips reflect as perfectly smooth bands,
   // which is the tell for a synthetic environment.

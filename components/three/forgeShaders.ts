@@ -1,3 +1,5 @@
+import { forgeColors, glslSrgb } from "@/app/_palette/palette";
+
 /**
  * Shared GLSL for the forge. These are template strings rather than .glsl files so the
  * chunks can be concatenated into three's own shader includes without a bundler loader.
@@ -57,10 +59,10 @@ vec3 oklabMix(vec3 a, vec3 b, float t) {
  */
 export const GLSL_TEMPER = /* glsl */ `
 vec3 temperRamp(float t) {
-  vec3 amber  = srgbToLinear(vec3(0.7216, 0.4627, 0.2275)); // --amber        #b8763a
-  vec3 ember  = srgbToLinear(vec3(0.8431, 0.3569, 0.1647)); // --ember        #d75b2a
-  vec3 violet = srgbToLinear(vec3(0.4078, 0.3137, 0.4353)); // --temper-violet #68506f
-  vec3 blue   = srgbToLinear(vec3(0.2784, 0.4157, 0.5294)); // --temper-blue  #476a87
+  vec3 amber  = ${glslSrgb(forgeColors.amber)};
+  vec3 ember  = ${glslSrgb(forgeColors.ember)};
+  vec3 violet = ${glslSrgb(forgeColors.violet)};
+  vec3 blue   = ${glslSrgb(forgeColors.blue)};
 
   t = clamp(t, 0.0, 1.0);
   if (t < 0.3333) return oklabMix(amber, ember, t / 0.3333);
