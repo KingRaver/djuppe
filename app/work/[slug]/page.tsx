@@ -49,7 +49,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   if ("layout" in project) {
     return (
-      <main id="main-content" className={styles.featuredPage}>
+      <main id="main-content" className={styles.featuredPage} data-surface="panel">
         <div className="container-wide">
           <Link className={`mono ${styles.back}`} href="/#works-register">
             <span aria-hidden="true">↖</span> Works register
@@ -81,7 +81,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   };
 
   return (
-    <main id="main-content" className="project-page" data-project={project.slug}>
+    <main id="main-content" className="project-page" data-surface="gallery" data-project={project.slug}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className="project-page-hero container-wide">
         <Link className="project-back mono" href="/#work">
@@ -139,7 +139,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </section>
       )}
 
-      <Link className="project-next" href={`/work/${next.slug}`}>
+      <Link className="project-next" data-surface="panel" href={`/work/${next.slug}`}>
         <div className="project-next-inner container-wide">
           <span className="section-kicker">Next object / {next.number}</span>
           <strong>{next.title}</strong>

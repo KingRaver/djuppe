@@ -34,7 +34,7 @@ npm start
 
 In `data/site.ts`, `statement.lead` and `statement.emphasis` set the two lines of the homepage headline. The second line is italic. The paragraph below uses `intro`. When editing it, check that the two “Sometimes” sentences each fit on one line on phones and desktops.
 
-Check the headline and introduction as the rotating ribbon’s highlights pass behind them. In `app/globals.css`, `.hero-copy` paints the letter fill over a 2px stroke, leaving a 1px dark outline. Forced colors mode disables the stroke.
+Check the headline and introduction as the rotating ribbon’s highlights pass behind them. In `app/globals.css`, `.hero-copy` paints the letter fill over a 2px stroke, leaving a 1px outline in the hero's background color. Forced colors mode disables the stroke.
 
 The large DJUPPE is drawn in `components/sections/HeroWordmark.tsx`, not set from a font, so changing the heading text does not change the artwork. Its size and position are under `.hero-title` and `.hero-wordmark` in `app/globals.css`. Forced colors mode shows the plain word instead.
 
@@ -70,7 +70,7 @@ Frame 55 is the full-resolution lead. The other ten frames use lower-resolution 
 
 ### Observation Tower and Quinta Mira Rio
 
-Place optimized files in `public/images/projects/` named `project-slug-01`, `-02`, and so on, then add `src: "/images/projects/project-slug-01.jpg"` to the matching image object in `data/projects.ts`. The existing `variant` stays as a procedural fallback and loading treatment. Use descriptive alt text that says what is visible, not “project image.”
+Place optimized files in `public/images/projects/` named `project-slug-01`, `-02`, and so on, then add `src: "/images/projects/project-slug-01.jpg"` to the matching image object in `data/projects.ts`. An image object without `src` shows a plain stand-in with a soft copper light; `variant` only names it in the corner mark. Use descriptive alt text that says what is visible, not “project image.”
 
 Order within a project's `images` array decides where each frame lands, so it is not a free list:
 

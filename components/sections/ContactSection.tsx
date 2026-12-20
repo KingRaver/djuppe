@@ -3,7 +3,7 @@ import { site } from "@/data/site";
 
 export function ContactSection() {
   return (
-    <section id="contact" className="contact-section" aria-labelledby="contact-title">
+    <section id="contact" className="contact-section" data-surface="contact" aria-labelledby="contact-title">
       <div className="contact-content container-wide">
         <p className="section-kicker">06 / Start a conversation</p>
         <h2 id="contact-title" className="contact-heading display">

@@ -28,7 +28,7 @@
 .displays {
   grid-template-columns: 2.22fr 1fr;
   padding-bottom: var(--space);
-  border-bottom: 1px solid #aba79e;
+  border-bottom: 1px solid var(--surface-separator);
 }
 
 .aside {

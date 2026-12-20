@@ -57,7 +57,7 @@ export function Flowers() {
               </div>
             </section>
 
-            <section id={workbench.id} className={gallery.slate} aria-labelledby="workbench-title">
+            <section id={workbench.id} data-surface="panel" aria-labelledby="workbench-title">
               <div className={`${gallery.wrap} ${styles.grid} ${styles.workbench}`}>
                 <div className={styles.title}>
                   <h2 id="workbench-title">{workbench.title}</h2>

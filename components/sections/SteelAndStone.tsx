@@ -45,7 +45,7 @@ export function SteelAndStone() {
             <section
               key={section.id}
               id={section.id}
-              className={section.id === "stands" ? gallery.slate : undefined}
+              data-surface={section.id === "stands" ? "panel" : undefined}
               aria-labelledby={`${section.id}-title`}
             >
               <div className={styles.section}>

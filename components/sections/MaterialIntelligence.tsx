@@ -35,7 +35,7 @@ export function MaterialIntelligence() {
   }, []);
 
   return (
-    <section className="material-section" data-stage={active} aria-labelledby="material-title">
+    <section className="material-section" data-surface="panel" data-stage={active} aria-labelledby="material-title">
       <div className="material-backdrop" aria-hidden="true" />
       <div className="material-layout container-wide">
         <div className="material-heading">

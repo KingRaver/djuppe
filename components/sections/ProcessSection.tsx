@@ -22,7 +22,7 @@ export function ProcessSection() {
   const current = reduceMotion ? steps.length - 1 : active;
 
   return (
-    <section id="process" ref={sectionRef} className="process-section" aria-labelledby="process-title">
+    <section id="process" ref={sectionRef} className="process-section" data-surface="process" aria-labelledby="process-title">
       <div className="container-wide">
         <div className="process-header">
           <div>
@@ -54,8 +54,8 @@ export function ProcessSection() {
               animate={{ pathOffset: current / steps.length }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             />
-            <text x="72" y="445" className="mono" fill="#454a49">DATUM / 0.000</text>
-            <text x="1020" y="55" className="mono" fill="#454a49">REV / 07</text>
+            <text x="72" y="445" className="mono">DATUM / 0.000</text>
+            <text x="1020" y="55" className="mono">REV / 07</text>
           </svg>
         </div>
 

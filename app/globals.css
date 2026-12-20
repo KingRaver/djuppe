@@ -5,18 +5,9 @@
 @import "@fontsource/ibm-plex-mono/500.css";
 
 :root {
-  --ink: #07090a;
-  --carbon: #101315;
-  --graphite: #1b1f22;
-  --steel: #9ba0a2;
-  --silver: #d9dddc;
-  --white: #f2f3ef;
+  /* The header line's ramp, until the header takes palette roles (R4). */
   --ember: #d75b2a;
-  --amber: #b8763a;
   --temper-blue: #476a87;
-  --temper-violet: #68506f;
-  --warning: #b33425;
-  --line: rgb(217 221 220 / 18%);
   --display: "Big Shoulders Display Variable", "Arial Narrow", sans-serif;
   --sans: "Manrope Variable", "Helvetica Neue", sans-serif;
   --mono: "IBM Plex Mono", monospace;
@@ -28,25 +19,25 @@
 
 html {
   scroll-behavior: smooth;
-  background: var(--ink);
-  scrollbar-color: #51575a var(--ink);
+  scrollbar-color: var(--palette-scrollbar-thumb) var(--palette-scrollbar-track);
 }
 
 body {
   margin: 0;
   overflow-x: hidden;
-  background: var(--ink);
-  color: var(--white);
   font-family: var(--sans);
   text-rendering: optimizeLegibility;
 }
 
-::selection {
-  background: var(--silver);
-  color: var(--ink);
+/* An element opts into a palette surface with data-surface; app/_palette/palette.ts hands the
+   roles to it and everything inside. It has to outrank `a { color: inherit }`, because some
+   surfaces are links. A surface's own gradient comes later in the cascade and wins. */
+[data-surface] {
+  background-color: var(--surface-bg);
+  color: var(--surface-text);
 }
 
-[data-surface] ::selection {
+::selection {
   background: var(--surface-inverse-bg);
   color: var(--surface-inverse-text);
 }
@@ -61,11 +52,17 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Ember clears 3:1 against both the furnace-black and the four bone-white sections;
-   the old white ring disappeared entirely on the light ones. */
+/* Each surface's copper, which clears 4.5:1 on it. */
 :focus-visible {
-  outline: 2px solid var(--ember);
+  outline: 2px solid var(--surface-focus);
   outline-offset: 4px;
+}
+
+/* These two draw the ring inside themselves. Outside, it would land on whatever surface is
+   next to them, where their copper has no contrast to speak of. */
+.skip-link:focus-visible,
+.project-next:focus-visible {
+  outline-offset: -6px;
 }
 
 /* The fixed header would otherwise sit on top of whatever an in-page link lands on. */
@@ -127,7 +124,6 @@ a {
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  color: #9fa5a4;
   font-family: var(--mono);
   font-size: 0.68rem;
   letter-spacing: 0.12em;
@@ -141,8 +137,13 @@ a {
   content: "";
 }
 
+/* Doubled so a neighbouring paragraph color, such as .about-copy p, cannot grey a label. */
+.section-kicker.section-kicker {
+  color: var(--surface-accent);
+}
+
 .hairline {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--surface-separator);
 }
 
 .reveal-mask {
@@ -155,6 +156,12 @@ a {
   inset: 0 0 auto;
   color: white;
   mix-blend-mode: difference;
+}
+
+/* Until the header takes palette roles (R4), its ring blends with its text. The hero's pale
+   copper would vanish where the bar passes over a light section. */
+.nav :focus-visible {
+  outline-color: currentColor;
 }
 
 /* Drawn in only once the bar has left the hero, so the top of the page stays uninterrupted.
@@ -303,14 +310,12 @@ a {
   flex-direction: column;
   justify-content: flex-end;
   padding: 100px 16px 34px;
-  background: #d9d9d4;
-  color: #101213;
 }
 
 .mobile-menu a {
   display: block;
   padding: 0.5rem 0;
-  border-top: 1px solid rgb(0 0 0 / 25%);
+  border-top: 1px solid var(--surface-separator);
   font-family: var(--display);
   font-size: clamp(3.8rem, 19vw, 7rem);
   font-weight: 620;
@@ -320,7 +325,7 @@ a {
 }
 
 .mobile-menu a[aria-current] {
-  color: #6d4327;
+  color: var(--surface-accent);
 }
 
 .mobile-menu-meta {
@@ -333,13 +338,12 @@ a {
   position: relative;
   min-height: 100svh;
   overflow: hidden;
+  /* Warm light behind the copper wordmark and the heated ribbon, and another across the top
+     strip, where the difference-blended bar needs something to bite on. */
   background:
-    radial-gradient(circle at 58% 48%, rgb(65 49 42 / 35%), transparent 28%),
-    /* The bar difference-blends against whatever is behind it, and the top strip used to be
-       flat #0a0c0d — white against near-black inverts to white, so the blend did nothing at
-       the one place everybody looks first. This gives it a gradient to bite on. */
-    radial-gradient(ellipse 62% 28% at 16% 0%, rgb(96 58 36 / 42%), transparent 70%),
-    linear-gradient(135deg, #060708, #111416 56%, #080a0b);
+    radial-gradient(circle at 58% 48%, color-mix(in srgb, var(--palette-glow) 24%, transparent), transparent 30%),
+    radial-gradient(ellipse 62% 28% at 16% 0%, color-mix(in srgb, var(--palette-glow) 20%, transparent), transparent 70%),
+    var(--surface-bg);
 }
 
 .hero::after {
@@ -348,8 +352,8 @@ a {
   pointer-events: none;
   content: "";
   background:
-    linear-gradient(90deg, transparent 49.95%, rgb(255 255 255 / 6%) 50%, transparent 50.05%),
-    linear-gradient(0deg, transparent 49.95%, rgb(255 255 255 / 4%) 50%, transparent 50.05%);
+    linear-gradient(90deg, transparent 49.95%, color-mix(in srgb, var(--surface-text) 6%, transparent) 50%, transparent 50.05%),
+    linear-gradient(0deg, transparent 49.95%, color-mix(in srgb, var(--surface-text) 4%, transparent) 50%, transparent 50.05%);
   /* Second layer lets the vertical rule carry on up through the bar, so the header reads as
      part of the drawing rather than floating over it. */
   mask-image:
@@ -392,8 +396,8 @@ a {
   inset: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(ellipse 82% 76% at 52% 46%, transparent 54%, rgb(3 4 4 / 52%) 100%),
-    repeating-linear-gradient(180deg, transparent 0 2px, rgb(0 0 0 / 5%) 3px 4px),
+    radial-gradient(ellipse 82% 76% at 52% 46%, transparent 54%, color-mix(in srgb, var(--surface-shade) 60%, transparent) 100%),
+    repeating-linear-gradient(180deg, transparent 0 2px, color-mix(in srgb, var(--surface-shade) 16%, transparent) 3px 4px),
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
   background-size: auto, auto, 240px 240px;
 }
@@ -451,13 +455,13 @@ a {
   margin-top: 18vh;
   /* Paint the fill last so only the outer 1px shows over ribbon highlights. */
   paint-order: stroke fill;
-  -webkit-text-stroke: 2px var(--ink);
+  -webkit-text-stroke: 2px var(--surface-bg);
 }
 
 @supports not (paint-order: stroke fill) {
   .hero-copy {
     -webkit-text-stroke-width: 0;
-    text-shadow: 0 0 2px var(--ink), 0 0 4px var(--ink);
+    text-shadow: 0 0 2px var(--surface-bg), 0 0 4px var(--surface-bg);
   }
 }
 
@@ -481,7 +485,6 @@ a {
   display: block;
   font: italic 15.5cqi/1 Georgia, "Times New Roman", serif;
   letter-spacing: -0.055em;
-  color: #f1e6db;
   text-transform: none;
   white-space: nowrap;
 }
@@ -489,7 +492,6 @@ a {
 .hero-copy p {
   max-width: 34ch;
   margin: 1.5rem 0 0;
-  color: #e1dbd3;
   font: normal clamp(1.125rem, 5.7cqi, 1.5625rem)/1.3 Georgia, "Times New Roman", serif;
   letter-spacing: -0.018em;
   text-wrap: balance;
@@ -501,7 +503,7 @@ a {
   grid-template-columns: 1fr 1fr 1fr;
   align-items: end;
   padding-top: 24px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--surface-separator);
 }
 
 .hero-enter {
@@ -516,18 +518,19 @@ a {
   display: grid;
   width: 28px;
   height: 28px;
-  border: 1px solid rgb(255 255 255 / 28%);
+  border: 1px solid var(--surface-control-border);
   place-items: center;
   transition: background 250ms ease, color 250ms ease;
 }
 
-.hero-enter:hover span:first-child {
-  background: var(--white);
-  color: var(--ink);
+.hero-enter:hover span:first-child,
+.hero-enter:focus-visible span:first-child {
+  background: var(--surface-inverse-bg);
+  color: var(--surface-inverse-text);
 }
 
 .hero-spec {
-  color: #888e8d;
+  color: var(--surface-muted);
 }
 
 .hero-spec:nth-child(2) {
@@ -546,15 +549,13 @@ a {
   bottom: 11%;
   left: 63%;
   width: 1px;
-  background: linear-gradient(transparent, #79523b 25%, #e7d1bf 52%, #43364c 70%, transparent);
+  background: linear-gradient(transparent, var(--palette-heat-warm) 25%, var(--palette-heat-light) 52%, var(--palette-cool) 70%, transparent);
   opacity: 0.7;
-  box-shadow: 0 0 22px rgb(215 91 42 / 50%);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--palette-glow) 45%, transparent);
 }
 
 .works {
   padding: clamp(7rem, 12vw, 12rem) 0;
-  background: #e3e3df;
-  color: #101213;
 }
 
 .works-header {
@@ -574,13 +575,9 @@ a {
   justify-self: end;
   max-width: 38ch;
   margin: 0;
-  color: #484d4d;
+  color: var(--surface-muted);
   font-size: clamp(0.95rem, 1.3vw, 1.15rem);
   line-height: 1.6;
-}
-
-.works .section-kicker {
-  color: #555b5b;
 }
 
 .project-feature {
@@ -616,17 +613,17 @@ a {
 
 .project-feature-info p {
   margin: 0;
-  color: #4d5252;
+  color: var(--surface-muted);
   font-size: 0.9rem;
   line-height: 1.6;
 }
 
-/* Prose note on the dark home ground. Sits where measured data used to. */
+/* Prose note. Sits where measured data used to. */
 .project-note {
   display: block;
   max-width: 44ch;
   margin-top: 0.75rem;
-  color: #9fa5a4;
+  color: var(--surface-muted);
   font-family: var(--sans);
   font-size: 0.95rem;
   line-height: 1.6;
@@ -637,105 +634,6 @@ a {
 
 .project-link {
   display: block;
-}
-
-.project-link .project-media::after {
-  transition: transform 800ms cubic-bezier(.16, 1, .3, 1), opacity 500ms ease;
-}
-
-.project-link:hover .project-media::after {
-  opacity: 0.72;
-  transform: scale(1.06) rotate(-1deg);
-}
-
-.study-row {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.45fr) minmax(0, 1fr);
-  gap: clamp(3rem, 9vw, 10rem);
-  align-items: center;
-  margin-bottom: clamp(8rem, 14vw, 15rem);
-  padding-inline: clamp(0px, 7vw, 110px);
-}
-
-.study-row .project-media {
-  height: min(92vh, 800px);
-}
-
-.study-copy .project-title {
-  font-size: clamp(4.5rem, 9vw, 9.5rem);
-}
-
-.study-copy p {
-  max-width: 42ch;
-  margin: 2rem 0;
-  color: #4d5252;
-  line-height: 1.7;
-}
-
-.project-pair {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: clamp(1.5rem, 4vw, 5rem);
-  align-items: end;
-  margin-bottom: clamp(8rem, 14vw, 15rem);
-}
-
-.pair-item:nth-child(2) {
-  transform: translateY(10%);
-}
-
-.pair-item .project-media {
-  height: min(60vw, 760px);
-}
-
-.pair-item:nth-child(2) .project-media {
-  height: min(47vw, 600px);
-}
-
-.pair-item .project-title {
-  margin-top: 1.2rem;
-  font-size: clamp(3.1rem, 6vw, 6.5rem);
-}
-
-.pair-meta {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 1rem;
-  padding-top: 0.8rem;
-  border-top: 1px solid rgb(0 0 0 / 25%);
-}
-
-.horizontal-work {
-  margin-bottom: clamp(9rem, 15vw, 16rem);
-}
-
-.horizontal-frame {
-  display: grid;
-  grid-template-columns: 1fr 2.2fr;
-  min-height: min(70vw, 850px);
-  background: #0c0e0f;
-  color: var(--white);
-}
-
-.horizontal-copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(2rem, 5vw, 5rem);
-}
-
-.horizontal-copy .project-title {
-  font-size: clamp(4rem, 7vw, 8rem);
-}
-
-.horizontal-copy p {
-  color: #aeb3b2;
-  line-height: 1.7;
-}
-
-.horizontal-frame .project-media {
-  height: 100%;
-  min-height: 540px;
 }
 
 .measured-work {
@@ -754,9 +652,7 @@ a {
   z-index: 2;
   margin-left: -8vw;
   padding: clamp(2rem, 4vw, 4rem);
-  border: 1px solid rgb(255 255 255 / 16%);
-  background: #181b1c;
-  color: var(--white);
+  border: 1px solid var(--surface-separator);
 }
 
 .measured-copy .project-title {
@@ -765,7 +661,7 @@ a {
 
 .dimension-list {
   margin-top: 3rem;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--surface-separator);
 }
 
 .dimension-list div {
@@ -773,7 +669,7 @@ a {
   justify-content: space-between;
   gap: 1rem;
   padding-block: 0.75rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--surface-separator);
 }
 
 .works-index {
@@ -781,7 +677,7 @@ a {
   grid-template-columns: 1fr 2fr;
   gap: 2rem;
   padding-top: 2rem;
-  border-top: 1px solid rgb(0 0 0 / 25%);
+  border-top: 1px solid var(--surface-separator);
 }
 
 /* These rows animate transform, not padding: padding reflows the whole register on every frame. */
@@ -790,7 +686,7 @@ a {
   grid-template-columns: 60px 1fr auto;
   align-items: center;
   padding: 1.5rem 0;
-  border-bottom: 1px solid rgb(0 0 0 / 18%);
+  border-bottom: 1px solid var(--surface-separator);
   transition: background 350ms ease;
 }
 
@@ -800,7 +696,7 @@ a {
 
 .works-index-list a:hover,
 .works-index-list a:focus-visible {
-  background: rgb(255 255 255 / 42%);
+  background: var(--surface-hover-fill);
 }
 
 .works-index-list a:hover span:first-child,
@@ -826,7 +722,7 @@ a {
   position: relative;
   overflow: hidden;
   min-height: 320px;
-  background: #151819;
+  background-color: var(--surface-photo);
   isolation: isolate;
   /* Explicit, because `normal` behaves as `start` — not `stretch` — once a box
      carries an aspect ratio, and a photograph with a native-size cap does. Left
@@ -836,14 +732,10 @@ a {
   justify-self: stretch;
 }
 
-.project-media::before,
-.project-media::after {
+.project-media::before {
   position: absolute;
   inset: 0;
   content: "";
-}
-
-.project-media::before {
   z-index: 2;
   pointer-events: none;
   opacity: 0.22;
@@ -852,18 +744,14 @@ a {
   mix-blend-mode: overlay;
 }
 
-.project-media::after {
-  z-index: 1;
-}
-
 .project-media img {
   object-fit: cover;
 }
 
-/* The variant is a stand-in for a missing photograph. Once there is a real one
-   it must not paint over it — only the grain layer stays. */
-.project-media.is-photographic::after {
-  content: none;
+/* The stand-in for a missing photograph: the surface with a soft copper light. */
+.project-media:not(.is-photographic),
+.portrait:not(.is-photographic) {
+  background-image: radial-gradient(circle at 70% 35%, color-mix(in srgb, var(--palette-glow) 40%, transparent), transparent 48%);
 }
 
 /* Survey datum: one hairline set to the true horizon in the photograph, with a
@@ -936,109 +824,19 @@ a {
   letter-spacing: 0.08em;
 }
 
-.media-arc {
-  background: radial-gradient(circle at 70% 35%, #5b493e, #17191a 38%, #08090a 76%);
-}
-
-.media-arc::after {
-  inset: 10% -20% -40% 12%;
-  border: clamp(45px, 8vw, 130px) solid transparent;
-  border-top-color: #6c7071;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at top, #d4d5d2 0 1%, #5d6264 7%, #16191a 35%, transparent 36%);
-  box-shadow: inset 0 20px 20px rgb(255 255 255 / 15%), 0 -10px 30px rgb(204 126 74 / 15%);
-  transform: rotate(-18deg);
-}
-
-.media-temper {
-  background: #17191a;
-}
-
-.media-temper::after {
-  inset: -20%;
-  background:
-    linear-gradient(103deg, transparent 30%, rgb(219 215 191 / 38%) 40%, transparent 42%),
-    radial-gradient(ellipse at 48% 56%, #d8c7aa, #a97044 10%, #633e5b 20%, #244f68 30%, #17191a 52%);
-  transform: rotate(8deg) scale(1.2);
-  filter: contrast(1.25) saturate(0.85);
-}
-
-.media-fold {
-  background: linear-gradient(135deg, #070809, #33383a 48%, #0a0b0c 49%, #1c2021);
-}
-
-.media-fold::after {
-  inset: 15% 8%;
-  clip-path: polygon(5% 34%, 73% 0, 95% 72%, 34% 100%);
-  background: linear-gradient(118deg, #191d1f, #d1d4d2 44%, #454a4c 45%, #101214 72%);
-  box-shadow: 40px 50px 80px black;
-}
-
-.media-seam {
-  background: radial-gradient(ellipse at 50% 100%, #4a2419, #17191a 44%, #090a0b 75%);
-}
-
-.media-seam::after {
-  inset: -10% 46%;
-  background: linear-gradient(90deg, transparent, #ffbf83 42%, #f5f1db 50%, #87513b 58%, transparent);
-  box-shadow: 0 0 50px #d75b2a, 0 0 140px rgb(215 91 42 / 65%);
-  transform: rotate(7deg);
-}
-
-.media-mesh {
-  background-color: #111719;
-  background-image:
-    linear-gradient(rgb(108 150 157 / 13%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(108 150 157 / 13%) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-.media-mesh::after {
-  inset: 14%;
-  border: 1px solid #77989b;
-  background:
-    linear-gradient(33deg, transparent 49.8%, #8da7a8 50%, transparent 50.2%),
-    radial-gradient(circle at 20% 80%, transparent 0 9%, #8da7a8 9.3% 9.6%, transparent 10%),
-    radial-gradient(circle at 75% 30%, transparent 0 16%, #8da7a8 16.3% 16.6%, transparent 17%);
-  clip-path: polygon(0 25%, 72% 0, 100% 75%, 28% 100%);
-  opacity: 0.7;
-}
-
-.media-horizon {
-  background: linear-gradient(#0d0f10 0 42%, #212527 42% 44%, #090a0b 44%);
-}
-
-.media-horizon::after {
-  inset: 37% -5% 43%;
-  background: linear-gradient(90deg, #17191a, #8b684d 20%, #414f72 36%, #78536c 50%, #b58a5a 68%, #272a2b 90%);
-  box-shadow: 0 -10px 45px rgb(115 81 93 / 40%);
-  transform: perspective(700px) rotateX(48deg) rotateZ(-2deg);
-}
-
-.media-machine {
-  background: radial-gradient(circle at 44% 40%, #384045, #111315 36%, #070809 70%);
-}
-
-.media-machine::after {
-  inset: 20%;
-  border: clamp(30px, 5vw, 76px) solid #343b3e;
-  border-radius: 50%;
-  background: radial-gradient(circle, #08090a 0 18%, #828b8c 19% 22%, #141719 23% 44%, #566063 45% 48%, #0d0f10 49%);
-  box-shadow: inset 15px 12px 25px rgb(255 255 255 / 16%), 30px 40px 70px black;
-  transform: perspective(600px) rotateX(62deg) rotateZ(24deg);
-}
-
 .material-section {
   position: relative;
   min-height: 100svh;
   padding: clamp(7rem, 12vw, 12rem) 0;
   overflow: hidden;
-  background: #101314;
 }
 
+/* The stage light is laid over the panel color. */
 .material-backdrop {
   position: absolute;
   inset: 0;
+  mix-blend-mode: screen;
+  opacity: 0.8;
   transition: background 700ms cubic-bezier(.16, 1, .3, 1);
 }
 
@@ -1095,6 +893,14 @@ a {
   transform: perspective(700px) rotateX(58deg) rotateZ(14deg) scale(1.08);
 }
 
+/* The badge is white over a photograph. On a surface, here and on the stand-in for a missing
+   photograph, it takes the surface's roles instead. */
+.project-media:not(.is-photographic) .media-mark,
+.material-specimen .media-mark {
+  border-color: var(--surface-control-border);
+  color: var(--surface-muted);
+}
+
 .specimen-axis-x,
 .specimen-axis-y {
   position: absolute;
@@ -1109,7 +915,7 @@ a {
   margin-top: 18vh;
 }
 
-/* The stage backdrop swings from near-black to near-white; this keeps the reading column
+/* The stage light swings from nothing to near-white; this keeps the reading column
    on a known surface instead of letting contrast follow the gradient. */
 .material-stages::before {
   position: absolute;
@@ -1119,10 +925,10 @@ a {
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgb(10 12 13 / 0%),
-    rgb(10 12 13 / 88%) 9%,
-    rgb(10 12 13 / 88%) 91%,
-    rgb(10 12 13 / 0%)
+    transparent,
+    color-mix(in srgb, var(--surface-bg) 90%, transparent) 9%,
+    color-mix(in srgb, var(--surface-bg) 90%, transparent) 91%,
+    transparent
   );
 }
 
@@ -1134,27 +940,27 @@ a {
   gap: 1.5rem;
   min-height: 25vh;
   padding: 1.6rem 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--surface-separator);
   transition: border-color 350ms ease, transform 600ms cubic-bezier(.16, 1, .3, 1);
 }
 
 .material-stage.is-active {
-  border-top-color: rgb(228 177 138 / 55%);
+  border-top-color: var(--surface-active-rule);
   transform: translateX(-16px);
 }
 
 .material-stage-index {
-  color: #878d8c;
+  color: var(--surface-muted);
   transition: color 350ms ease;
 }
 
 .material-stage.is-active .material-stage-index {
-  color: #e4b18a;
+  color: var(--surface-active-accent);
 }
 
 .material-stage h3 {
   margin: 0;
-  color: #6f7574;
+  color: var(--surface-muted);
   font-family: var(--display);
   font-size: clamp(3rem, 6vw, 6rem);
   font-weight: 580;
@@ -1165,24 +971,22 @@ a {
 }
 
 .material-stage.is-active h3 {
-  color: var(--white);
+  color: var(--surface-active-text);
 }
 
 .material-stage p {
   max-width: 40ch;
-  color: #9aa09f;
+  color: var(--surface-muted);
   line-height: 1.65;
   transition: color 350ms ease;
 }
 
 .material-stage.is-active p {
-  color: #c3c8c7;
+  color: var(--surface-active-text);
 }
 
 .process-section {
   padding: clamp(7rem, 12vw, 12rem) 0;
-  background: #d5d3cc;
-  color: #121415;
 }
 
 .process-header {
@@ -1201,7 +1005,7 @@ a {
 .process-header p {
   max-width: 44ch;
   margin: 0 0 1rem;
-  color: #4c5150;
+  color: var(--surface-muted);
   line-height: 1.7;
 }
 
@@ -1209,8 +1013,8 @@ a {
   position: relative;
   height: clamp(260px, 38vw, 520px);
   margin: clamp(4rem, 8vw, 8rem) 0 2rem;
-  border: 1px solid rgb(0 0 0 / 24%);
-  background-image: linear-gradient(rgb(0 0 0 / 6%) 1px, transparent 1px), linear-gradient(90deg, rgb(0 0 0 / 6%) 1px, transparent 1px);
+  border: 1px solid var(--surface-separator);
+  background-image: linear-gradient(color-mix(in srgb, var(--surface-text) 8%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--surface-text) 8%, transparent) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
@@ -1221,16 +1025,20 @@ a {
 
 .process-line {
   fill: none;
-  stroke: #1a1d1e;
+  stroke: var(--surface-text);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
 
 .process-hot {
   fill: none;
-  stroke: #a4452a;
+  stroke: var(--surface-accent);
   stroke-width: 3;
   vector-effect: non-scaling-stroke;
+}
+
+.process-drawing text {
+  fill: var(--surface-muted);
 }
 
 .process-steps {
@@ -1238,7 +1046,7 @@ a {
   grid-template-columns: repeat(7, 1fr);
   margin: 0;
   padding: 0;
-  border-top: 1px solid rgb(0 0 0 / 30%);
+  border-top: 1px solid var(--surface-separator);
   list-style: none;
 }
 
@@ -1246,13 +1054,13 @@ a {
 .process-step {
   min-width: 0;
   padding: 1rem 0.6rem 1rem 0;
-  border-right: 1px solid rgb(0 0 0 / 18%);
-  color: #565b5a;
+  border-right: 1px solid var(--surface-separator);
+  color: var(--surface-muted);
   transition: color 300ms ease;
 }
 
 .process-step.is-active {
-  color: #121415;
+  color: var(--surface-active-text);
 }
 
 .process-step strong {
@@ -1266,7 +1074,6 @@ a {
 
 .about-section {
   padding: clamp(7rem, 12vw, 12rem) 0;
-  background: #0b0d0e;
 }
 
 .about-grid {
@@ -1280,19 +1087,7 @@ a {
   position: relative;
   min-height: min(75vw, 920px);
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 36%, #85827b 0 6%, #343638 7% 13%, transparent 14%),
-    radial-gradient(ellipse at 50% 61%, #282b2c 0 22%, transparent 23%),
-    linear-gradient(115deg, #090a0b 0 35%, #4a4c4b 50%, #121415 70%);
-  filter: grayscale(0.7);
-}
-
-.portrait::before {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background: linear-gradient(90deg, transparent 58%, rgb(232 218 191 / 30%) 60%, transparent 64%);
-  filter: blur(12px);
+  background-color: var(--surface-photo);
 }
 
 .portrait::after {
@@ -1305,17 +1100,6 @@ a {
 
 .portrait img {
   object-fit: cover;
-}
-
-/* The gradient study and light sweep are a stand-in for a missing photograph;
-   once there is a real one, only the corner frame stays. */
-.portrait.is-photographic {
-  background: #151819;
-  filter: none;
-}
-
-.portrait.is-photographic::before {
-  content: none;
 }
 
 .portrait-label {
@@ -1342,7 +1126,7 @@ a {
 
 .about-copy p {
   max-width: 43ch;
-  color: #b7bcba;
+  color: var(--surface-muted);
   font-size: clamp(1rem, 1.35vw, 1.2rem);
   line-height: 1.75;
 }
@@ -1353,7 +1137,6 @@ a {
 
 .capabilities-section {
   padding: clamp(7rem, 11vw, 11rem) 0;
-  background: #151819;
 }
 
 .capabilities-head {
@@ -1372,7 +1155,7 @@ a {
 .capabilities-head p {
   justify-self: end;
   max-width: 38ch;
-  color: #9ca2a0;
+  color: var(--surface-muted);
   line-height: 1.7;
 }
 
@@ -1386,7 +1169,7 @@ a {
   gap: 1rem;
   align-items: baseline;
   padding: clamp(1.4rem, 2.4vw, 2.2rem) 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--surface-separator);
   transition: color 300ms ease;
 }
 
@@ -1395,11 +1178,11 @@ a {
 }
 
 .capability-item:last-child {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--surface-separator);
 }
 
 .capability-item:hover {
-  color: #e4b18a;
+  color: var(--surface-accent);
 }
 
 .capability-item:hover span,
@@ -1424,7 +1207,7 @@ a {
 .capability-item p {
   justify-self: end;
   margin: 0;
-  color: #8f9594;
+  color: var(--surface-muted);
   font-size: 0.78rem;
 }
 
@@ -1436,17 +1219,17 @@ a {
   padding: 130px 0 36px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 84%, rgb(186 70 34 / 30%), transparent 25%),
-    radial-gradient(ellipse at 50% 100%, #402119, #120e0d 45%, #070809 72%);
+    radial-gradient(circle at 50% 84%, color-mix(in srgb, var(--palette-glow) 30%, transparent), transparent 30%),
+    var(--surface-bg);
 }
 
 .contact-section::before {
   position: absolute;
   inset: 12% 8% 4%;
-  border: 1px solid rgb(255 255 255 / 10%);
+  border: 1px solid color-mix(in srgb, var(--surface-text) 16%, transparent);
   border-radius: 50% 50% 4% 4%;
   content: "";
-  box-shadow: inset 0 -90px 160px rgb(186 70 34 / 12%);
+  box-shadow: inset 0 -90px 160px color-mix(in srgb, var(--palette-glow) 14%, transparent);
 }
 
 .contact-content {
@@ -1467,8 +1250,8 @@ a {
   grid-template-columns: 1fr auto;
   align-items: center;
   padding: 1.6rem 0;
-  border-top: 1px solid rgb(255 255 255 / 35%);
-  border-bottom: 1px solid rgb(255 255 255 / 35%);
+  border-top: 1px solid var(--surface-control-border);
+  border-bottom: 1px solid var(--surface-control-border);
   font-family: var(--display);
   font-size: clamp(2rem, 5vw, 5.5rem);
   font-weight: 560;
@@ -1485,7 +1268,7 @@ a {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: var(--white);
+  background: var(--surface-inverse-bg);
   content: "";
   transform: scaleY(0);
   transform-origin: bottom;
@@ -1494,7 +1277,7 @@ a {
 
 .contact-link:hover,
 .contact-link:focus-visible {
-  color: var(--ink);
+  color: var(--surface-inverse-text);
 }
 
 .contact-link:hover::before,
@@ -1534,14 +1317,8 @@ a {
   justify-content: space-between;
   margin-top: 8rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--surface-separator, var(--line));
-  /* The fallbacks cover the homepage, whose contact section takes no surface until R3. */
-  color: var(--surface-muted, #858b89);
-}
-
-.project-page {
-  background: #d9d9d4;
-  color: #111314;
+  border-top: 1px solid var(--surface-separator);
+  color: var(--surface-muted);
 }
 
 .project-page-hero {
@@ -1559,8 +1336,8 @@ a {
   gap: 0.5rem;
   width: max-content;
   padding-block: 0.4rem;
-  border-bottom: 1px solid rgb(0 0 0 / 30%);
-  color: #4c5150;
+  border-bottom: 1px solid var(--surface-separator);
+  color: var(--surface-muted);
   transition: color 250ms ease, border-color 250ms ease;
 }
 
@@ -1570,8 +1347,8 @@ a {
 
 .project-back:hover,
 .project-back:focus-visible {
-  border-bottom-color: rgb(0 0 0 / 70%);
-  color: #101213;
+  border-bottom-color: var(--surface-text);
+  color: var(--surface-text);
 }
 
 .project-back:hover span,
@@ -1664,7 +1441,7 @@ a {
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
   padding: 1.4rem 0 1.1rem;
-  border-top: 1px solid rgb(0 0 0 / 28%);
+  border-top: 1px solid var(--surface-separator);
 }
 
 /* Prose deliberately breaks the notation grid: it is the one line in this
@@ -1672,7 +1449,7 @@ a {
 .project-page-note {
   max-width: 46ch;
   padding-bottom: 2rem;
-  color: rgb(7 9 10 / 62%);
+  color: var(--surface-muted);
   font-size: clamp(1.05rem, 1.5vw, 1.35rem);
   line-height: 1.5;
   text-wrap: pretty;
@@ -1711,7 +1488,7 @@ a {
 .project-story-body p {
   max-width: 48ch;
   margin: 0;
-  color: #3f4443;
+  color: var(--surface-muted);
   font-size: clamp(1rem, 1.3vw, 1.2rem);
   line-height: 1.8;
 }
@@ -1722,7 +1499,7 @@ a {
 
 .fabrication-notes {
   margin-top: 4rem;
-  border-top: 1px solid rgb(0 0 0 / 25%);
+  border-top: 1px solid var(--surface-separator);
 }
 
 .fabrication-notes li {
@@ -1730,7 +1507,7 @@ a {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.9rem 0;
-  border-bottom: 1px solid rgb(0 0 0 / 16%);
+  border-bottom: 1px solid var(--surface-separator);
   font-family: var(--mono);
   font-size: 0.68rem;
   list-style: none;
@@ -1762,8 +1539,6 @@ a {
 .project-next {
   display: block;
   padding: clamp(5rem, 9vw, 9rem) 0;
-  background: #0c0e0f;
-  color: var(--white);
 }
 
 .project-next-inner {
@@ -1783,8 +1558,6 @@ a {
 
 .project-page-footer {
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
-  background: var(--surface-bg);
-  color: var(--surface-text);
 }
 
 .project-page-footer .site-footer {
@@ -1795,7 +1568,6 @@ a {
   min-height: 100svh;
   display: grid;
   place-items: center;
-  background: var(--ink);
   text-align: center;
 }
 
@@ -1910,28 +1682,6 @@ a {
     grid-column: auto;
   }
 
-  .study-row {
-    grid-template-columns: 0.65fr 1fr;
-    gap: 1.4rem;
-    padding: 0;
-  }
-
-  .study-row .project-media {
-    height: 65svh;
-  }
-
-  .project-pair {
-    gap: 1rem;
-  }
-
-  .horizontal-frame {
-    grid-template-columns: 1fr;
-  }
-
-  .horizontal-frame .project-media {
-    min-height: 60svh;
-  }
-
   .measured-work {
     grid-template-columns: 1fr;
   }
@@ -2041,41 +1791,6 @@ a {
     height: 64svh;
   }
 
-  .study-row {
-    grid-template-columns: 1fr;
-  }
-
-  .study-row .project-media {
-    width: 64%;
-    height: 66svh;
-  }
-
-  .study-copy {
-    width: 86%;
-    margin-left: auto;
-    margin-top: -12vh;
-    padding: 1.5rem;
-    background: #e3e3df;
-    position: relative;
-    z-index: 2;
-  }
-
-  .project-pair {
-    grid-template-columns: 1fr;
-    gap: 5rem;
-  }
-
-  .pair-item:nth-child(2) {
-    width: 76%;
-    margin-left: auto;
-    transform: none;
-  }
-
-  .pair-item .project-media,
-  .pair-item:nth-child(2) .project-media {
-    height: 64svh;
-  }
-
   .measured-work .project-media {
     height: 64svh;
   }
@@ -2101,7 +1816,7 @@ a {
   }
 
   .process-step {
-    border-bottom: 1px solid rgb(0 0 0 / 18%);
+    border-bottom: 1px solid var(--surface-separator);
   }
 
   /* Seven steps in a two-up grid leaves the last one stranded; give the terminal step the row. */

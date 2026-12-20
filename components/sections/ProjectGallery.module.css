@@ -1,16 +1,5 @@
 .gallery {
-  --slate: #303d46;
-  --accent: #924425;
-  color: #21201d;
-  background: #fff1d6;
   line-height: 1.6;
-}
-
-.slate,
-.viewer {
-  --accent: #ffb48e;
-  color: var(--on-slate, #eeeae2);
-  background: var(--slate);
 }
 
 .bar,
@@ -31,14 +20,10 @@
   letter-spacing: 0.07em;
 }
 
-.gallery :focus-visible {
-  outline-color: currentColor;
-}
-
 .bar a:hover,
 .frame:hover .caption,
 .viewer button:hover {
-  color: var(--accent);
+  color: var(--surface-accent);
 }
 
 .bar,
@@ -82,7 +67,7 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 19px;
-  color: var(--accent);
+  color: var(--surface-accent);
 }
 
 .kicker::before {
@@ -134,7 +119,7 @@
 }
 
 .viewer::backdrop {
-  background: var(--slate);
+  background: var(--surface-bg);
 }
 
 body:has(.viewer[open]) {
@@ -165,7 +150,7 @@ body:has(.viewer[open]) {
 }
 
 .position {
-  color: var(--accent);
+  color: var(--surface-accent);
 }
 
 @media (max-width: 660px) {

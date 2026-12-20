@@ -174,6 +174,7 @@ function SiteNavigation({ pathname }: { pathname: string }) {
             ref={menuRef}
             id="mobile-navigation"
             className="mobile-menu"
+            data-surface="gallery"
             aria-label="Mobile navigation"
             initial={reduceMotion ? false : { y: "-100%" }}
             animate={{ y: 0 }}

@@ -14,6 +14,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **Every page now uses the Blue & Limestone colors.** The homepage sections, project pages, galleries, photo viewers, phone menu, skip link and 404 take their approved colors, with copper for section labels, focus rings and hover states. Layouts and photographs are unchanged. Slate & Chalk is built in but has no switch yet. The header and the hero artwork still have their earlier treatment, so the header is faint over the blue hero and the green contact section until it is redesigned.
 - **DJUPPE on the homepage is now drawn in ivory over stepped copper layers.** The wordmark stands out from the rotating ribbon at desktop and phone sizes.
 - **The homepage introduction now ends with “Sometimes the shape finds me.”** The second sentence echoes “Sometimes I know the shape.” and leaves room for discovery in the making.
 - **Djuppe introduces the work in his own words.** The homepage opens with “An instinct for the in-between.” The title and footer use DJUPPE alone to leave room for work across media. Shared homepage links pair “Form follows fascination.” with the Filament drawing and a first-person description.

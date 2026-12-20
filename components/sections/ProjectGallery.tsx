@@ -59,8 +59,8 @@ export function ProjectGallery({ sections, photos, footerTitle, className = "", 
   }
 
   return (
-    <div className={`${styles.gallery} ${className}`} id="top">
-      <header className={styles.slate}>
+    <div className={`${styles.gallery} ${className}`} data-surface="gallery" id="top">
+      <header data-surface="panel">
         <div className={styles.bar}>
           <Link className={styles.brand} href="/" aria-label="Djuppe, home">Djuppe</Link>
           <nav aria-label="Gallery sections">
@@ -77,7 +77,7 @@ export function ProjectGallery({ sections, photos, footerTitle, className = "", 
         {children(frame)}
       </main>
 
-      <footer className={styles.slate}>
+      <footer data-surface="panel">
         <div className={styles.bar}>
           <Link href="/#works-register">Djuppe / {footerTitle}</Link>
           <a href="#top">Back to top ↑</a>
@@ -86,6 +86,7 @@ export function ProjectGallery({ sections, photos, footerTitle, className = "", 
 
       <dialog
         className={styles.viewer}
+        data-surface="panel"
         ref={dialog}
         aria-label="Photo viewer"
         onClose={() => setIndex(null)}

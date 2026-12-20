@@ -2,7 +2,7 @@
 
 Type: plan  
 Status: open  
-Last verified: 2026-12-20 at `304efe0` plus the R2 changes  
+Last verified: 2026-12-20 at `35ab00c` plus the R3 changes  
 Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_AUDIT.md)
 
 **Goal:** Give every Djuppe page and user-facing surface one cohesive color system. Blue & Limestone is the default and Slate & Chalk is the alternate. Both palettes are cool, and copper warmth carries through them as accents.
@@ -275,11 +275,23 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
   - Verified: 2026-12-20. The project-page footer takes the Panel pair. On a production build at 1440, 390 and 320 px, over four project routes, both palettes gave the expected colors (muted text 4.61:1 and 4.60:1), with no overflow or console errors. `npm run lint`, `npm run typecheck`, `npm test` (40/40) and `npm run build` passed. The full preview matrix made 258 captures with no capture problems and no contrast findings. Safari/WebKit was not checked. Still unconverted: the homepage footer keeps today's grey until R3 gives the contact section its surface.
 - **Done when:** both palettes define every required role, the A12 test runs in `npm test`, and the representative component passes the matrix.
 
-### [ ] R3 — Recolor every page and component
+### [x] R3 — Recolor every page and component
 
-- [ ] Migrate the homepage sections, skip link, focus styles, mobile menu and footer to palette roles. The header is out of scope here (R4).
-- [ ] Migrate the editorial project pages, featured work on the homepage and detail routes, the three galleries, both viewers and the 404. Keep the photos, framing, links and viewer behavior as they are. (DA-01, DA-02, DA-04)
-- [ ] Inspect every route in both palettes at desktop and phone widths and run the interaction matrix.
+- [x] Migrate the homepage sections, skip link, focus styles, mobile menu and footer to palette roles. The header is out of scope here (R4).
+  - Verified: 2026-12-20. Each section, the menu and the skip link take their surface from `data-surface`; the footer follows its section. On a production build with no preview overrides, computed colors were compared element by element with the approved preview applied to `35ab00c`, at 1440, 390 and 320 px in both palettes, including hover, focus and menu states. The remaining differences are the intended ones listed below. `npm run lint`, `npm run typecheck`, `npm test` (40/40) and `npm run build` passed.
+- [x] Migrate the editorial project pages, featured work on the homepage and detail routes, the three galleries, both viewers and the 404. Keep the photos, framing, links and viewer behavior as they are. (DA-01, DA-02, DA-04)
+  - Verified: 2026-12-20. Same comparison over all eight public routes and an invalid slug. Every element's position and size matched the build before the change (no difference over 1 px at any of the three widths, and no horizontal overflow). Both viewers open and close on Escape, the gallery viewer steps its whole set, and direct image links load with JavaScript off. Colors after client-side navigation, back, forward and reload matched a fresh load, with no console errors.
+- [x] Inspect every route in both palettes at desktop and phone widths and run the interaction matrix.
+  - Verified: 2026-12-20. [`render.mjs`](../scripts/palette-preview/README.md) against the local production build: 258 captures, no contrast findings, no capture problems. Page captures were reviewed in both palettes at 1440 px and in combined sheets at 390 px, with a sample of states. The tool still draws a placeholder header, colors the Material Intelligence specimen (R5) and simulates the hero still (R5), so the real header and reduced-motion hero were also captured without it. Not checked: Safari/WebKit, and the manifest, icons and share images, which this phase does not change.
+- Differences from the approved captures (2026-12-20):
+  - The Material Intelligence ring and axes keep their neutral tones until R5. The stage light is laid over the panel color as approved.
+  - The hero keeps its grain and scanlines, which the preview had dropped. The vignette and scanlines now use the hero color.
+  - The stand-in for a missing photograph is the surface with a soft copper light, as the role map says. The seven drawn studies and the portrait study are removed; no published work showed them.
+  - The specimen label takes secondary text, so it reads on Blue.
+  - The skip link and Next object draw their focus ring inside. The header's ring follows the header text until R4.
+  - The full-frame viewer's Close button takes the accent on hover, and the hero arrow inverts on keyboard focus as well as hover.
+- Open for R4: on the real build the difference-blended header is faint over the Blue hero and the Lichen contact section (about 2:1).
+- Verified: 2026-12-20. The operator approved four new exceptions in [`colorAllowlist.ts`](../tests/colorAllowlist.ts) for items drawn over photographs: the corner badge's text and border, the portrait's corner frame and its label. The badge takes palette roles on the stand-in for a missing photograph.
 - **Done when:** every route matches the approved R1 captures, layout and image framing match the baseline, and the A12 allowlist contains only approved exceptions.
 
 ### [ ] R4 — Design and build the header treatment
