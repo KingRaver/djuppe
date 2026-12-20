@@ -29,7 +29,8 @@ Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_
 | A12 | 2026-12-20 | Add a test that fails when a color literal appears outside the palette source. |
 | A13 | 2026-12-20 | Text contrast fixes that depend on copy, notably muted or accent text on the blue surfaces, wait for a later text pass the operator coordinates. The featured-work sequence waits for the operator's pass on names and captions. |
 | A14 | 2026-12-20 | Share images and install icons come last (R7), led by the operator. |
-| A15 | 2026-12-20 | The hero ribbon is not guaranteed to stay. It is slow to appear, and its future is open question Q1. No phase recolors it before Q1 is answered. |
+| A15 | 2026-12-20 | The hero ribbon is not guaranteed to stay. It is slow to appear, and its future is open question Q1. No phase recolors it before Q1 is answered. *Resolved by A16.* |
+| A16 | 2026-12-20 | **The ribbon stays, with a still-first load (Q1, option A).** A still image of the ribbon's first frame shows at first paint, and the live ribbon fades in over it once it has actually drawn. |
 
 ## Folder purposes
 
@@ -50,10 +51,11 @@ Checked against commit `93b4114` and the [deployed audit](../audits/2026-12-20_P
 2. **Two header and two viewer paths.** The site header hides itself on the three gallery routes, which have their own headers. The site has two photo viewers. One palette state must reach all header variants, and native viewer behavior must survive. [Header](../components/Navigation.tsx#L22) · [Gallery viewer](../components/sections/ProjectGallery.tsx) · [Full-frame viewer](../components/ui/GalleryFrame.tsx)
 3. **Colors are typed directly into 23 files**, about 390 values in all, and none of them reads from a shared palette. The largest is `app/globals.css` with about 220. The rest are in the hero wordmark, the share-image art, the static ribbon drawing, the featured-work and gallery styles, the brand tokens, the 3D scene's lights and materials, and the shader, which also writes colors as `vec3` numbers. See [Color inventory](#color-inventory).
 4. **Several color renderers.** CSS, the SVG drawing, the WebGL scene and the generated images all need the approved values. Use one source of named sRGB colors and document each renderer's conversion. [Hero](../components/sections/Hero.tsx) · [3D scene lights](../components/three/ForgeScene.tsx#L122) · [Shader](../components/three/forgeShaders.ts#L60) · [Brand values](../app/_brand/tokens.ts)
-5. **The header blends against the page.** It uses difference blending, which turns its white text tan over blue and makes it unreadable over some light surfaces. [Header blending](../app/globals.css#L152)
-6. **External asset limits.** Keep 1200 × 630 share cards, the roughly 600 KB size budget, icon dimensions and maskable safe areas. The deployed homepage card is already 594 KB. [Manifest](../app/manifest.ts) · [Share-card size history](../CHANGELOG.md#L40)
-7. **Repository checks.** `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` are the gates. Today's tests cover project data only. [Package scripts](../package.json#L8)
-8. **Contrast on blue is tight.** Full-strength Limestone on Blue measures 4.68:1 and Chalk on Blue 4.6:1, against a 4.5:1 minimum for normal text. Muted text and copper text on blue cannot pass, so warmth on blue surfaces has to come from artwork, not text (A7, A13).
+5. **The ribbon reports ready before it has drawn.** `onCreated` fires when the WebGL canvas is created, before the scene has rendered a frame, and that flag fades out the flat drawing. On slow devices the hero sits empty in between. The still-first load (A16) needs a signal for the first drawn frame instead. [Ready flag](../components/three/ForgeScene.tsx#L141) · [Fallback fade](../components/sections/Hero.tsx#L75)
+6. **The header blends against the page.** It uses difference blending, which turns its white text tan over blue and makes it unreadable over some light surfaces. [Header blending](../app/globals.css#L152)
+7. **External asset limits.** Keep 1200 × 630 share cards, the roughly 600 KB size budget, icon dimensions and maskable safe areas. The deployed homepage card is already 594 KB. [Manifest](../app/manifest.ts) · [Share-card size history](../CHANGELOG.md#L40)
+8. **Repository checks.** `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` are the gates. Today's tests cover project data only. [Package scripts](../package.json#L8)
+9. **Contrast on blue is tight.** Full-strength Limestone on Blue measures 4.68:1 and Chalk on Blue 4.6:1, against a 4.5:1 minimum for normal text. Muted text and copper text on blue cannot pass, so warmth on blue surfaces has to come from artwork, not text (A7, A13).
 
 ### Palette reference
 
@@ -116,7 +118,7 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
 | Coverage | Checks |
 |---|---|
 | All routes | Reconcile the build's sitemap with the work registry. Capture `/`, `/work/observation-tower`, `/work/quinta-mira-rio`, `/work/white-folded-sculpture`, `/work/illuminated-lattice`, `/work/stone-displays`, `/work/workshop-and-fabrication`, `/work/flowers` and an invalid work slug. Check 320 px on the homepage and every project template. Include newly published routes from the registry. |
-| Homepage | Review all seven sections and the color changes between them. Check the expanded and condensed header, mobile menu, Selected Work and the works register, Material Intelligence stage changes, Process, About, Capabilities and Contact. Check the hero in whichever form Q1 settles on, plus reduced motion and the no-WebGL fallback. |
+| Homepage | Review all seven sections and the color changes between them. Check the expanded and condensed header, mobile menu, Selected Work and the works register, Material Intelligence stage changes, Process, About, Capabilities and Contact. Check the hero's still-first load, including on a throttled phone profile, plus reduced motion and the no-WebGL fallback. |
 | Project states | Check image surrounds, captions, route headers, section anchors, next-project and register links, and footers. Open both viewer types, test keyboard focus and Escape, step each multi-image gallery, and check direct image links with JavaScript disabled. |
 | Contrast and interaction | Check text against the actual surfaces behind it, including over images and gradients. Use 4.5:1 for ordinary text, 3:1 for qualifying large text, and 3:1 for required control and focus indicators. Cover hover, active, selected and keyboard focus. Use visible labels or state cues alongside color. Record failures that depend on copy for the A13 text pass instead of rewording text. [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [WCAG non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) |
 | Browser and generated assets | Check fresh load, reload, direct routes, back and forward, the saved preference, system color settings, metadata and canonical URLs, manifest, robots, icons and the advertised share images. Check small share previews. Repeat mobile switching and template rendering in Safari/WebKit before release. |
@@ -136,9 +138,11 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
 - [ ] Build a repeatable preview tool in the repository. It applies either palette to the real pages without changing the components, covers every route and state in the matrix, and captures both palettes at 1440 px and 390 px. The 2026-12-20 mockup script is the starting point, but it covered only the main page surfaces, so it needs extending.
 - [ ] Assign a palette role in both palettes to every surface and state: the seven homepage sections, the three project templates, the gallery and project-panel blocks, both viewers and their backdrops, the mobile menu, the 404, photo surrounds, placeholder art for works without photos, section labels, links, focus rings, hover, active and selected states, and separators. About and Capabilities need assignments (Q3). Bring each unclear case to the operator (A9). (DA-01, DA-02, DA-04)
 - [ ] Map every current warm color to a palette-matched accent role. Cover the focus ring, the line under the header, the peach labels on dark panels, the Process curve, the Material Intelligence stage light, the Contact glow and the gallery accents. Approve the copper values per surface. (A7, DA-03)
-- [ ] Mock up the hero options for Q1 and record the operator's choice.
+- [x] Mock up the hero options for Q1 and record the operator's choice.
+  - Verified: 2026-12-20. Operator compared today's load, a still-first load and no ribbon in the test browser, including a simulated slow phone, and chose the still-first load (A16).
+- [ ] Approve the ribbon's palette treatment and the still used for reduced motion and no-WebGL (Q5).
 - [ ] The operator approves the full palette for the whole site from the preview captures. Record the approved role map and any exceptions in this plan.
-- **Done when:** every surface and state in the matrix has an approved role in both palettes, Q1 and Q3 are answered, and the approval is recorded with its captures.
+- **Done when:** every surface and state in the matrix has an approved role in both palettes, Q3 and Q5 are answered, and the approval is recorded with its captures.
 
 ### [ ] R2 — Establish the shared palette contract
 
@@ -157,16 +161,18 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
 
 ### [ ] R4 — Design and build the header treatment
 
-- [ ] Replace difference blending with an explicit, readable treatment. Cover the expanded and condensed states, every homepage section the header passes over, the gallery routes' own headers, the mobile menu toggle, and the hero in its Q1 form. Mock up the treatment for operator approval before building it. (DA-02)
+- [ ] Replace difference blending with an explicit, readable treatment. Cover the expanded and condensed states, every homepage section the header passes over, the gallery routes' own headers, the mobile menu toggle, and the hero with both the still and the live ribbon behind it. Mock up the treatment for operator approval before building it. (DA-02)
 - [ ] Check text and focus contrast for the header over every surface, in both palettes and while scrolling.
 - **Done when:** the operator has approved the header on every surface and the header checks in the matrix pass in both palettes.
 
 ### [ ] R5 — Hero artwork
 
 - [ ] Carry the approved roles into the stepped wordmark, keeping its copper (A7), and into the Material Intelligence specimens and stage light.
-- [ ] Carry out the Q1 decision for the ribbon: recolor it, add a still-first load, replace it, or remove it, and update the static fallback and reduced-motion path to match. (DA-03)
+- [ ] Apply the approved ribbon colors from R1 to the shader, the 3D scene's lights and materials, plus the flat drawing if Q5 keeps it. (DA-03)
+- [ ] Build the still-first load (A16). Generate the still from the final ribbon for each palette and for the desktop and phone framings, and keep it small enough to load ahead of the 3D scene. Show it at first paint, and fade to the live ribbon only after the first drawn frame, replacing the early ready flag (constraint 5). Use the still for reduced motion and no-WebGL as decided in Q5.
+- [ ] Check that switching palettes swaps the still and the live ribbon together, with no flash of the other palette.
 - [ ] Check legibility of the hero copy over the artwork in both palettes, including moving highlights if the ribbon stays.
-- **Done when:** the hero matches its approved mockup in both palettes with WebGL on, WebGL off and reduced motion.
+- **Done when:** the hero matches its approved mockup in both palettes with WebGL on, WebGL off and reduced motion, and a throttled phone profile shows the still from first paint with no empty hero and no visible jump at the hand-off.
 
 ### [ ] R6 — Palette switch, saved choice and browser chrome
 
@@ -209,7 +215,8 @@ These sit outside the phase sequence and wait on the operator (A13).
 
 ## Open questions
 
-- **Q1. Does the hero ribbon stay, and in what form?** On 2026-12-20 the ribbon appeared about 1.5 to 2.5 seconds after the page opened on a desktop connection, with the flat drawing shown until then. Options: (A) show a still of the ribbon instantly and fade into the live one, (B) a looping video recorded from the ribbon, (C) the flat drawing only, recolored, (D) no ribbon, with the copper wordmark carrying the hero. A and D are being mocked up for comparison.
+- **Q1. Does the hero ribbon stay, and in what form?** *Answered 2026-12-20: it stays, with a still-first load (A16).* On a desktop connection the ribbon appeared about 1.5 to 2.5 seconds after the page opened. On a simulated slow phone, today's site showed the flat drawing for 2.5 to 5 seconds before swapping to the differently shaped live ribbon. The still-first mockup showed the ribbon from the first frame with no visible hand-off.
 - **Q2. How does the saved palette behave?** Does the site remember a visitor's choice between visits? Does a visitor whose device is set to dark mode still start on Blue & Limestone? What does the switch say? Does the change happen instantly or with a short fade?
 - **Q3. Which roles do About and Capabilities take?** The 2026-12-20 mockups used the Hero pair for About and the Gallery pair for Capabilities, which keeps light and dark sections alternating down the homepage.
 - **Q4. What happens to the earlier drafts?** `work/djuppe-palettes.html` and `work/djuppe-palette-comparison.html` are untracked. Keep them, commit them to `plans/`, or delete them.
+- **Q5. What do reduced-motion and no-WebGL visitors see?** The proposal is the same still as the first-paint image, which retires the differently shaped flat drawing. The alternative is to keep the flat drawing, recolored, for those visitors.
