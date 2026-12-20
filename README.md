@@ -42,6 +42,10 @@ The browser title and saved app name use `title`, and link previews use `descrip
 
 The homepage share image uses its own headline in `app/opengraph-image.tsx` and the Filament drawing in `app/_brand/filament.ts`. Keep the image alt text in sync in that route and `app/layout.tsx`. Project links use their own titles and images.
 
+## Colors
+
+Named colors and the roles each surface takes are in `app/_palette/palette.ts`. An element picks its surface with `data-surface` and styles itself with the `--surface-*` properties. `npm test` fails when a color is typed anywhere else; `tests/colorAllowlist.ts` lists the exceptions and the files that have not moved to the palette yet. The [palette rollout plan](plans/PALETTE_ROLLOUT.md) tracks that work.
+
 ## Replacing project images
 
 For the photo-led entries in `featuredWorks`, the first photo is the lead. Add the source pixel width, height and alt text for every frame. The gallery preserves the saved aspect ratio and shows the optional `caption` below the photograph. Update the title and description in the same record.

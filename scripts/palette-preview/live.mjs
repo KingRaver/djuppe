@@ -2,14 +2,14 @@
 // Throwaway profile; nothing saved. The overrides apply only inside this window.
 //   PLAYWRIGHT_CORE=... node scripts/palette-preview/live.mjs
 import { mkdirSync } from "node:fs";
-import { PALETTES, css, followHeader } from "./map.mjs";
+import { PALETTES, PALETTE_NAMES, css, followHeader } from "./map.mjs";
 import { BASE, CHROME, GPU_ARGS, OUT, captureStill, chromium } from "./shared.mjs";
 
 mkdirSync(OUT, { recursive: true });
 const VARIANTS = {
-  bl: { label: PALETTES.bl, css: css("bl") },
-  sc: { label: PALETTES.sc, css: css("sc") },
-  today: { label: "Today's site", css: "" },
+  bl: { label: PALETTES.bl, css: css("bl"), palette: PALETTE_NAMES.bl },
+  sc: { label: PALETTES.sc, css: css("sc"), palette: PALETTE_NAMES.sc },
+  today: { label: "Today's site", css: "", palette: PALETTE_NAMES.bl },
 };
 const JUMPS = [["Home", "/"], ["Material Intelligence", "/#.material-section"], ["Process", "/#.process-section"],
   ["About", "/#.about-section"], ["Capabilities", "/#.capabilities-section"], ["Contact", "/#.contact-section"],
@@ -89,6 +89,7 @@ function boot({ VARIANTS, JUMPS, follow }) {
   const rstyle = document.createElement("style");
   function apply() {
     style.textContent = VARIANTS[id].css;
+    document.documentElement.dataset.palette = VARIANTS[id].palette;
     rstyle.textContent = RCSS[ribbon];
     sessionStorage.setItem("mock-variant", id);
     document.querySelectorAll("#mock-switch button[data-id]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));

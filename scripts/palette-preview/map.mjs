@@ -1,10 +1,18 @@
 // The R1 role map, approved 2026-12-20: which palette pair each surface and state takes, and the CSS that
 // applies it to the real pages without changing a component. render.mjs and live.mjs both read
-// this, so a role changes in one place. These are preview overrides, not the R2 implementation.
-import { readFileSync } from "node:fs";
+// this. The colors come from app/_palette/palette.ts; these are preview overrides for the surfaces
+// that do not yet take their roles from it.
+import { createPalettes } from "../../app/_palette/palette.ts";
 
-export const roles = JSON.parse(readFileSync(new URL("./roles.json", import.meta.url)));
-export const PALETTES = { bl: "Blue & Limestone", sc: "Slate & Chalk" };
+const palettes = createPalettes();
+export const PALETTE_NAMES = { bl: "blue-limestone", sc: "slate-chalk" };
+export const PALETTES = Object.fromEntries(
+  Object.entries(PALETTE_NAMES).map(([key, name]) => [key, palettes[name].label]),
+);
+const roles = Object.fromEntries(Object.entries(PALETTE_NAMES).map(([key, name]) => [key, Object.fromEntries(
+  Object.entries(palettes[name].pairs).map(([pair, { bg, text, muted, accent }]) =>
+    [pair, { bg, fg: text, muted, copper: accent }]),
+)]));
 
 const FEATURED = '[class*="FeaturedWork-module"][class*="__work"]';
 const GALLERY = '[class*="ProjectGallery-module"]';

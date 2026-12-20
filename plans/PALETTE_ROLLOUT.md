@@ -2,7 +2,7 @@
 
 Type: plan  
 Status: open  
-Last verified: 2026-12-20 at `f5d5480`  
+Last verified: 2026-12-20 at `304efe0` plus the R2 changes  
 Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_AUDIT.md)
 
 **Goal:** Give every Djuppe page and user-facing surface one cohesive color system. Blue & Limestone is the default and Slate & Chalk is the alternate. Both palettes are cool, and copper warmth carries through them as accents.
@@ -125,7 +125,7 @@ Counts are hex plus `rgb()` literals at `93b4114`. R2 replaces them with palette
 
 ## Approved role map
 
-Approved 2026-12-20 (A25) from the preview tool's test browser, applied to a production build of `f5d5480`. [Captures of the approved roles](../research/palette/captures/) show Blue & Limestone on the left and Slate & Chalk on the right. [`map.mjs`](../scripts/palette-preview/map.mjs) holds the same roles as CSS, for reference until R2 replaces it.
+Approved 2026-12-20 (A25) from the preview tool's test browser, applied to a production build of `f5d5480`. [Captures of the approved roles](../research/palette/captures/) show Blue & Limestone on the left and Slate & Chalk on the right. Since R2 the colors and roles live in [`palette.ts`](../app/_palette/palette.ts), and [`map.mjs`](../scripts/palette-preview/map.mjs) previews the surfaces not yet converted.
 
 ### Pairs
 
@@ -263,12 +263,16 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
   - Verified: 2026-12-20. Operator: "yes, approved for both palettes", after review in the test browser. Role map and exceptions recorded above, with 22 side-by-side images in [`research/palette/captures/`](../research/palette/captures/). The final `render.mjs` run made 258 captures with no capture problems and no contrast findings.
 - **Done when:** every surface and state in the matrix has an approved role in both palettes and the approval is recorded with its captures.
 
-### [ ] R2 — Establish the shared palette contract
+### [x] R2 — Establish the shared palette contract
 
-- [ ] Define the shared sRGB colors and the semantic surface and text pairs from the R1 role map, with roles for muted text, links, the copper accent, focus, active and selected controls, separators and dialog backdrops. Both palettes define the same roles. (DA-01, DA-02)
-- [ ] Render Blue & Limestone as the static default in the initial document.
-- [ ] Add the A12 test: fail on any color literal outside the palette source, with an explicit, commented allowlist for exceptions such as photo-dependent overlays.
-- [ ] Prove the contract on one representative shared component: changing a named palette value reaches its CSS consumers, and contrast tests pass for every approved pair.
+- [x] Define the shared sRGB colors and the semantic surface and text pairs from the R1 role map, with roles for muted text, links, the copper accent, focus, active and selected controls, separators and dialog backdrops. Both palettes define the same roles. (DA-01, DA-02)
+  - Verified: 2026-12-20. [`app/_palette/palette.ts`](../app/_palette/palette.ts) names 14 colors and gives both palettes the same surfaces (the five pairs and About) and the same roles. Its 40 pair values, including computed muted text, match the approved preview values exactly. On Blue in Blue & Limestone, muted text is `#efe7d1`, a hair off the text color, as in the approved captures. The preview tool now reads this file, replacing its own copy of the colors.
+- [x] Render Blue & Limestone as the static default in the initial document.
+  - Verified: 2026-12-20. The server HTML of a production build carries `data-palette="blue-limestone"` with both palettes' properties in the head.
+- [x] Add the A12 test: fail on any color literal outside the palette source, with an explicit, commented allowlist for exceptions such as photo-dependent overlays.
+  - Verified: 2026-12-20. [`tests/colorLiterals.test.ts`](../tests/colorLiterals.test.ts) runs in `npm test`, and a stray `#ff0000` in a component failed it. [`tests/colorAllowlist.ts`](../tests/colorAllowlist.ts) holds the commented permanent exceptions (mask alphas, survey datum over photographs, shader arithmetic) and an exact count per file still waiting on R3–R7, including six shader colors in `useForgeEnvironment.ts` (R5) that the color inventory missed.
+- [x] Prove the contract on one representative shared component: changing a named palette value reaches its CSS consumers, and contrast tests pass for every approved pair.
+  - Verified: 2026-12-20. The project-page footer takes the Panel pair. On a production build at 1440, 390 and 320 px, over four project routes, both palettes gave the expected colors (muted text 4.61:1 and 4.60:1), with no overflow or console errors. `npm run lint`, `npm run typecheck`, `npm test` (40/40) and `npm run build` passed. The full preview matrix made 258 captures with no capture problems and no contrast findings. Safari/WebKit was not checked. Still unconverted: the homepage footer keeps today's grey until R3 gives the contact section its surface.
 - **Done when:** both palettes define every required role, the A12 test runs in `npm test`, and the representative component passes the matrix.
 
 ### [ ] R3 — Recolor every page and component
