@@ -2,7 +2,7 @@
 
 Type: plan  
 Status: open  
-Last verified: 2026-12-20 at `baad722`  
+Last verified: 2026-12-20 at `f5d5480`  
 Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_AUDIT.md)
 
 **Goal:** Give every Djuppe page and user-facing surface one cohesive color system. Blue & Limestone is the default and Slate & Chalk is the alternate. Both palettes are cool, and copper warmth carries through them as accents.
@@ -21,13 +21,13 @@ Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_
 | A4 | 2026-12-20 | Every phase is verified against the full site, using the real layouts, imagery and project routes. |
 | A5 | 2026-12-20 | The original `PLAN.md` is the record of the completed build. The palette rollout has its own plan, built to the `docs-reorg` standard: purpose-named folders, a label header on every document, progress kept only in the plan that owns it, and audits kept as recorded. The repository-wide docs-reorg run is separate work and not part of this rollout. |
 | A6 | 2026-12-20 | Palette plans and drafts belong in `plans/`. Dated audit evidence belongs in `audits/`. *Refined by A19: drafts and mockups belong in `research/`.* |
-| A7 | 2026-12-20 | **Warmth kept in both palettes.** No warm color is simply deleted. Each one is retuned to match the palette, so warmth reads as accents in an otherwise cool palette. The copper DJUPPE wordmark stays copper. Copper accent text is used only where it passes contrast, which in practice means the light surfaces. |
+| A7 | 2026-12-20 | **Warmth kept in both palettes.** No warm color is simply deleted. Each one is retuned to match the palette, so warmth reads as accents in an otherwise cool palette. The copper DJUPPE wordmark stays copper. Copper accent text is used only where it passes contrast, which in practice means the light surfaces. *Refined by A23: Blue and Lichen take a pale copper.* |
 | A8 | 2026-12-20 | Phases may merge and deploy one at a time. A partly recolored production site during the rollout is acceptable. |
 | A9 | 2026-12-20 | The same rules hold across the entire site. Where a case is unclear, the implementer asks the operator instead of choosing. |
 | A10 | 2026-12-20 | Every surface and state is designed and mocked up before the build begins. The operator approves the full palette for the whole site before R2 starts. |
 | A11 | 2026-12-20 | The header is its own phase (R4), with dedicated design and verification. |
 | A12 | 2026-12-20 | Add a test that fails when a color literal appears outside the palette source. |
-| A13 | 2026-12-20 | Text contrast fixes that depend on copy, notably muted or accent text on the blue surfaces, wait for a later text pass the operator coordinates. The featured-work sequence waits for the operator's pass on names and captions. |
+| A13 | 2026-12-20 | Text contrast fixes that depend on copy, notably muted or accent text on the blue surfaces, wait for a later text pass the operator coordinates. The featured-work sequence waits for the operator's pass on names and captions. *Accent text on Blue is settled by A23.* |
 | A14 | 2026-12-20 | Share images and install icons come last (R7), led by the operator. |
 | A15 | 2026-12-20 | The hero ribbon is not guaranteed to stay. It is slow to appear, and its future is open question Q1. No phase recolors it before Q1 is answered. *Resolved by A16.* |
 | A16 | 2026-12-20 | **The ribbon stays, with a still-first load (Q1, option A).** A still image of the ribbon's first frame shows at first paint, and the live ribbon fades in over it once it has actually drawn. |
@@ -35,6 +35,11 @@ Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_
 | A18 | 2026-12-20 | **Palette switch behavior (Q2).** The visitor's choice is remembered between visits, stored only in their browser as the palette name. Every first visit opens on Blue & Limestone, whatever the device's dark-mode setting. The switch is two small color swatches with the active one marked, and the full palette names as their accessible names. Switching fades the colors over about a third of a second, and is instant for reduced motion. |
 | A19 | 2026-12-20 | **The palette drafts and the selected prototype are kept together in `research/palette/` (Q4).** They are what was explored before the palette was chosen, so they belong in `research/`, not `plans/`. |
 | A20 | 2026-12-20 | **About and Capabilities (Q3).** Blue & Limestone: About is Slate with Limestone text, and Capabilities is Limestone with Slate text. Slate & Chalk: About is Slate with Chalk text, and Capabilities is Chalk with Slate text. |
+| A21 | 2026-12-20 | **Photo viewers and Material Intelligence follow their own palette's panel color:** Slate in Blue & Limestone, Blue in Slate & Chalk. |
+| A22 | 2026-12-20 | **404 and phone menu.** The 404 takes the hero colors. The phone menu takes the gallery colors, Limestone or Chalk. |
+| A23 | 2026-12-20 | **Pale copper on Blue and Lichen.** `#F8E2CC` on Blue and `#F5D6BA` on Lichen. The copper values on the other surfaces are approved as listed. |
+| A24 | 2026-12-20 | **The ribbon keeps its current colors** (amber, ember, violet and blue) in both palettes. |
+| A25 | 2026-12-20 | **The palette is approved for the whole site, in both palettes,** as recorded in [Approved role map](#approved-role-map). |
 
 ## Folder purposes
 
@@ -62,7 +67,7 @@ Checked against commit `93b4114` and the [deployed audit](../audits/2026-12-20_P
 6. **The header blends against the page.** It uses difference blending, which turns its white text tan over blue and makes it unreadable over some light surfaces. [Header blending](../app/globals.css#L152)
 7. **External asset limits.** Keep 1200 × 630 share cards, the roughly 600 KB size budget, icon dimensions and maskable safe areas. The deployed homepage card is already 594 KB. [Manifest](../app/manifest.ts) · [Share-card size history](../CHANGELOG.md#L40)
 8. **Repository checks.** `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` are the gates. Today's tests cover project data only. [Package scripts](../package.json#L8)
-9. **Contrast on blue is tight.** Full-strength Limestone on Blue measures 4.68:1 and Chalk on Blue 4.6:1, against a 4.5:1 minimum for normal text. Muted text and copper text on blue cannot pass, so warmth on blue surfaces has to come from artwork, not text (A7, A13).
+9. **Contrast on blue is tight.** Full-strength Limestone on Blue measures 4.68:1 and Chalk on Blue 4.6:1, against a 4.5:1 minimum for normal text. Muted text and copper text on blue cannot pass, so warmth on blue surfaces has to come from artwork, not text (A7, A13). *Refined by A23: a pale copper passes at 4.55:1 and is approved for accents.*
 
 ### Palette reference
 
@@ -78,7 +83,7 @@ The [selected prototype](../research/palette/palette-preview.html) set these fiv
 
 ### Copper accent proposal
 
-From the 2026-12-20 mockups, for approval in R1. Each value is the most saturated copper that reaches 4.5:1 on its surface.
+From the 2026-12-20 mockups. Each value is the most saturated copper that reaches 4.5:1 on its surface. Approved 2026-12-20 (A23).
 
 | Surface | Copper accent | Contrast |
 |---|---|---|
@@ -87,7 +92,8 @@ From the 2026-12-20 mockups, for approval in R1. Each value is the most saturate
 | Mist `#CBD3D6` | `#8C3F1E` | 4.86 |
 | Slate `#303D46` | `#E4A57A` | 5.29 |
 | Violet `#68506F` | `#F5D6BA` | 5.13 |
-| Blue `#476A87`, Lichen `#56654F` | none: the passing values are too pale to read as warm | — |
+| Blue `#476A87` | `#F8E2CC` (A23) | 4.55 |
+| Lichen `#56654F` | `#F5D6BA` (A23) | 4.51 |
 
 ### Color inventory
 
@@ -114,6 +120,102 @@ Counts are hex plus `rgb()` literals at `93b4114`. R2 replaces them with palette
 | [`research/palette/palette-preview.html`](../research/palette/palette-preview.html) | Research | The selected palette prototype, replacing the plan's former local-only link. |
 | [`research/palette/djuppe-palettes.html`](../research/palette/djuppe-palettes.html), [`djuppe-palette-comparison.html`](../research/palette/djuppe-palette-comparison.html) | Research | Earlier palette drafts the selection came from. |
 | [`audits/2026-12-20_PALETTE_AUDIT.md`](../audits/2026-12-20_PALETTE_AUDIT.md) | Completed audit | Preserves the baseline findings from deployed behavior and code. |
+| [`research/palette/role-map-proposal.md`](../research/palette/role-map-proposal.md) | Research | The R1 proposal and the operator's answers. The approved map is copied into this plan. |
+| [`research/palette/captures/`](../research/palette/captures/) | Research | The approved roles on every route, for R3 to match. |
+
+## Approved role map
+
+Approved 2026-12-20 (A25) from the preview tool's test browser, applied to a production build of `f5d5480`. [Captures of the approved roles](../research/palette/captures/) show Blue & Limestone on the left and Slate & Chalk on the right. [`map.mjs`](../scripts/palette-preview/map.mjs) holds the same roles as CSS, for reference until R2 replaces it.
+
+### Pairs
+
+| Pair | Blue & Limestone background / text / copper | Slate & Chalk background / text / copper |
+|---|---|---|
+| Hero | Blue / Limestone / `#F8E2CC` | Slate / Chalk / `#E4A57A` |
+| Gallery | Limestone / Slate / `#9A4A26` | Chalk / Slate / `#9A4A26` |
+| Panel | Slate / Limestone / `#E4A57A` | Blue / Chalk / `#F8E2CC` |
+| Process | Putty / Slate / `#7A3315` | Violet / Chalk / `#F5D6BA` |
+| Contact | Lichen / Limestone / `#F5D6BA` | Mist / Slate / `#8C3F1E` |
+
+"Accent" below means the surface's copper.
+
+### Surfaces
+
+The same pair applies in both palettes unless two are listed.
+
+| Surface | Pair |
+|---|---|
+| Hero | Hero |
+| Selected work: wide block | Gallery |
+| Selected work: landscape and portrait blocks | Panel |
+| Works archive and register | Gallery |
+| Archive text panels (Quinta Mira Rio) | Panel |
+| Material Intelligence | Panel |
+| Process | Process |
+| About | Slate in both (A20) |
+| Capabilities | Limestone / Chalk (A20) |
+| Contact and homepage footer | Contact |
+| Mobile menu | Gallery |
+| Editorial project pages | Gallery |
+| Next project and project footers | Panel |
+| Featured detail pages | Panel |
+| Gallery pages | Gallery |
+| Gallery headers, footers and slate blocks | Panel |
+| Both photo viewers | Panel |
+| Full-frame viewer backdrop | Panel background, darkened by a fifth |
+| 404 | Hero |
+| Photo surrounds | Surface background with 8% of its text color |
+| Placeholder art (no published work needs it today) | Surface background with a soft copper light |
+| Skip link | Gallery |
+| Header | R4 designs it. The preview matches its text to the surface underneath as a placeholder. |
+
+### States
+
+| State | Role |
+|---|---|
+| Body text and links | Text color |
+| Secondary text | Text mixed toward the background, at 4.6:1 or better. On Blue it equals the text color. |
+| Section labels | Accent |
+| Separators | 24% of the text color |
+| Control borders (contact link, hero arrow, viewer buttons) | 45% of the text color |
+| Focus ring | Accent |
+| Hover: register row | 8% text-color fill, plus the existing slide |
+| Hover: capability, gallery caption, viewer button | Accent |
+| Hover and focus: contact link, hero arrow | Inverted pair |
+| Current page in the mobile menu | Accent |
+| Active material stage | Text color, accent number and rule, plus the existing shift |
+| Active process step | Text color; inactive steps use secondary text |
+| Text selection | Inverted pair |
+| Scrollbar | Panel color on the gallery background |
+
+### Warm colors (A7)
+
+| Today | Becomes |
+|---|---|
+| Ember focus ring `#d75b2a` | Accent |
+| Line under the header, ember to temper blue | `#E4A57A` into Blue (Blue & Limestone) or Violet (Slate & Chalk) |
+| Peach labels on dark panels `#ffb48e` | Accent |
+| Rust labels and gallery accent `#8c472d`, `#924425`, `#6d4327` | Accent (`#9A4A26` on the light surfaces) |
+| Capability hover and active stage `#e4b18a` | Accent |
+| Process curve `#a4452a` | Accent |
+| Material Intelligence stage light | Kept, laid over the panel color |
+| Contact glow | `#E4A57A`, soft |
+| Hero warm light and heat line | `#E4A57A` glow; copper to Limestone to Blue or Violet line |
+| Landscape project block corner light | `#E4A57A`, soft |
+| Copper wordmark | Kept (A7) |
+| Ribbon heat colors (amber, ember, violet, blue) | Kept (A24) |
+
+### Exceptions and later approvals
+
+| Item | Handled by |
+|---|---|
+| Header treatment and palette switch. The preview only matched the header text to the surface under it. | R4 |
+| Still-first ribbon, including reduced motion and no-WebGL. The preview simulated it. | R5 |
+| Hero copy over the ribbon, and muted text on Blue | Text pass (A13) |
+| The run of consecutive Slate panels in Blue & Limestone | Featured-work sequence (A13) |
+| Text over photographs, judged by eye. The contrast check skips it. | R3 matrix |
+
+Today's site also overlaps a small label with the heading under it on the Quinta Mira Rio panel and the 404. It is not a color issue and is not part of this rollout.
 
 ## Phases
 
@@ -139,21 +241,26 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
   - Verified: 2026-12-20. Operator approved phases R0–R8 and asked for PR #29 to be merged.
 - **Done when:** the operator has approved this plan and PR #29 is merged.
 
-### [ ] R1 — Design and approve the palette for every surface
+### [x] R1 — Design and approve the palette for every surface
 
 - [x] Establish the deployed baseline.
   - Verified: 2026-12-20. Eight public routes and the branded 404 at desktop and phone widths, both dialog types, direct no-JavaScript image links, both homepage motion paths, share images and icons. Local tests passed 5/5 and typecheck exited 0. [Source audit](../audits/2026-12-20_PALETTE_AUDIT.md#system-state-observed-at-baseline)
 - [x] Choose between a flat five-color palette and keeping warmth.
   - Verified: 2026-12-20. Operator compared flat and warmth-kept versions of both palettes on the live site in a test browser, then chose warmth kept for both (A7).
-- [ ] Build a repeatable preview tool under `scripts/`, outside the documentation folders. It applies either palette to the real pages without changing the components, covers every route and state in the matrix, and captures both palettes at 1440 px and 390 px. The 2026-12-20 mockup script is the starting point, but it covered only the main page surfaces, so it needs extending.
-- [ ] Assign a palette role in both palettes to every surface and state: the seven homepage sections, the three project templates, the gallery and project-panel blocks, both viewers and their backdrops, the mobile menu, the 404, photo surrounds, placeholder art for works without photos, section labels, links, focus rings, hover, active and selected states, and separators. About and Capabilities are assigned (A20). Bring each unclear case to the operator (A9). (DA-01, DA-02, DA-04)
-- [ ] Map every current warm color to a palette-matched accent role. Cover the focus ring, the line under the header, the peach labels on dark panels, the Process curve, the Material Intelligence stage light, the Contact glow and the gallery accents. Approve the copper values per surface. (A7, DA-03)
+- [x] Build a repeatable preview tool under `scripts/`, outside the documentation folders. It applies either palette to the real pages without changing the components, covers every route and state in the matrix, and captures both palettes at 1440 px and 390 px. The 2026-12-20 mockup script is the starting point, but it covered only the main page surfaces, so it needs extending.
+  - Verified: 2026-12-20. [`scripts/palette-preview/`](../scripts/palette-preview/README.md) run against a production build of `f5d5480`: 258 captures in both palettes at 1440, 390 and 320 px, over every sitemap route and an invalid slug, with no capture problems and no contrast findings (a control page with failing text was flagged). Viewers open, step the whole set and close on Escape, and direct image links load with JavaScript off. Lint, typecheck, tests (5/5) and build passed. Limits: the header is a placeholder until R4, the reduced-motion and no-WebGL still is simulated until R5, the throttled first load is checked in the test window only, and the contrast check skips the header and text over photographs.
+- [x] Assign a palette role in both palettes to every surface and state: the seven homepage sections, the three project templates, the gallery and project-panel blocks, both viewers and their backdrops, the mobile menu, the 404, photo surrounds, placeholder art for works without photos, section labels, links, focus rings, hover, active and selected states, and separators. About and Capabilities are assigned (A20). Bring each unclear case to the operator (A9). (DA-01, DA-02, DA-04)
+  - Verified: 2026-12-20. Every surface and state has a role in the [approved role map](#approved-role-map). The operator settled the unclear cases one at a time in the test browser (A21–A22), and approved the whole map (A25).
+- [x] Map every current warm color to a palette-matched accent role. Cover the focus ring, the line under the header, the peach labels on dark panels, the Process curve, the Material Intelligence stage light, the Contact glow and the gallery accents. Approve the copper values per surface. (A7, DA-03)
+  - Verified: 2026-12-20. Warm colors are mapped in the [approved role map](#approved-role-map). The operator approved the copper values, with pale copper on Blue and Lichen (A23), and then the whole map (A25).
 - [x] Mock up the hero options for Q1 and record the operator's choice.
   - Verified: 2026-12-20. Operator compared today's load, a still-first load and no ribbon in the test browser, including a simulated slow phone, and chose the still-first load (A16).
 - [x] Decide what reduced-motion and no-WebGL visitors see.
   - Verified: 2026-12-20. Operator chose the same still for both, retiring the flat drawing (A17).
-- [ ] Approve the ribbon's palette treatment in both palettes.
-- [ ] The operator approves the full palette for the whole site from the preview captures. Record the approved role map and any exceptions in this plan.
+- [x] Approve the ribbon's palette treatment in both palettes.
+  - Verified: 2026-12-20. Operator viewed the ribbon on both hero colors in the test browser and kept its current colors (A24).
+- [x] The operator approves the full palette for the whole site from the preview captures. Record the approved role map and any exceptions in this plan.
+  - Verified: 2026-12-20. Operator: "yes, approved for both palettes", after review in the test browser. Role map and exceptions recorded above, with 22 side-by-side images in [`research/palette/captures/`](../research/palette/captures/). The final `render.mjs` run made 258 captures with no capture problems and no contrast findings.
 - **Done when:** every surface and state in the matrix has an approved role in both palettes and the approval is recorded with its captures.
 
 ### [ ] R2 — Establish the shared palette contract
