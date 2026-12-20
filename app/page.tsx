@@ -13,7 +13,7 @@ export default function Home() {
     "@type": "Person",
     name: site.name,
     jobTitle: "Artist, designer and metal fabricator",
-    url: "https://djuppe.example",
+    url: site.url,
     sameAs: [site.instagram],
     address: { "@type": "PostalAddress", addressLocality: "Lisbon", addressCountry: "PT" },
     knowsAbout: ["Metal sculpture", "Industrial design", "Structural fabrication", "Kinetic systems"],

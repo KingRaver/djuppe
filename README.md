@@ -98,7 +98,6 @@ Each `<ProjectMedia>` call site passes a `sizes` value for its slot, including p
 
 The site's address is `site.url` in `data/site.ts`. Page metadata, the sitemap and robots take it from there. The share cards print `DJUPPE.ART` as typed text in the two `opengraph-image.tsx` routes.
 
-Two placeholders are still on the live site and need real values:
+One placeholder is still on the live site and needs a real value:
 
 - The contact address, `studio@djuppe.example`, in `site.email`.
-- The address in the homepage's structured data, `https://djuppe.example`, typed in `app/page.tsx`.

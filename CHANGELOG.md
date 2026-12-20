@@ -34,6 +34,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **The homepage’s search data gives the real web address.** It still pointed at the placeholder `https://djuppe.example`, and now takes `site.url` like the rest of the site.
 - **Closing the palette preview window now quits it.** The test browser opened a new page each time it was closed.
 - **The labels at the bottom of the homepage hero stay readable on phones and short windows.** The ribbon fades out just above them.
 - **A thin dark outline keeps the homepage wordmark legible over bright reflections on the ribbon.**
