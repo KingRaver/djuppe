@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { flowers, flowerSections } from "../data/flowers";
 import { featuredWorks, getProject, getWork, projects, works } from "../data/projects";
+import { steelAndStone, steelSections } from "../data/steelAndStone";
 import { workshopAndFabrication, workshopSections } from "../data/workshopAndFabrication";
 
 describe("project content registry", () => {
@@ -55,6 +56,25 @@ describe("project content registry", () => {
     expect(flowers.photos.map(({ src }) => src)).toEqual(
       numbers.map((number) => `/images/projects/flowers-${number}.jpg`),
     );
+  });
+
+  it("keeps the sculpture photographs in the approved order and rows", () => {
+    const work = featuredWorks[0];
+    const numbers = ["01", "07", "17", "37", "16", "13"];
+    expect(work.slug).toBe("white-folded-sculpture");
+    expect(work.photos.map(({ src }) => src)).toEqual(
+      numbers.map((number) => `/images/projects/white-folded-sculpture-${number}.jpg`),
+    );
+    expect(work.detailRows).toEqual([3, 2]);
+  });
+
+  it("keeps the Steel and stone photographs in the approved order", () => {
+    const numbers = ["55", "56", "53", "54", "36", "46", "49", "52", "57", "50", "51", "03", "04", "05"];
+    expect(steelSections.map(({ id }) => id)).toEqual(["displays", "wall", "stands", "table", "rail"]);
+    expect(steelAndStone.photos.map(({ caption }) => caption?.slice(0, 2))).toEqual(numbers);
+    expect(steelAndStone.photos.map(({ src }) => src)).toEqual(numbers.map((number) => number === "55"
+      ? "/images/projects/stone-displays-01.jpg"
+      : `/images/projects/steel-and-stone-${number}.jpg`));
   });
 
   // Measured data is not published. This guards every field that reaches a

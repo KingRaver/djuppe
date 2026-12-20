@@ -1,7 +1,7 @@
 import type { FeaturedWork } from "./projects";
 
-// Keep the original frame numbers in the captions. All except 55 currently
-// use the review sheet copies, with the dimensions of the saved files.
+// Keep the original frame numbers in the captions, with the dimensions of the
+// saved files.
 const displays = [
   {
     src: "/images/projects/stone-displays-01.jpg",
@@ -11,9 +11,9 @@ const displays = [
     alt: "Three low steel frames surround large pale stones, with objects displayed on top.",
   },
   {
-    src: "/images/projects/steel-and-stone-56.webp",
-    width: 380,
-    height: 214,
+    src: "/images/projects/steel-and-stone-56.jpg",
+    width: 2048,
+    height: 1152,
     caption: "56 / From above",
     alt: "Textiles and small objects spread across the tops of the three steel units.",
   },
@@ -21,16 +21,16 @@ const displays = [
 
 const wall = [
   {
-    src: "/images/projects/steel-and-stone-53.webp",
-    width: 380,
-    height: 214,
+    src: "/images/projects/steel-and-stone-53.jpg",
+    width: 2048,
+    height: 1152,
     caption: "53 / Room view",
     alt: "A steel display rises against the green wall beyond a row of clothes.",
   },
   {
-    src: "/images/projects/steel-and-stone-54.webp",
-    width: 170,
-    height: 302,
+    src: "/images/projects/steel-and-stone-54.jpg",
+    width: 1152,
+    height: 2048,
     caption: "54 / Detail",
     alt: "Open steel boxes hold small figures and a long patterned textile.",
   },
@@ -38,37 +38,37 @@ const wall = [
 
 const stands = [
   {
-    src: "/images/projects/steel-and-stone-36.webp",
-    width: 226,
-    height: 302,
+    src: "/images/projects/steel-and-stone-36.jpg",
+    width: 1536,
+    height: 2048,
     caption: "36 / Profile",
     alt: "A rough wedge of stone projects over a slender steel upright on a paved street.",
   },
   {
-    src: "/images/projects/steel-and-stone-46.webp",
-    width: 226,
-    height: 302,
+    src: "/images/projects/steel-and-stone-46.jpg",
+    width: 1536,
+    height: 2048,
     caption: "46 / Daylight",
     alt: "Sun falls across a pale block of stone on a dark steel stand.",
   },
   {
-    src: "/images/projects/steel-and-stone-49.webp",
-    width: 170,
-    height: 302,
+    src: "/images/projects/steel-and-stone-49.jpg",
+    width: 1152,
+    height: 2048,
     caption: "49 / Workshop",
     alt: "The steel upright meets the underside of an irregular stone in the workshop.",
   },
   {
-    src: "/images/projects/steel-and-stone-52.webp",
-    width: 170,
-    height: 302,
+    src: "/images/projects/steel-and-stone-52.jpg",
+    width: 1152,
+    height: 2048,
     caption: "52 / Object study",
     alt: "A circular brass-coloured object rests on a stone-topped steel pedestal.",
   },
   {
-    src: "/images/projects/steel-and-stone-57.webp",
-    width: 170,
-    height: 302,
+    src: "/images/projects/steel-and-stone-57.jpg",
+    width: 1152,
+    height: 2048,
     caption: "57 / Window display",
     alt: "A small red bag hangs below the stone top of a stand by a window.",
   },
@@ -76,18 +76,42 @@ const stands = [
 
 const table = [
   {
-    src: "/images/projects/steel-and-stone-50.webp",
-    width: 344,
-    height: 258,
+    src: "/images/projects/steel-and-stone-50.jpg",
+    width: 2048,
+    height: 1536,
     caption: "50 / Stone end",
     alt: "A rough slab of stone supports the near end of a thin steel tabletop.",
   },
   {
-    src: "/images/projects/steel-and-stone-51.webp",
-    width: 301,
-    height: 226,
+    src: "/images/projects/steel-and-stone-51.jpg",
+    width: 2048,
+    height: 1536,
     caption: "51 / Steel end",
     alt: "From the opposite side the steel top folds down to the floor in one plane.",
+  },
+];
+
+const rail = [
+  {
+    src: "/images/projects/steel-and-stone-03.jpg",
+    width: 2048,
+    height: 1536,
+    caption: "03 / Table",
+    alt: "A narrow table with a tread-plate top on a metal base with wheels, standing outdoors.",
+  },
+  {
+    src: "/images/projects/steel-and-stone-04.jpg",
+    width: 2048,
+    height: 1536,
+    caption: "04 / Courtyard",
+    alt: "Metal tables and frames on wheels set out in a paved courtyard below an outside staircase.",
+  },
+  {
+    src: "/images/projects/steel-and-stone-05.jpg",
+    width: 1536,
+    height: 2048,
+    caption: "05 / Handrail",
+    alt: "A black handrail with a sharp bend runs down the white wall of a staircase.",
   },
 ];
 
@@ -96,6 +120,7 @@ export const steelSections = [
   { id: "wall", title: "Wall display", photos: wall },
   { id: "stands", title: "Stone-topped stands", label: "Stands", photos: stands },
   { id: "table", title: "Table", photos: table },
+  { id: "rail", title: "Tables and handrail", label: "Handrail", photos: rail },
 ] as const;
 
 const [lead, ...details] = steelSections.flatMap(({ title, photos }) =>

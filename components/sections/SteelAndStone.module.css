@@ -19,7 +19,8 @@
 .displays,
 .wall,
 .table,
-.stands {
+.stands,
+.rail {
   display: grid;
   gap: var(--gap);
   align-items: start;
@@ -73,6 +74,11 @@
   max-width: 1120px;
 }
 
+/* Column widths follow the 4:3 and 3:4 photo ratios, so the heights match. */
+.rail {
+  grid-template-columns: 16fr 16fr 9fr;
+}
+
 @media (max-width: 900px) {
   .displays {
     grid-template-columns: 1fr;
@@ -105,7 +111,8 @@
   .displays,
   .aside,
   .wall,
-  .table {
+  .table,
+  .rail {
     grid-template-columns: 1fr;
     gap: 28px;
   }
