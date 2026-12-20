@@ -4,7 +4,7 @@
 //   BASE_URL=http://localhost:3000 PLAYWRIGHT_CORE=... node scripts/palette-preview/render.mjs
 // Filters: ROUTES=/,/work/flowers  WIDTHS=1440,390,320  PALETTES=bl,sc (add "today" for a baseline).
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { PALETTES, PALETTE_NAMES, css, followHeader } from "./map.mjs";
+import { PALETTES, PALETTE_NAMES, css } from "./map.mjs";
 import { BASE, CHROME, GPU_ARGS, OUT, captureStill, chromium } from "./shared.mjs";
 
 const list = (name, fallback) => (process.env[name] ? process.env[name].split(",") : fallback);
@@ -54,7 +54,7 @@ function audit() {
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const el = node.parentElement;
     const text = node.textContent.trim();
-    // The header has no ground of its own and its treatment is R4, so it is judged by eye.
+    // The header is see-through at the top of the page, so its ground isn't its ancestors'.
     if (!text || el.closest("script,style,svg,.sr-only,.nav")) continue;
     // Text set over a photograph is judged by eye from the captures.
     if (el.closest(".portrait-label,.media-mark,.media-datum")) continue;
@@ -123,7 +123,6 @@ async function load(browser, path, palette, width, options = {}) {
 }
 
 async function record(page, { scene, route, palette, width, full = false }) {
-  if (palette !== "today") await page.evaluate(followHeader);
   await settle(page, 450); // let the header's color and any hover transition finish
   const files = [];
   const stem = `${slug(route)}--${scene}--${width}--${palette}`;
@@ -390,7 +389,7 @@ writeFileSync(OUT + "index.html", `<!doctype html><meta charset="utf-8"><title>D
 summary{cursor:pointer;background:#fff;padding:8px 12px;margin-top:6px;font-weight:600}div{display:flex;gap:16px;align-items:flex-start;padding:12px 0}
 figure{margin:0;flex:1;min-width:0}.narrow figure{flex:0 0 320px}img{display:block;width:100%}figcaption{background:#111;color:#fff;padding:4px 8px}
 table{border-collapse:collapse}td{border:1px solid #ccc;padding:3px 8px;vertical-align:top}td span{padding:0 6px;white-space:nowrap}</style>
-<section><h1>Djuppe palette preview</h1><p>${esc(BASE)} · ${shots.length} captures · roles approved 2026-12-20. The header is a placeholder until R4, and the reduced-motion and no-WebGL still is simulated until R5.</p>
+<section><h1>Djuppe palette preview</h1><p>${esc(BASE)} · ${shots.length} captures · roles approved 2026-12-20. The reduced-motion and no-WebGL still is simulated until R5.</p>
 <h2>Problems while capturing: ${errors.length}</h2><ul>${errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>
 <h2>Direct image links</h2><ul>${links.sort().map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
 <h2>Text below the contrast minimum: ${report.length}</h2><table>${rows}</table></section>

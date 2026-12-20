@@ -3,7 +3,6 @@
 import dynamic from "next/dynamic";
 import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { site } from "@/data/site";
 import { ForgeFallback } from "@/components/three/ForgeFallback";
 import { HeroWordmark } from "@/components/sections/HeroWordmark";
 
@@ -22,7 +21,8 @@ export function Hero() {
 
   // The hero used to leave at exactly the speed of the page. Separating the ribbon from the
   // type on the way out is what gives the top of the page any depth on scroll.
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const { scrollY, scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const ribbonMaskPosition = useTransform(scrollY, (value) => `0 ${Math.max(0, value)}px`);
   const sceneY = useTransform(scrollYProgress, [0, 1], [0, 170]);
   const contentY = useTransform(scrollYProgress, [0, 1], [0, -80]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0]);
@@ -72,31 +72,26 @@ export function Hero() {
 
   return (
     <section ref={sectionRef} className="hero" data-surface="hero" aria-labelledby="hero-title" onPointerMove={handlePointer}>
-      <ForgeFallback dimmed={sceneReady} />
-      {canRenderWebGL && (
-        <motion.div className="hero-scene" aria-hidden="true" style={reduceMotion ? undefined : { y: sceneY }}>
-          <ForgeScene pointer={pointer} active={inView} onReady={() => setSceneReady(true)} />
-        </motion.div>
-      )}
+      <motion.div className="hero-ribbon" aria-hidden="true" style={{ maskPosition: ribbonMaskPosition }}>
+        <ForgeFallback dimmed={sceneReady} />
+        {canRenderWebGL && (
+          <motion.div className="hero-scene" style={reduceMotion ? undefined : { y: sceneY }}>
+            <ForgeScene pointer={pointer} active={inView} onReady={() => setSceneReady(true)} />
+          </motion.div>
+        )}
+      </motion.div>
       {/* Grain and scanlines were defined in the brand tokens but only ever applied to the
           OG card, so the share image was better textured than the page. Sits under the copy
           layer on purpose — atmosphere belongs on the imagery, not on the type. */}
       <div className="hero-grain" aria-hidden="true" />
-      <div className="hero-heat-line" aria-hidden="true" />
       <motion.div
         className="hero-content container-wide"
         style={reduceMotion ? undefined : { y: contentY, opacity: contentOpacity }}
       >
         <h1 id="hero-title" className="hero-title display">
-          Djuppe
+          <span className="hero-title-label sr-only forced-colors:not-sr-only">Djuppe</span>
           <HeroWordmark />
         </h1>
-        <div className="hero-copy">
-          <h2>
-            {site.statement.lead} <em>{site.statement.emphasis}</em>
-          </h2>
-          <p>{site.intro}</p>
-        </div>
         <div className="hero-bottom mono">
           <a className="hero-enter" href="#work">
             <span aria-hidden="true">↓</span><span>Descend / 01</span>

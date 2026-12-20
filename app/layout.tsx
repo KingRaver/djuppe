@@ -1,11 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Navigation } from "@/components/Navigation";
+import { works } from "@/data/projects";
 import { site } from "@/data/site";
 import { DEFAULT_PALETTE, paletteCss } from "./_palette/palette";
 import "./globals.css";
 
 const palette = paletteCss();
+
+// Lets the header take the right colors in the server's HTML, before it can measure.
+const topSurfaces = Object.fromEntries(
+  works.map((work) => [`/work/${work.slug}`, "layout" in work ? ("panel" as const) : ("gallery" as const)]),
+);
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -56,7 +62,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         >
           Skip to content
         </a>
-        <Navigation />
+        <Navigation topSurfaces={topSurfaces} />
         {children}
       </body>
     </html>

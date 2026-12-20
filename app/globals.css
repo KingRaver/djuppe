@@ -5,12 +5,10 @@
 @import "@fontsource/ibm-plex-mono/500.css";
 
 :root {
-  /* The header line's ramp, until the header takes palette roles (R4). */
-  --ember: #d75b2a;
-  --temper-blue: #476a87;
   --display: "Big Shoulders Display Variable", "Arial Narrow", sans-serif;
   --sans: "Manrope Variable", "Helvetica Neue", sans-serif;
   --mono: "IBM Plex Mono", monospace;
+  --nav-expanded-height: 76px;
 }
 
 * {
@@ -150,29 +148,34 @@ a {
   overflow: clip;
 }
 
+/* The bar takes the roles of the surface under it (data-surface, set by Navigation), and is
+   see-through only at the top of the page. Its text and background switch together so their
+   contrast holds when crossing between light and dark surfaces. */
 .nav {
   position: fixed;
   z-index: 100;
   inset: 0 0 auto;
-  color: white;
-  mix-blend-mode: difference;
+  transition-property: none;
 }
 
-/* Until the header takes palette roles (R4), its ring blends with its text. The hero's pale
-   copper would vanish where the bar passes over a light section. */
-.nav :focus-visible {
-  outline-color: currentColor;
+.nav:not([data-scrolled], [data-menu]) {
+  background-color: transparent;
 }
 
-/* Drawn in only once the bar has left the hero, so the top of the page stays uninterrupted.
-   The temper ramp reads as itself over the dark hero and inverts to its complement over the
-   light sections below — the difference blend does that art direction for free. */
+/* Without script the bar never learns it has left the top, so it stays filled. */
+@media (scripting: none) {
+  .nav:not([data-scrolled], [data-menu]) {
+    background-color: var(--surface-bg);
+  }
+}
+
+/* Drawn in only once the bar has left the top, so the hero stays uninterrupted. */
 .nav::after {
   position: absolute;
   inset: auto 0 0;
   height: 1px;
   content: "";
-  background: linear-gradient(90deg, transparent, var(--ember) 22%, var(--temper-blue) 62%, transparent);
+  background: linear-gradient(90deg, transparent, var(--palette-glow) 22%, var(--palette-cool) 62%, transparent);
   opacity: 0;
   transform: scaleX(0.35);
   transition: opacity 520ms cubic-bezier(.16, 1, .3, 1), transform 520ms cubic-bezier(.16, 1, .3, 1);
@@ -187,7 +190,7 @@ a {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  height: 76px;
+  height: var(--nav-expanded-height);
   transition: height 420ms cubic-bezier(.16, 1, .3, 1);
 }
 
@@ -210,7 +213,7 @@ a {
   transform: scale(0.86);
 }
 
-/* The hero prints DJUPPE at up to 22rem; the bar's copy steps aside rather than compete. */
+/* The bar's wordmark steps aside while the hero title is in view. */
 .wordmark[data-standby="true"] {
   opacity: 0;
   /* Invisible but still in the tab order — stop it collecting clicks it cannot show. */
@@ -276,6 +279,7 @@ a {
 }
 
 .status-dot {
+  color: var(--surface-accent);
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -338,15 +342,15 @@ a {
   position: relative;
   min-height: 100svh;
   overflow: hidden;
-  /* Warm light behind the copper wordmark and the heated ribbon, and another across the top
-     strip, where the difference-blended bar needs something to bite on. */
+  /* Warm light behind the copper wordmark and the heated ribbon, and a slight shade across the
+     top strip so the see-through header reads against it. */
   background:
     radial-gradient(circle at 58% 48%, color-mix(in srgb, var(--palette-glow) 24%, transparent), transparent 30%),
-    radial-gradient(ellipse 62% 28% at 16% 0%, color-mix(in srgb, var(--palette-glow) 20%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--surface-shade) 48%, transparent) 0 var(--nav-expanded-height), transparent max(22%, calc(var(--nav-expanded-height) + 56px))),
     var(--surface-bg);
 }
 
-.hero::after {
+.hero-ribbon::before {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -354,19 +358,23 @@ a {
   background:
     linear-gradient(90deg, transparent 49.95%, color-mix(in srgb, var(--surface-text) 6%, transparent) 50%, transparent 50.05%),
     linear-gradient(0deg, transparent 49.95%, color-mix(in srgb, var(--surface-text) 4%, transparent) 50%, transparent 50.05%);
-  /* Second layer lets the vertical rule carry on up through the bar, so the header reads as
-     part of the drawing rather than floating over it. */
-  mask-image:
-    radial-gradient(circle at 62% 47%, black, transparent 46%),
-    linear-gradient(180deg, rgb(0 0 0 / 60%) 0, transparent 24%);
-  mask-composite: add;
-  -webkit-mask-composite: source-over;
+  mask-image: radial-gradient(circle at 62% 47%, black, transparent 46%);
+}
+
+.hero-ribbon {
+  --header-clearance: calc(var(--nav-expanded-height) + 10px);
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  /* Keep the live canvas and the fallback out of the expanded header, then fade them in. */
+  mask-image: linear-gradient(180deg, transparent 0 var(--header-clearance), black calc(var(--header-clearance) + 56px));
+  mask-repeat: no-repeat;
 }
 
 .hero-scene {
   position: absolute;
-  z-index: 1;
-  inset: 0;
+  inset: clamp(42px, 8svh, 84px) 0 0;
 }
 
 .hero-static {
@@ -375,6 +383,7 @@ a {
   opacity: 0.82;
   filter: drop-shadow(0 40px 80px black);
   transition: opacity 1100ms cubic-bezier(.16, 1, .3, 1);
+  translate: 0 clamp(22px, 4svh, 42px);
 }
 
 /* The forge canvas is alpha-transparent, so the static ribbon has to leave once it is live. */
@@ -406,99 +415,52 @@ a {
   position: relative;
   z-index: 3;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.46fr);
-  grid-template-rows: 1fr auto;
+  place-items: center;
   min-height: 100svh;
-  padding-top: 92px;
-  padding-bottom: 34px;
 }
 
 .hero-title {
   position: relative;
-  align-self: center;
   margin: 0;
-  width: min(85.5%, 52.35vw, 893px);
-  font-size: clamp(7rem, 20vw, 22rem);
-  letter-spacing: -0.06em;
-  /* The word only holds the space; .hero-wordmark draws what is seen. */
-  color: transparent;
+  width: min(60vw, 810px);
   pointer-events: none;
 }
 
 .hero-wordmark {
-  position: absolute;
-  top: 50%;
-  left: -3.45%;
   display: block;
-  width: 106.5%;
+  width: 100%;
   height: auto;
-  transform: translateY(-49%);
 }
 
 @media (forced-colors: active) {
-  .hero-title {
+  .hero-title-label {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: clamp(4.5rem, 13vw, 14rem);
     color: CanvasText;
   }
 
   .hero-wordmark {
-    display: none;
+    visibility: hidden;
   }
 }
 
-.hero-copy {
-  container-type: inline-size;
-  position: relative;
-  z-index: 2;
-  align-self: center;
-  justify-self: end;
-  width: min(100%, 440px);
-  margin-top: 18vh;
-  /* Paint the fill last so only the outer 1px shows over ribbon highlights. */
-  paint-order: stroke fill;
-  -webkit-text-stroke: 2px var(--surface-bg);
-}
-
-@supports not (paint-order: stroke fill) {
-  .hero-copy {
-    -webkit-text-stroke-width: 0;
-    text-shadow: 0 0 2px var(--surface-bg), 0 0 4px var(--surface-bg);
+@media (prefers-reduced-motion: no-preference) {
+  .hero-wordmark {
+    animation: hero-wordmark-arrive 760ms cubic-bezier(.2, .72, .26, 1) both;
   }
 }
 
-@media (forced-colors: active) {
-  .hero-copy {
-    -webkit-text-stroke-width: 0;
-  }
-}
-
-.hero-copy h2 {
-  margin: 0;
-  font-family: var(--display);
-  font-size: 16cqi;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 0.96;
-  text-transform: uppercase;
-}
-
-.hero-copy h2 em {
-  display: block;
-  font: italic 15.5cqi/1 Georgia, "Times New Roman", serif;
-  letter-spacing: -0.055em;
-  text-transform: none;
-  white-space: nowrap;
-}
-
-.hero-copy p {
-  max-width: 34ch;
-  margin: 1.5rem 0 0;
-  font: normal clamp(1.125rem, 5.7cqi, 1.5625rem)/1.3 Georgia, "Times New Roman", serif;
-  letter-spacing: -0.018em;
-  text-wrap: balance;
+@keyframes hero-wordmark-arrive {
+  from { opacity: 0.2; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
 }
 
 .hero-bottom {
-  grid-column: 1 / -1;
+  position: absolute;
+  inset: auto 0 34px;
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   align-items: end;
@@ -540,18 +502,6 @@ a {
 .hero-spec:last-child {
   justify-self: end;
   text-align: right;
-}
-
-.hero-heat-line {
-  position: absolute;
-  z-index: 2;
-  top: 11%;
-  bottom: 11%;
-  left: 63%;
-  width: 1px;
-  background: linear-gradient(transparent, var(--palette-heat-warm) 25%, var(--palette-heat-light) 52%, var(--palette-cool) 70%, transparent);
-  opacity: 0.7;
-  box-shadow: 0 0 22px color-mix(in srgb, var(--palette-glow) 45%, transparent);
 }
 
 .works {
@@ -1424,6 +1374,8 @@ a {
    the title to the bottom, leaving a wide empty band above it. Let it be as
    tall as its content instead. */
 @media (max-width: 900px) {
+  :root { --nav-expanded-height: 66px; }
+
   .project-page[data-project="observation-tower"] .project-page-hero {
     min-height: 0;
   }
@@ -1579,7 +1531,6 @@ a {
 
   .nav-inner {
     grid-template-columns: 1fr auto;
-    height: 66px;
   }
 
   .nav-links,
@@ -1611,37 +1562,6 @@ a {
   .menu-toggle.is-open span:first-child { transform: translateY(3px) rotate(45deg); }
   .menu-toggle.is-open span:last-child { transform: translateY(-3px) rotate(-45deg); }
 
-  .hero-content {
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr auto auto;
-    padding-top: 82px;
-  }
-
-  .hero-title {
-    align-self: start;
-    width: min(91.2%, 81.7vw, 499px);
-    margin-top: 9vh;
-    font-size: clamp(6.3rem, 30vw, 12rem);
-  }
-
-  .hero-wordmark {
-    top: 0;
-    left: -3.75%;
-    transform: translateY(-10.6%);
-  }
-
-  .hero-copy {
-    justify-self: start;
-    width: 80%;
-    max-width: 385px;
-    margin: 0 0 5vh;
-  }
-
-  .hero-copy p {
-    max-width: 32ch;
-    margin-top: 1rem;
-  }
-
   .hero-bottom {
     grid-template-columns: 1fr auto;
   }
@@ -1652,10 +1572,6 @@ a {
 
   .hero-static {
     inset: 10% -45% 21% 0;
-  }
-
-  .hero-heat-line {
-    left: 74%;
   }
 
   .works-header,
@@ -1756,23 +1672,19 @@ a {
   }
 }
 
+@media (max-width: 720px) {
+  .hero-title { width: min(88vw, 510px); }
+}
+
 @media (max-width: 560px) {
   .container-wide,
   .container {
     width: calc(100% - 24px);
   }
 
-  .hero-title {
-    margin-top: 12vh;
-    font-size: clamp(5.2rem, 31vw, 9rem);
-  }
-
-  .hero-copy {
-    width: 92%;
-  }
-
   .hero-bottom {
     align-items: center;
+    bottom: 21px;
   }
 
   .hero-spec:last-child {
