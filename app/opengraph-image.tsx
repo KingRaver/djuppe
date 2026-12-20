@@ -93,19 +93,8 @@ export default async function OpenGraphImage() {
                 <span>FORM FOLLOWS</span>
                 <span>FASCINATION.</span>
               </div>
-              <div style={{ display: "flex", alignItems: "center", marginTop: 34 }}>
-                <div
-                  style={{
-                    width: 96,
-                    height: 3,
-                    background: `linear-gradient(90deg, ${brand.copper} 0%, ${alpha(brand.copper, 0)} 100%)`,
-                    marginRight: 22,
-                  }}
-                />
-                <span style={{ fontSize: 21, letterSpacing: 1, color: brand.text }}>
-                  Engineered by force. Finished by instinct.
-                </span>
-              </div>
+              {/* Holds the headline and filament in place now the strapline is gone. */}
+              <div style={{ display: "flex", height: 27, marginTop: 34 }} />
             </div>
 
             <img
