@@ -5,6 +5,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import type { MotionValue } from "motion/react";
 import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
+import { forgeColors } from "@/app/_palette/palette";
 import { ForgeAtmosphere } from "./ForgeAtmosphere";
 import { applyTemperShader } from "./temperMaterial";
 import { useForgeEnvironment } from "./useForgeEnvironment";
@@ -13,12 +14,15 @@ type Pointer = { x: MotionValue<number>; y: MotionValue<number> };
 
 type ForgeSceneProps = {
   pointer: Pointer;
-  active?: boolean;
-  onReady?: () => void;
+  active: boolean;
+  moving: boolean;
+  onFirstFrame: () => void;
+  onContextLost: () => void;
 };
 
-function CameraRig({ pointer }: { pointer: Pointer }) {
+function CameraRig({ pointer, moving }: Pick<ForgeSceneProps, "pointer" | "moving">) {
   useFrame((state, delta) => {
+    if (!moving) return;
     const targetX = pointer.x.get() * 0.3;
     const targetY = pointer.y.get() * 0.16;
     state.camera.position.x = THREE.MathUtils.damp(state.camera.position.x, targetX, 3.2, delta);
@@ -29,7 +33,7 @@ function CameraRig({ pointer }: { pointer: Pointer }) {
   return null;
 }
 
-function ForgedRibbon({ pointer }: { pointer: Pointer }) {
+function ForgedRibbon({ pointer, moving }: Pick<ForgeSceneProps, "pointer" | "moving">) {
   const group = useRef<THREE.Group>(null);
   const hotLight = useRef<THREE.PointLight>(null);
   const steel = useRef<THREE.MeshPhysicalMaterial>(null);
@@ -75,17 +79,19 @@ function ForgedRibbon({ pointer }: { pointer: Pointer }) {
     return result;
   }, []);
 
-  useFrame((state, delta) => {
-    time.current.value += delta;
+  useFrame((_, delta) => {
+    if (!moving) return;
+    const elapsed = Math.min(delta, 0.05);
+    time.current.value += elapsed;
     if (!group.current) return;
     const pointerX = pointer.x.get();
     const pointerY = pointer.y.get();
-    group.current.rotation.y += delta * 0.055;
-    group.current.rotation.x = THREE.MathUtils.damp(group.current.rotation.x, -0.18 + pointerY * 0.13, 2.5, delta);
-    group.current.rotation.z = THREE.MathUtils.damp(group.current.rotation.z, -0.13 + pointerX * 0.07, 2.5, delta);
+    group.current.rotation.y += elapsed * 0.055;
+    group.current.rotation.x = THREE.MathUtils.damp(group.current.rotation.x, -0.18 + pointerY * 0.13, 2.5, elapsed);
+    group.current.rotation.z = THREE.MathUtils.damp(group.current.rotation.z, -0.13 + pointerX * 0.07, 2.5, elapsed);
     if (hotLight.current) {
-      hotLight.current.position.x = Math.sin(state.clock.elapsedTime * 0.28) * 4;
-      hotLight.current.position.y = Math.cos(state.clock.elapsedTime * 0.21) * 2;
+      hotLight.current.position.x = Math.sin(time.current.value * 0.28) * 4;
+      hotLight.current.position.y = Math.cos(time.current.value * 0.21) * 2;
     }
   });
 
@@ -95,7 +101,7 @@ function ForgedRibbon({ pointer }: { pointer: Pointer }) {
       <mesh geometry={geometry} castShadow receiveShadow>
         <meshPhysicalMaterial
           ref={steel}
-          color="#61676a"
+          color={forgeColors.steel}
           metalness={0.94}
           roughness={0.29}
           clearcoat={0.18}
@@ -105,20 +111,20 @@ function ForgedRibbon({ pointer }: { pointer: Pointer }) {
           anisotropy={0.55}
           anisotropyRotation={Math.PI * 0.5}
         />
-        <Edges threshold={28} color="#b3b7b7" opacity={0.28} transparent />
+        <Edges threshold={28} color={forgeColors.steelEdge} opacity={0.28} transparent />
       </mesh>
 
       {/* Weld collars are intentionally visible: the loop reads as fabricated sections. */}
       <mesh position={[2.58, 1.52, 0.56]} rotation={[0.45, -0.4, 1.2]}>
         <boxGeometry args={[0.16, 1.55, 0.32]} />
-        <meshStandardMaterial color="#77614f" metalness={0.9} roughness={0.42} />
+        <meshStandardMaterial color={forgeColors.warmWeld} metalness={0.9} roughness={0.42} />
       </mesh>
       <mesh position={[-1.08, -2.23, 0.72]} rotation={[0.1, 0.25, 1.43]}>
         <boxGeometry args={[0.15, 1.48, 0.31]} />
-        <meshStandardMaterial color="#4d5f70" metalness={0.88} roughness={0.4} />
+        <meshStandardMaterial color={forgeColors.coolWeld} metalness={0.88} roughness={0.4} />
       </mesh>
 
-      <pointLight ref={hotLight} position={[2, 2, 3]} color="#d98554" intensity={34} distance={8} decay={2} />
+      <pointLight ref={hotLight} position={[0, 2, 3]} color={forgeColors.hotLight} intensity={34} distance={8} decay={2} />
     </group>
   );
 }
@@ -129,26 +135,25 @@ function ForgeEnvironment() {
   return <primitive object={environment} attach="environment" />;
 }
 
-export default function ForgeScene({ pointer, active = true, onReady }: ForgeSceneProps) {
+export default function ForgeScene({ pointer, active, moving, onFirstFrame, onContextLost }: ForgeSceneProps) {
   return (
     <Canvas
       camera={{ position: [0, 0, 10.2], fov: 42 }}
       dpr={[1, 1.5]}
-      frameloop={active ? "always" : "never"}
+      frameloop={active ? (moving ? "always" : "demand") : "never"}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       shadows
-      onCreated={() => onReady?.()}
     >
       <ForgeEnvironment />
       {/* Pulled well back from 0.42: the environment now supplies the ambient term, and
           leaving both in flattened the very reflections it was added to produce. */}
-      <ambientLight intensity={0.16} color="#8b9296" />
-      <directionalLight position={[-5, 6, 6]} intensity={3.2} color="#e7edf0" castShadow />
-      <directionalLight position={[4, -3, 4]} intensity={2.1} color="#435f87" />
-      <spotLight position={[0, 7, -1]} intensity={52} color="#fff7e8" angle={0.22} penumbra={0.9} distance={16} />
-      <ForgedRibbon pointer={pointer} />
-      <CameraRig pointer={pointer} />
-      <ForgeAtmosphere />
+      <ambientLight intensity={0.16} color={forgeColors.ambientLight} />
+      <directionalLight position={[-5, 6, 6]} intensity={3.2} color={forgeColors.fillLight} castShadow />
+      <directionalLight position={[4, -3, 4]} intensity={2.1} color={forgeColors.rimLight} />
+      <spotLight position={[0, 7, -1]} intensity={52} color={forgeColors.keyLight} angle={0.22} penumbra={0.9} distance={16} />
+      <ForgedRibbon pointer={pointer} moving={moving} />
+      <CameraRig pointer={pointer} moving={moving} />
+      <ForgeAtmosphere moving={moving} onFirstFrame={onFirstFrame} onContextLost={onContextLost} />
     </Canvas>
   );
 }

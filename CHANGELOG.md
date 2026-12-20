@@ -15,6 +15,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **The homepage ribbon appears with the page.** A still of its first frame shows at first paint, and the live ribbon fades in once it has drawn. Reduced-motion and no-WebGL visitors see the same still, which replaces the flat drawing. The Material Intelligence specimen and stage light take the palette colors.
 - **The header takes the colors of the section beneath it as you scroll.** The ribbon sits lower and fades before reaching the transparent header at the top of the homepage.
 - **The homepage centers DJUPPE in vanilla cream over two shallow copper layers.** The rotating ribbon stays behind the wordmark, and the three lines of introduction copy have been removed.
 - **Every page now uses the Blue & Limestone colors.** The homepage sections, project pages, galleries, photo viewers, phone menu, skip link and 404 take their approved colors, with copper for section labels, focus rings and hover states. Slate & Chalk is built in and its switch is planned for a later phase.
@@ -26,6 +27,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **The labels at the bottom of the homepage hero stay readable on phones and short windows.** The ribbon fades out just above them.
 - **A thin dark outline keeps the homepage wordmark legible over bright reflections on the ribbon.**
 - **The White Folded Sculpture heading keeps “SCULPTURE” on one line.** The title scales to fit its text column on the homepage and project page.
 - **A photograph that does not show the Observation Tower was removed from its gallery.** The shoreline frame (`observation-tower-05.webp`) showed a different object and had been attributed to the tower by mistake. The tower's gallery is back to its four confirmed photographs.

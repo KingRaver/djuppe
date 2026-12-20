@@ -96,7 +96,9 @@ type Resources = {
  * Everything lives in a ref rather than useMemo because the uniforms are written every frame
  * and the compiler's immutability rule refuses mutation of a memoised value.
  */
-export function ForgeAtmosphere() {
+type Props = { moving: boolean; onFirstFrame: () => void; onContextLost: () => void };
+
+export function ForgeAtmosphere({ moving, onFirstFrame, onContextLost }: Props) {
   const gl = useThree((state) => state.gl);
   const scene = useThree((state) => state.scene);
   const camera = useThree((state) => state.camera);
@@ -104,6 +106,12 @@ export function ForgeAtmosphere() {
   const dpr = useThree((state) => state.viewport.dpr);
 
   const resources = useRef<Resources | null>(null);
+  const firstFrame = useRef(false);
+
+  useEffect(() => {
+    gl.domElement.addEventListener("webglcontextlost", onContextLost);
+    return () => gl.domElement.removeEventListener("webglcontextlost", onContextLost);
+  }, [gl, onContextLost]);
 
   useEffect(() => {
     const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
@@ -145,9 +153,9 @@ export function ForgeAtmosphere() {
 
   useFrame((_, delta) => {
     const current = resources.current;
-    if (!current) return;
+    if (!current || !scene.environment || gl.getContext().isContextLost()) return;
 
-    current.material.uniforms.uTime.value += delta;
+    if (moving) current.material.uniforms.uTime.value += Math.min(delta, 0.05);
 
     gl.setRenderTarget(current.target);
     gl.clear();
@@ -156,6 +164,11 @@ export function ForgeAtmosphere() {
     gl.setRenderTarget(null);
     gl.clear();
     gl.render(current.quadScene, current.quadCamera);
+
+    if (!firstFrame.current) {
+      firstFrame.current = true;
+      onFirstFrame();
+    }
   }, 1);
 
   return null;

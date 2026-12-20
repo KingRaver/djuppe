@@ -2,7 +2,7 @@
 
 Type: plan  
 Status: open  
-Last verified: 2026-12-20 at `871b259` plus the R4 header changes\
+Last verified: 2026-12-20 at `695e542` plus the R5 hero changes\
 Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_AUDIT.md)
 
 **Goal:** Give every Djuppe page and user-facing surface one cohesive color system. Blue & Limestone is the default and Slate & Chalk is the alternate. Both palettes are cool, and copper warmth carries through them as accents.
@@ -41,6 +41,7 @@ Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_
 | A24 | 2026-12-20 | **The ribbon keeps its current colors** (amber, ember, violet and blue) in both palettes. |
 | A25 | 2026-12-20 | **The palette is approved for the whole site, in both palettes,** as recorded in [Approved role map](#approved-role-map). |
 | A26 | 2026-12-20 | **The header takes each section's color (option A).** It is see-through at the top of a page and solid once scrolled, in the pair of the surface beneath it. Chosen over one panel-colored bar and one light bar. |
+| A27 | 2026-12-20 | **The hero ribbon fades out just above the bottom labels,** so it cannot slide behind them on phones, short windows or while scrolling. Approved from a browser mockup of the current build and the fade. |
 
 ## Folder purposes
 
@@ -106,7 +107,7 @@ Counts are hex plus `rgb()` literals at `93b4114`. R2 replaces them with palette
 | [`components/sections/HeroWordmark.tsx`](../components/sections/HeroWordmark.tsx) | 33 | R5 |
 | [`app/_brand/motif.tsx`](../app/_brand/motif.tsx), [`mark.tsx`](../app/_brand/mark.tsx), [`filament.ts`](../app/_brand/filament.ts), [`tokens.ts`](../app/_brand/tokens.ts) | 42 | R7 |
 | [`app/opengraph-image.tsx`](../app/opengraph-image.tsx), [`app/work/[slug]/opengraph-image.tsx`](../app/work/%5Bslug%5D/opengraph-image.tsx) | 31 | R7 |
-| [`components/three/ForgeFallback.tsx`](../components/three/ForgeFallback.tsx), [`ForgeScene.tsx`](../components/three/ForgeScene.tsx), [`forgeShaders.ts`](../components/three/forgeShaders.ts), [`ForgeAtmosphere.tsx`](../components/three/ForgeAtmosphere.tsx) | 28 | R5 (`ForgeFallback.tsx` is retired, A17) |
+| [`ForgeScene.tsx`](../components/three/ForgeScene.tsx), [`forgeShaders.ts`](../components/three/forgeShaders.ts), [`ForgeAtmosphere.tsx`](../components/three/ForgeAtmosphere.tsx) | 15 | R5 |
 | [`components/sections/FeaturedWork.module.css`](../components/sections/FeaturedWork.module.css) | 13 | R3 |
 | [`components/ui/GalleryFrame.module.css`](../components/ui/GalleryFrame.module.css), [`components/sections/ProjectGallery.module.css`](../components/sections/ProjectGallery.module.css) | 12 | R3 |
 | [`components/sections/ProcessSection.tsx`](../components/sections/ProcessSection.tsx), [`SelectedWorks.module.css`](../components/sections/SelectedWorks.module.css), [`SteelAndStone.module.css`](../components/sections/SteelAndStone.module.css), [`WorkshopAndFabrication.module.css`](../components/sections/WorkshopAndFabrication.module.css), [`Flowers.module.css`](../components/sections/Flowers.module.css), [`app/work/[slug]/page.module.css`](../app/work/%5Bslug%5D/page.module.css) | 8 | R3 |
@@ -308,15 +309,22 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
   - Working rules: show a visual change before making it, take wording literally, change nothing unasked, ask one decision at a time, and treat the two palettes as separate.
 - **Done when:** the operator has approved the header on every surface and the header checks in the matrix pass in both palettes.
 
-### [ ] R5 — Hero artwork
+### [x] R5 — Hero artwork
 
-- [ ] Carry the approved roles into the stepped wordmark, keeping its copper (A7), and into the Material Intelligence specimens and stage light.
-- [ ] Apply the approved ribbon colors from R1 to the shader and the 3D scene's lights and materials. (DA-03)
-- [ ] Build the still-first load (A16). Generate the still from the final ribbon for each palette and for the desktop and phone framings, and keep it small enough to load ahead of the 3D scene. Show it at first paint, and fade to the live ribbon only after the first drawn frame, replacing the early ready flag (constraint 5). Show the same still, with no live ribbon, for reduced motion and no-WebGL (A17).
-- [ ] Retire the flat drawing: remove `ForgeFallback` and its styles, and drop its colors from the inventory and the A12 allowlist.
-- [ ] Check that switching palettes swaps the still and the live ribbon together, with no flash of the other palette.
-- [ ] Check legibility of the hero copy over the artwork in both palettes, including moving highlights if the ribbon stays.
+- [x] Carry the approved roles into the stepped wordmark, keeping its copper (A7), and into the Material Intelligence specimens and stage light.
+  - Verified: 2026-12-20. The wordmark takes its copper from `palette.ts`. On a production build, the Material Intelligence stage light changed across all eight stages and the heating ring showed the approved copper and accent colors in both palettes. The A12 test passes.
+- [x] Apply the approved ribbon colors from R1 to the shader and the 3D scene's lights and materials. (DA-03)
+  - Verified: 2026-12-20. The shader and the scene's lights and materials read `forgeColors` in `palette.ts`, and their entries are gone from the A12 allowlist. The ribbon keeps its colors in both palettes (A24).
+- [x] Build the still-first load (A16). Generate the still from the final ribbon for each palette and for the desktop and phone framings, and keep it small enough to load ahead of the 3D scene. Show it at first paint, and fade to the live ribbon only after the first drawn frame, replacing the early ready flag (constraint 5). Show the same still, with no live ribbon, for reduced motion and no-WebGL (A17).
+  - Verified: 2026-12-20. One transparent still per framing (desktop 50 KB, phone 29 KB) serves both palettes, with the palette's hero color behind it, plus a small embedded preview. On a simulated slow phone the ribbon was on screen at first paint (0.9 s) and the live scene took over at about 5 s with no empty hero or visible jump. Still and first live frame differed by about 1 of 255 levels or less on average. Reduced motion, no WebGL, a lost WebGL context and disabled JavaScript all kept the still.
+- [x] Retire the flat drawing: remove `ForgeFallback` and its styles, and drop its colors from the inventory and the A12 allowlist.
+  - Verified: 2026-12-20. `ForgeFallback` and its styles are removed, with no references left in the app, components or preview scripts.
+- [x] Check that switching palettes swaps the still and the live ribbon together, with no flash of the other palette.
+  - Verified: 2026-12-20. At 1440, 390 and 320 px, with WebGL, without it and under reduced motion, switching palettes changed the hero color and left the still or live ribbon as it was. There is one set of artwork for both palettes.
+- [x] Check legibility of the hero copy over the artwork in both palettes, including moving highlights if the ribbon stays.
+  - Verified: 2026-12-20. Before A27, the grey labels fell to about 2:1 in Slate & Chalk where the ribbon slid behind them. With the fade, live and reduced-motion views at seven sizes, at the top and scrolled, read the same as with no ribbon: 5th-percentile contrast 4.23:1 or better in Blue & Limestone and 3.98:1 or better in Slate & Chalk. The grey labels pass on their flat colors (4.57:1). The film grain takes some pixels below 4.5:1, and was left as it is.
 - **Done when:** the hero matches its approved mockup in both palettes with WebGL on, WebGL off and reduced motion, and a throttled phone profile shows the still from first paint with no empty hero and no visible jump at the hand-off.
+- Checks on this build (2026-12-20): `npm run lint`, `npm run typecheck`, `npm test` (40/40) and `npm run build` passed, and `render.mjs` made 262 captures with no contrast findings and no capture problems. Not checked: Safari/WebKit.
 
 ### [ ] R6 — Palette switch, saved choice and browser chrome
 

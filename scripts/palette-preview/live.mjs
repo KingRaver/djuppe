@@ -1,42 +1,31 @@
 // Headed test browser with a palette switcher (R1 preview, plans/PALETTE_ROLLOUT.md).
 // Throwaway profile; nothing saved. The overrides apply only inside this window.
 //   PLAYWRIGHT_CORE=... node scripts/palette-preview/live.mjs
-import { mkdirSync } from "node:fs";
-import { PALETTES, PALETTE_NAMES, css } from "./map.mjs";
-import { BASE, CHROME, GPU_ARGS, OUT, captureStill, chromium } from "./shared.mjs";
+import { PALETTES, PALETTE_NAMES } from "./map.mjs";
+import { BASE, CHROME, chromium } from "./shared.mjs";
 import { switchConfig, switchMock } from "./switch.mjs";
 
-mkdirSync(OUT, { recursive: true });
 const VARIANTS = {
-  bl: { label: PALETTES.bl, css: css("bl"), palette: PALETTE_NAMES.bl },
-  sc: { label: PALETTES.sc, css: css("sc"), palette: PALETTE_NAMES.sc },
-  today: { label: "Today's site", css: "", palette: PALETTE_NAMES.bl },
+  bl: { label: PALETTES.bl, palette: PALETTE_NAMES.bl },
+  sc: { label: PALETTES.sc, palette: PALETTE_NAMES.sc },
+  today: { label: "Today's site", palette: PALETTE_NAMES.bl },
 };
 const JUMPS = [["Home", "/"], ["Material Intelligence", "/#.material-section"], ["Process", "/#.process-section"],
   ["About", "/#.about-section"], ["Capabilities", "/#.capabilities-section"], ["Contact", "/#.contact-section"],
   ["Editorial project", "/work/observation-tower"], ["Gallery", "/work/flowers"],
   ["Featured project", "/work/white-folded-sculpture"], ["404", "/work/does-not-exist"]];
 
-function boot({ VARIANTS, JUMPS, firstRibbon }) {
+function boot({ VARIANTS, JUMPS }) {
   const ids = Object.keys(VARIANTS);
   let id = sessionStorage.getItem("mock-variant") || "bl";
-  let ribbon = sessionStorage.getItem("mock-ribbon") || firstRibbon;
+  let ribbon = sessionStorage.getItem("mock-ribbon") || "live";
   // Proposed for R4: a soft fade in the hero's color, so the turning ribbon can't wash out the
   // header. It replaces the shade across the top of the hero.
   const FADE = `body:not(:has(.hero-ribbon)) .nav[data-surface="hero"]:not([data-scrolled],[data-condensed],[data-menu])::before{content:"";position:absolute;z-index:-1;inset:0 0 -48px;pointer-events:none;background:linear-gradient(180deg,var(--surface-bg) 0 48px,transparent)}
     .hero:not(:has(.hero-ribbon)){background:radial-gradient(circle at 58% 48%,color-mix(in srgb,var(--palette-glow) 24%,transparent),transparent 30%),var(--surface-bg) !important}`;
   let fade = sessionStorage.getItem("mock-fade-top") !== "off";
   const fstyle = document.createElement("style");
-  const RIBBON = { live: "Current ribbon", still: "Still-first ribbon", none: "No ribbon" };
-  const RCSS = {
-    live: "",
-    none: `.hero-static,.hero-scene{visibility:hidden !important}`,
-    still: `.hero-static{visibility:hidden !important}
-      .hero-scene canvas{opacity:0;transition:opacity .9s ease}
-      .hero.mock-live .hero-scene canvas{opacity:1}
-      .hero::before{content:"";position:absolute;z-index:1;inset:0;background:url(/__mock/ribbon-still.png) center/cover no-repeat;pointer-events:none;transition:opacity .9s ease}
-      .hero.mock-live::before{opacity:0}`,
-  };
+  const RIBBON = { live: "Current ribbon", still: "Still (reduced motion)", none: "No ribbon" };
   // Copper finder: outlines every element drawn in one of the plan's copper values.
   const COPPERS = ["9a4a26", "7a3315", "e4a57a", "f5d6ba", "8c3f1e", "f8e2cc"].map((h) => h.match(/../g).map((x) => parseInt(x, 16)));
   const ink = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
@@ -92,12 +81,10 @@ function boot({ VARIANTS, JUMPS, firstRibbon }) {
     const label = document.getElementById("mock-at");
     if (label) label.textContent = `${current + 1}/${hits.length}: ${hits[current].what}`;
   }
-  const style = document.createElement("style");
   const rstyle = document.createElement("style");
   function apply() {
-    style.textContent = VARIANTS[id].css;
     document.documentElement.dataset.palette = VARIANTS[id].palette;
-    rstyle.textContent = RCSS[ribbon];
+    rstyle.textContent = ribbon === "none" ? ".hero-scene{visibility:hidden !important}" : "";
     fstyle.textContent = fade ? FADE : "";
     document.querySelectorAll("#mock-switch button[data-fade]").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.fade === "on") === fade)));
     sessionStorage.setItem("mock-variant", id);
@@ -106,21 +93,11 @@ function boot({ VARIANTS, JUMPS, firstRibbon }) {
   }
   // The swatches mocked into the site's own headers report their choice here.
   document.addEventListener("mock-palette", (e) => { id = e.detail; apply(); });
-  // The site flags "ready" before the ribbon has drawn on slow devices, so hold the still
-  // for a run of rendered frames after the flag before crossfading to the live canvas.
-  function handoff() {
-    const scene = document.querySelector(".hero-scene");
-    if (!scene || scene.dataset.mockSched || document.querySelector(".hero-static")?.dataset.dimmed !== "true") return;
-    scene.dataset.mockSched = "1";
-    let n = 0;
-    const tick = () => { if (++n >= 24) document.querySelector(".hero")?.classList.add("mock-live"); else requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-  }
-  function setRibbon(k) {
+  async function setRibbon(k) {
     ribbon = k;
     sessionStorage.setItem("mock-ribbon", k);
-    if (k === "still") location.reload();
-    else apply();
+    await window.mockRibbon(k === "still");
+    apply();
   }
   function jump(path) {
     const [page, selector] = path.split("#");
@@ -135,7 +112,7 @@ function boot({ VARIANTS, JUMPS, firstRibbon }) {
   }
   function mount() {
     if (document.getElementById("mock-switch")) return;
-    document.head.append(style, rstyle, fstyle);
+    document.head.append(rstyle, fstyle);
     const bar = document.createElement("div");
     bar.id = "mock-switch";
     bar.innerHTML = `<style>#mock-switch{position:fixed;left:12px;bottom:12px;z-index:2147483647;display:flex;flex-direction:column;gap:2px;padding:8px;max-height:calc(100vh - 24px);overflow-y:auto;background:rgb(15 15 15/.88);border-radius:8px;font:500 11px/1.2 ui-monospace,Menlo,monospace;color:#eee;box-shadow:0 6px 24px rgb(0 0 0/.35)}#mock-switch b{font-weight:600;padding:6px 4px 4px;opacity:.7}#mock-switch button{all:unset;cursor:pointer;padding:4px 8px;border-radius:5px;color:#ddd}#mock-switch button:hover{background:#333}#mock-switch button[aria-pressed=true]{background:#eee;color:#111}#mock-switch .hide{opacity:.55;text-align:right}</style><b>TOP OF HOMEPAGE</b>` +
@@ -174,7 +151,7 @@ function boot({ VARIANTS, JUMPS, firstRibbon }) {
       if (e.key === "h") bar.style.display = bar.style.display === "none" ? "" : "none";
     });
     apply();
-    handoff();
+    if (ribbon === "still") void window.mockRibbon(true);
     setInterval(draw, 200); // follows scrolling, reveals and palette changes
     window.mockSlow?.("get").then((on) => { const el = document.getElementById("mock-slow"); if (el) el.textContent = on ? "on" : "off"; });
     const pending = sessionStorage.getItem("mock-jump");
@@ -183,12 +160,11 @@ function boot({ VARIANTS, JUMPS, firstRibbon }) {
     new MutationObserver(() => {
       const host = document.querySelector("dialog[open]") || document.body;
       if (bar.parentElement !== host) host.append(bar);
-      if (!style.isConnected) document.head.append(style, rstyle, fstyle);
-      handoff();
-    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-dimmed", "open"] });
+      if (!rstyle.isConnected) document.head.append(rstyle, fstyle);
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["open"] });
   }
   // Palette and ribbon styles go in before the page's first paint; the panel waits for the DOM.
-  const early = () => { document.documentElement.append(style, rstyle, fstyle); apply(); };
+  const early = () => { document.documentElement.append(rstyle, fstyle); apply(); };
   if (document.documentElement) early();
   else new MutationObserver((_, o) => { if (document.documentElement) { o.disconnect(); early(); } }).observe(document, { childList: true });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
@@ -200,10 +176,10 @@ const browser = await chromium.launch({
   executablePath: CHROME,
   args: ["--window-size=1440,900", "--window-position=0,30"],
 });
-// The viewport follows the window, so the ribbon still is captured at the window's real size.
 const ctx = await browser.newContext({ viewport: null });
-let stillPath = null;
-await ctx.route("**/__mock/ribbon-still.png", (r) => (stillPath ? r.fulfill({ path: stillPath, contentType: "image/png" }) : r.abort()));
+await ctx.exposeBinding("mockRibbon", async ({ page }, still) => {
+  await page.emulateMedia({ reducedMotion: still ? "reduce" : "no-preference" });
+});
 let slow = false;
 await ctx.exposeBinding("mockSlow", async ({ page }, arg) => {
   if (arg !== "get") {
@@ -225,18 +201,10 @@ await ctx.exposeBinding("mockPhone", async ({ page }) => {
   await cdp.send("Browser.setWindowBounds", { windowId, bounds: { width: bounds.width > 900 ? 500 : 1440 } });
 });
 await ctx.addInitScript(switchMock, switchConfig);
-await ctx.addInitScript(boot, { VARIANTS, JUMPS, firstRibbon: process.env.START === "r4" ? "live" : "still" });
+await ctx.addInitScript(boot, { VARIANTS, JUMPS });
 const page = await ctx.newPage();
 await page.goto(BASE + "/");
 const [vw, vh] = await page.evaluate(() => [innerWidth, innerHeight]);
-{
-  const headless = await chromium.launch({ executablePath: CHROME, args: GPU_ARGS });
-  const path = `${OUT}ribbon-still-${vw}x${vh}.png`;
-  await captureStill(headless, vw, vh, path);
-  stillPath = path;
-  await headless.close();
-}
-await page.reload();
 // START=viewer opens straight on a gallery photo viewer, in Slate & Chalk.
 if (process.env.START === "viewer") {
   await page.goto(BASE + "/work/flowers", { waitUntil: "networkidle" });
