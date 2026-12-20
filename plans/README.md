@@ -2,20 +2,19 @@
 
 Type: guide  
 Status: complete  
-Last verified: 2026-12-20 at `d3628fe`
+Last verified: 2026-12-20 at `060ee24`
 
 Project plans, with progress recorded in the document that owns each rollout.
 
 ## Open
 
-| Plan | Path | Status |
-|---|---|---|
-| Documentation organization | [`DOCS_REORG.md`](DOCS_REORG.md) | open |
+None.
 
 ## Closed
 
 | Plan | Path | Status |
 |---|---|---|
+| Documentation organization | [`DOCS_REORG.md`](DOCS_REORG.md) | complete-with-open-items (live placeholder contact address and structured-data URL have no plan yet; Instagram account unconfirmed) |
 | Djuppe site-wide palette rollout | [`PALETTE_ROLLOUT.md`](PALETTE_ROLLOUT.md) | complete-with-open-items (two deferred passes: text contrast on blue, featured-work sequence) |
 | Original Djuppe implementation plan | [`SITE_BUILD.md`](SITE_BUILD.md) | complete (historical build plan) |
 
