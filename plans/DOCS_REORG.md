@@ -81,9 +81,10 @@ Each phase has four gates: **Moves/Writes** done, **References** updated or reco
 - [x] Operator approves the file mapping.
   - Verified: 2026-12-20. Operator: "approved, start the first phase".
 
-### [ ] R1 — Folders and indexes
+### [x] R1 — Folders and indexes
 
-- [ ] Create `guides/README.md`.
+- [x] Create `guides/README.md`.
+  - Verified: 2026-12-20. Index added, naming what R3 brings and the three guides that stay elsewhere. `plans/README.md` gained a "Frozen references" placeholder for R3. 127 relative links checked, with only the DA-15 link broken (C-08). `npm run lint` and `npm run typecheck` exited 0, and `npm test` passed 45 of 45. Changelog entry added.
 
 ### [ ] R2 — Label in place
 

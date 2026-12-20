@@ -17,6 +17,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **The documentation is being reorganized.** An audit checks each document against the code, a plan lists the moves and corrections, and a new `guides/` folder starts with its index.
 - **The palette rollout plan is closed.** Two passes stay listed in it, text contrast on blue and the featured-work sequence.
 - **Shared links and install icons are now blue.** The share cards and app icons take the homepage hero's blue and cream with a copper glow, in place of near-black. Layouts and wording are unchanged. The cards drop their film grain, which keeps each under the size limit for chat previews.
 - **The homepage ribbon appears with the page.** A still of its first frame shows at first paint, and the live ribbon fades in once it has drawn. Reduced-motion and no-WebGL visitors see the same still, which replaces the flat drawing. The Material Intelligence specimen and stage light take the palette colors.
