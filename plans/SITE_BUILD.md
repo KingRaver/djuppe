@@ -1,5 +1,9 @@
 # DJUPPE — implementation plan
 
+Type: plan  
+Status: complete  
+Last verified: 2026-12-20 at `d3628fe`
+
 ## Visual system
 
 - Build a furnace-black editorial canvas with steel, graphite, temper-blue, violet, amber, and welding-white accents.

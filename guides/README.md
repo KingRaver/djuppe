@@ -6,9 +6,11 @@ Last verified: 2026-12-20 at `d3628fe`
 
 How to run and change Djuppe.
 
-Pending [the reorg](../plans/DOCS_REORG.md) R3: `project-images.md`, on naming and adding project photos.
+| Document | Path | Status |
+|---|---|---|
+| Naming and adding project photos | [`project-images.md`](project-images.md) | complete |
 
-These guides stay where they are:
+These guides stay outside this folder:
 
 | Document | Path |
 |---|---|

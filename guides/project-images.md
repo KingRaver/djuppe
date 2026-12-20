@@ -1,6 +1,10 @@
 # Project image drop zone
 
-Name files `project-slug-01`, `project-slug-02`, and so on, and reference them in `data/projects.ts`.
+Type: guide  
+Status: complete  
+Last verified: 2026-12-20 at `d3628fe`
+
+Image files go in `public/images/projects/`. Name files `project-slug-01`, `project-slug-02`, and so on, and reference them in `data/projects.ts`.
 
 The `featuredWorks` entries use `photos` with the source width, height and alt text. The first photo leads the project. Later photos appear below it, each at its saved aspect ratio with an optional caption.
 

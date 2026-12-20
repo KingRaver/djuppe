@@ -91,16 +91,23 @@ Each phase has four gates: **Moves/Writes** done, **References** updated or reco
 - [x] Add headers to `README.md` and `assets/fonts/README.md`, with no other edits.
   - Verified: 2026-12-20. `git diff --numstat` showed 4 insertions and 0 deletions for each file. `npm run lint` and `npm run typecheck` exited 0, and `npm test` passed 45 of 45. Changelog entry extended. Both files still hold the stale text that C-01 to C-05 correct in R5.
 
-### [ ] R3 — Moves
+### [x] R3 — Moves
 
-- [ ] `git mv` the two files in one commit and label them at their new paths.
-- [ ] Update the link targets in `plans/README.md:18` and `plans/PALETTE_ROLLOUT.md:123`, and the links inside the moved files.
-- [ ] Leave the recorded text of the rollout plan (A5, file mapping) and the changelog as written, and list them under "Frozen references" in `plans/README.md`.
-- [ ] Sweep for both old paths. Confirm the old image README URL is gone after release.
+- [x] `git mv` the two files in one commit and label them at their new paths.
+  - Verified: 2026-12-20. Git reports both as renames. The image note also gained "Image files go in `public/images/projects/`", since its old location had said that for it.
+- [x] Update the link targets in `plans/README.md` and `plans/PALETTE_ROLLOUT.md`, and the links inside the moved files.
+  - Verified: 2026-12-20. Both targets updated. The moved files hold no links. `guides/README.md` now lists the image note.
+- [x] Leave recorded text as written, and list it under "Frozen references" in `plans/README.md`.
+  - Verified: 2026-12-20. Listed the rollout plan, the documentation audit and this plan. The changelog cited neither old path.
+- [x] Sweep for both old paths.
+  - Verified: 2026-12-20. `git grep` found old paths only in the three listed records. No Markdown file is left under `public/`. 130 relative links checked, with only the DA-15 link broken (C-08). `npm run lint` and `npm run typecheck` exited 0, and `npm test` passed 45 of 45. Changelog entry extended.
 
-### [ ] R4 — Extract durable content
+The check that the old image note URL is gone needs a release, and is listed under R6.
 
-- [ ] Nothing to extract (A6). Record that here when R3 lands.
+### [x] R4 — Extract durable content
+
+- [x] Nothing to extract (A6). Record that here when R3 lands.
+  - Verified: 2026-12-20. No content was copied and no file was written for this phase.
 
 ### [ ] R5 — Content corrections
 
@@ -118,6 +125,7 @@ Each phase has four gates: **Moves/Writes** done, **References** updated or reco
 
 - [ ] Update `Last verified` whenever a document's claims are checked again.
 - [ ] Record progress only in the plan that owns it.
+- [ ] After release, confirm `https://djuppe.art/images/projects/README.md` returns 404. (DA-11)
 
 ## Audit coverage
 

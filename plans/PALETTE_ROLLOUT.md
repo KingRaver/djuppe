@@ -120,7 +120,7 @@ Counts are hex plus `rgb()` literals at `93b4114`. R2 replaces them with palette
 
 | File | Type | Action |
 |---|---|---|
-| [`PLAN.md`](../PLAN.md) | Historical build plan | Stays at the root for now, with its original contents and links. Under the docs-reorg standard it belongs in `plans/`; the separate docs-reorg run moves it. |
+| [`PLAN.md`](SITE_BUILD.md) | Historical build plan | Stays at the root for now, with its original contents and links. Under the docs-reorg standard it belongs in `plans/`; the separate docs-reorg run moves it. |
 | `plans/PALETTE_ROLLOUT.md` | Closed plan | Records palette progress and verification. |
 | [`research/palette/palette-preview.html`](../research/palette/palette-preview.html) | Research | The selected palette prototype, replacing the plan's former local-only link. |
 | [`research/palette/djuppe-palettes.html`](../research/palette/djuppe-palettes.html), [`djuppe-palette-comparison.html`](../research/palette/djuppe-palette-comparison.html) | Research | Earlier palette drafts the selection came from. |
