@@ -46,6 +46,8 @@ Remediation plan: [plans/PALETTE_ROLLOUT.md](../plans/PALETTE_ROLLOUT.md)
 
 > **Correction 2026-12-20 (DA-03):** The material-stage link points early. The stage gradients start at [`app/globals.css#L1040`](../app/globals.css#L1040). The finding also leaves out three files that set their own colors: the 3D scene's lights and materials in [`components/three/ForgeScene.tsx`](../components/three/ForgeScene.tsx), and the share-image art in [`app/_brand/motif.tsx`](../app/_brand/motif.tsx) and [`app/_brand/filament.ts`](../app/_brand/filament.ts). The plan's [color inventory](../plans/PALETTE_ROLLOUT.md#color-inventory) lists every file. The original text above is kept as recorded.
 
+> **Correction 2026-12-20 ([documentation audit](2026-12-20_DOCS_AUDIT.md) DA-15):** `components/three/ForgeFallback.tsx` was removed in `cbcea5c` (A17), so the Forge fallback link above no longer resolves. The original text above is kept as recorded.
+
 ### DA-04 — Browser chrome and the 404 retain the near-black treatment (Medium)
 
 - **Evidence:** The deployed viewport metadata reports `theme-color: #07090a` and `color-scheme: dark`. The manifest background and theme are also `#07090a`, and the branded 404 uses the same near-black page background. [Viewport](../app/layout.tsx#L36) · [Manifest](../app/manifest.ts#L11) · [404 styles](../app/globals.css#L1792)

@@ -1,5 +1,9 @@
 # DJUPPE
 
+Type: guide  
+Status: complete  
+Last verified: 2026-12-20 at `d3628fe`
+
 Djuppe’s Next.js portfolio brings together work across materials and scales, from folded sculptures to a floating observation tower.
 
 ## Run locally
@@ -32,9 +36,7 @@ npm start
 
 ### Homepage and shared links
 
-In `data/site.ts`, `statement.lead` and `statement.emphasis` set the two lines of the homepage headline. The second line is italic. The paragraph below uses `intro`. When editing it, check that the two “Sometimes” sentences each fit on one line on phones and desktops.
-
-Check the headline and introduction as the rotating ribbon’s highlights pass behind them. In `app/globals.css`, `.hero-copy` paints the letter fill over a 2px stroke, leaving a 1px outline in the hero's background color. Forced colors mode disables the stroke.
+The homepage opens on the DJUPPE wordmark over the rotating ribbon, with no headline or introduction. The small labels along the bottom are typed in `components/sections/Hero.tsx`.
 
 The large DJUPPE is drawn in `components/sections/HeroWordmark.tsx`, not set from a font, so changing the heading text does not change the artwork. Its size and position are under `.hero-title` and `.hero-wordmark` in `app/globals.css`. Forced colors mode shows the plain word instead.
 
@@ -44,11 +46,13 @@ The homepage share image uses its own headline in `app/opengraph-image.tsx` and 
 
 ## Colors
 
-Named colors and the roles each surface takes are in `app/_palette/palette.ts`. An element picks its surface with `data-surface` and styles itself with the `--surface-*` properties. `npm test` fails when a color is typed anywhere else; `tests/colorAllowlist.ts` lists the exceptions and the files that have not moved to the palette yet. The [palette rollout plan](plans/PALETTE_ROLLOUT.md) tracks that work.
+Named colors and the roles each surface takes are in `app/_palette/palette.ts`. An element picks its surface with `data-surface` and styles itself with the `--surface-*` properties. `npm test` fails when a color is typed anywhere else; `tests/colorAllowlist.ts` lists the permanent exceptions. Every file has moved to the palette. The [palette rollout plan](plans/PALETTE_ROLLOUT.md) records that work and the two passes it left for later.
 
 Visitors choose a palette with the two swatches in the site header, the phone menu and the gallery headers (`components/ui/PaletteSwitch.tsx`). The choice is kept in their browser under `djuppe-palette` and applied before the page first paints (`app/_palette/choice.ts`). A first visit opens on Blue & Limestone. The browser toolbar takes the palette's panel color, and the installed app's manifest uses the default's.
 
 ## Replacing project images
+
+The [project image note](guides/project-images.md) lists the file names and data file for each project.
 
 For the photo-led entries in `featuredWorks`, the first photo is the lead. Add the source pixel width, height and alt text for every frame. The gallery preserves the saved aspect ratio and shows the optional `caption` below the photograph. Update the title and description in the same record.
 
@@ -62,7 +66,7 @@ The homepage and works register link to `/work/flowers`. Frame 26 is the lead, a
 
 The homepage and works register link to `/work/workshop-and-fabrication`. Frame 38 opens the gallery. The four groups in `workshopSections` set the section links and the order of all 14 photos in the viewer. Keep the two-digit source numbers in the filenames and captions.
 
-The layout pairs portraits with landscape photos at their original proportions. When changing a group, check its grid in `components/sections/WorkshopAndFabrication.module.css` and the corresponding image sizes in `WorkshopAndFabrication.tsx`. The two galleries share navigation and the full-frame viewer in `ProjectGallery.tsx`.
+The layout pairs portraits with landscape photos at their original proportions. When changing a group, check its grid in `components/sections/WorkshopAndFabrication.module.css` and the corresponding image sizes in `WorkshopAndFabrication.tsx`. The three gallery pages (Flowers, Steel and stone, and Workshop & fabrication) share section navigation and the photo viewer in `ProjectGallery.tsx`.
 
 ### Steel and stone
 
@@ -90,4 +94,11 @@ Give every frame except the lead a `width`/`height` matching the saved file. Tha
 
 Each `<ProjectMedia>` call site passes a `sizes` value for its slot, including paired gallery columns and the full-width row for an unpaired photograph. If you change a layout’s column widths, update that slot’s `sizes` too, or the browser will download the wrong resolution.
 
-Replace the placeholder domain `https://djuppe.example`, placeholder email, Instagram URL, portrait treatment, and location before launch. Update the domain in `app/layout.tsx`, `app/sitemap.ts`, `app/robots.ts`, and the structured data in `app/page.tsx`.
+## Site address and contact details
+
+The site's address is `site.url` in `data/site.ts`. Page metadata, the sitemap and robots take it from there. The share cards print `DJUPPE.ART` as typed text in the two `opengraph-image.tsx` routes.
+
+Two placeholders are still on the live site and need real values:
+
+- The contact address, `studio@djuppe.example`, in `site.email`.
+- The address in the homepage's structured data, `https://djuppe.example`, typed in `app/page.tsx`.

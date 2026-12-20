@@ -120,7 +120,7 @@ Counts are hex plus `rgb()` literals at `93b4114`. R2 replaces them with palette
 
 | File | Type | Action |
 |---|---|---|
-| [`PLAN.md`](../PLAN.md) | Historical build plan | Stays at the root for now, with its original contents and links. Under the docs-reorg standard it belongs in `plans/`; the separate docs-reorg run moves it. |
+| [`PLAN.md`](SITE_BUILD.md) | Historical build plan | Stays at the root for now, with its original contents and links. Under the docs-reorg standard it belongs in `plans/`; the separate docs-reorg run moves it. |
 | `plans/PALETTE_ROLLOUT.md` | Closed plan | Records palette progress and verification. |
 | [`research/palette/palette-preview.html`](../research/palette/palette-preview.html) | Research | The selected palette prototype, replacing the plan's former local-only link. |
 | [`research/palette/djuppe-palettes.html`](../research/palette/djuppe-palettes.html), [`djuppe-palette-comparison.html`](../research/palette/djuppe-palette-comparison.html) | Research | Earlier palette drafts the selection came from. |
@@ -131,6 +131,8 @@ Counts are hex plus `rgb()` literals at `93b4114`. R2 replaces them with palette
 ## Approved role map
 
 Approved 2026-12-20 (A25) from the preview tool's test browser, applied to a production build of `f5d5480`. [Captures of the approved roles](../research/palette/captures/) show Blue & Limestone on the left and Slate & Chalk on the right. Since R2 the colors and roles live in [`palette.ts`](../app/_palette/palette.ts), and [`map.mjs`](../scripts/palette-preview/map.mjs) previews the surfaces not yet converted.
+
+> **Correction 2026-12-20 ([documentation audit](../audits/2026-12-20_DOCS_AUDIT.md) DA-14):** Every surface has been converted, and `map.mjs` holds only the palette names and labels. The original text above is kept as recorded.
 
 ### Pairs
 

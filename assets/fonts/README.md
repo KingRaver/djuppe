@@ -1,7 +1,12 @@
 # Bundled fonts
 
-Static TrueType instances used **only** by the Open Graph image renderer
-(`app/opengraph-image.tsx`). The site itself loads its webfonts from
+Type: guide  
+Status: complete  
+Last verified: 2026-12-20 at `d3628fe`
+
+Static TrueType instances used **only** by the two Open Graph image renderers
+(`app/opengraph-image.tsx` and `app/work/[slug]/opengraph-image.tsx`), which load
+them through `app/_brand/fonts.ts`. The site itself loads its webfonts from
 `@fontsource*` in `app/globals.css` — these files are not served to browsers.
 
 They exist because Satori, the renderer behind `next/og`'s `ImageResponse`,
