@@ -6,7 +6,7 @@ export const site = {
   url: "https://djuppe.art",
   title: "DJUPPE",
   description:
-    "There’s a moment when the work starts making suggestions of its own.",
+    "You stop pushing and the piece starts pulling.",
   location: "Lisbon / working internationally",
   email: "studio@djuppe.example",
   instagram: "https://instagram.com/djuppe",
