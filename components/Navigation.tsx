@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { SurfaceName } from "@/app/_palette/palette";
+import { PaletteSwitch } from "./ui/PaletteSwitch";
 
 const links = [
   { href: "/#work", id: "work", label: "Work" },
@@ -221,6 +222,7 @@ function SiteNavigation({ pathname, topSurface }: { pathname: string; topSurface
           >
             <span /><span />
           </button>
+          <PaletteSwitch />
         </div>
       </header>
       <AnimatePresence onExitComplete={() => setMenuLeaving(false)}>
@@ -255,6 +257,7 @@ function SiteNavigation({ pathname, topSurface }: { pathname: string; topSurface
             <div className="mobile-menu-meta mono">
               <span>Workshop / active</span><span>Lisbon / PT</span>
             </div>
+            <PaletteSwitch label="Palette" />
           </motion.nav>
         )}
       </AnimatePresence>

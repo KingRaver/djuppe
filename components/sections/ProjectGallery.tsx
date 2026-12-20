@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type MouseEvent, type ReactNode } from "react";
 import type { GalleryPhoto } from "@/data/projects";
+import { PaletteSwitch } from "../ui/PaletteSwitch";
 import styles from "./ProjectGallery.module.css";
 
 type ProjectGalleryProps = {
@@ -70,6 +71,7 @@ export function ProjectGallery({ sections, photos, footerTitle, className = "", 
               </a>
             ))}
           </nav>
+          <PaletteSwitch />
         </div>
       </header>
 

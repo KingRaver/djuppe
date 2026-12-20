@@ -187,6 +187,8 @@ export type Pair = { bg: string; text: string; muted: string; accent: string };
 export type Palette = {
   label: string;
   pairs: Record<PairName, Pair>;
+  /** The browser toolbar and the installed app's chrome: the palette's panel color. */
+  themeColor: string;
   /** Custom properties for the document as a whole. */
   root: Record<string, string>;
   surfaces: Record<SurfaceName, ReturnType<typeof surfaceRoles>>;
@@ -210,7 +212,7 @@ export function createPalettes(source: Colors = colors): Record<PaletteName, Pal
       "--palette-scrollbar-thumb": pairs.panel.bg,
       "--palette-scrollbar-track": pairs.gallery.bg,
     };
-    return { label, pairs, root, surfaces };
+    return { label, pairs, themeColor: pairs.panel.bg, root, surfaces };
   };
   return {
     "blue-limestone": resolve(definitions["blue-limestone"]),

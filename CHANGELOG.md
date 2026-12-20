@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- **Visitors can switch between Blue & Limestone and Slate & Chalk.** Two swatches in the site header, the phone menu and the gallery headers change the whole page with a short fade, or instantly for reduced motion. The choice is remembered in the visitor's browser, and every first visit opens on Blue & Limestone. The browser toolbar and installed app take the palette's panel color in place of near-black. On wide gallery pages, the section links move to the middle of the header to make room.
 - **The palette preview includes the approved swatches.** They can be tried in the desktop header, phone menu, and gallery headers before the public switch is built.
 - **The site now has one palette source, the first build step of the color rollout.** Blue & Limestone is set as the default in the page itself, and a test fails when a color is typed anywhere else, apart from listed exceptions and files still waiting to move. Project-page footers are the first to use it, so they turn slate. The rest of the site keeps its current colors for now.
 - **The new colors are approved for every page, ahead of the build.** Blue & Limestone and Slate & Chalk now have a color for every surface and interaction state, with copper accents, including a pale copper on blue and green. A preview tool applies either palette to the real pages for review and capture, and the approved captures are kept with the plan. The live site's colors are unchanged.
@@ -27,6 +28,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **Closing the palette preview window now quits it.** The test browser opened a new page each time it was closed.
 - **The labels at the bottom of the homepage hero stay readable on phones and short windows.** The ribbon fades out just above them.
 - **A thin dark outline keeps the homepage wordmark legible over bright reflections on the ribbon.**
 - **The White Folded Sculpture heading keeps “SCULPTURE” on one line.** The title scales to fit its text column on the homepage and project page.

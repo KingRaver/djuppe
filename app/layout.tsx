@@ -1,12 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Navigation } from "@/components/Navigation";
+import { InlineScript } from "@/components/ui/InlineScript";
+import { PaletteSync } from "@/components/ui/PaletteSync";
 import { works } from "@/data/projects";
 import { site } from "@/data/site";
-import { DEFAULT_PALETTE, paletteCss } from "./_palette/palette";
+import { restoreScript } from "./_palette/choice";
+import { DEFAULT_PALETTE, createPalettes, paletteCss } from "./_palette/palette";
 import "./globals.css";
 
 const palette = paletteCss();
+const restore = restoreScript();
 
 // Lets the header take the right colors in the server's HTML, before it can measure.
 const topSurfaces = Object.fromEntries(
@@ -43,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07090a",
+  themeColor: createPalettes()[DEFAULT_PALETTE].themeColor,
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -51,8 +55,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" data-palette={DEFAULT_PALETTE}>
+    // The restore script may change data-palette before React arrives.
+    <html lang="en" data-palette={DEFAULT_PALETTE} suppressHydrationWarning>
       <body data-surface="hero">
+        {/* First in the body: it runs before anything paints, and the theme-color tag is already there. */}
+        <InlineScript html={restore} />
+        <PaletteSync />
         {/* React hoists this into the head, so the roles exist at first paint. */}
         <style href="palette" precedence="palette">{palette}</style>
         <a

@@ -61,7 +61,8 @@ export function switchMock({ palettes }) {
   }
 
   function place(host, label) {
-    if (host && !host.querySelector(":scope > .mock-swatches")) host.append(swatches(label));
+    // From R6 the site has its own swatches; the mock stands aside for them.
+    if (host && !host.querySelector(":scope > .mock-swatches, :scope > .palette-switch")) host.append(swatches(label));
   }
 
   function sync() {

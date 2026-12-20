@@ -46,6 +46,8 @@ The homepage share image uses its own headline in `app/opengraph-image.tsx` and 
 
 Named colors and the roles each surface takes are in `app/_palette/palette.ts`. An element picks its surface with `data-surface` and styles itself with the `--surface-*` properties. `npm test` fails when a color is typed anywhere else; `tests/colorAllowlist.ts` lists the exceptions and the files that have not moved to the palette yet. The [palette rollout plan](plans/PALETTE_ROLLOUT.md) tracks that work.
 
+Visitors choose a palette with the two swatches in the site header, the phone menu and the gallery headers (`components/ui/PaletteSwitch.tsx`). The choice is kept in their browser under `djuppe-palette` and applied before the page first paints (`app/_palette/choice.ts`). A first visit opens on Blue & Limestone. The browser toolbar takes the palette's panel color, and the installed app's manifest uses the default's.
+
 ## Replacing project images
 
 For the photo-led entries in `featuredWorks`, the first photo is the lead. Add the source pixel width, height and alt text for every frame. The gallery preserves the saved aspect ratio and shows the optional `caption` below the photograph. Update the title and description in the same record.

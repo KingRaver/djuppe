@@ -2,16 +2,16 @@
 
 Type: guide  
 Status: open  
-Last verified: 2026-12-20 at `871b259` plus the R4 header
+Last verified: 2026-12-20 at `fbbac8f` plus the R6 switch changes
 
 The R1 preview tool for [the palette rollout plan](../../plans/PALETTE_ROLLOUT.md). It applies either palette to the real pages through `<html data-palette>`, following [the approved role map](../../plans/PALETTE_ROLLOUT.md#approved-role-map).
 
 | File | What it does |
 |---|---|
 | `map.mjs` | Names and labels for the two palettes. Roles live in `app/_palette/palette.ts`. |
-| `switch.mjs` | The approved R4 mockup of the palette swatches (A18) in the headers and phone menu. R6 builds the public switch. |
+| `switch.mjs` | The approved R4 mockup of the palette swatches (A18) in the headers and phone menu. R6 built the public switch, and the mock stands aside where it exists. |
 | `render.mjs` | Headless captures of every route and state in the plan's matrix, in both palettes, at 1440, 390 and 320 px. Writes `out/index.html` (side by side), `out/contrast.json`, and checks direct image links with JavaScript off. |
-| `live.mjs` | A visible test window with palette switching (keys 1–3), page and section jumps, a copper finder (c outlines, n steps through), phone width, ribbon comparisons, slow-phone simulation (s), replay (r) and hide (h). The top fade comparison applies to builds from before R4. |
+| `live.mjs` | A visible test window with palette switching (keys 1–3), page and section jumps, a copper finder (c outlines, n steps through), phone width, ribbon comparisons, slow-phone simulation (s), replay (r) and hide (h). Closing its window quits it. The top fade comparison applies to builds from before R4. |
 | `shared.mjs` | Browser setup shared by the preview scripts. |
 | `capture-ribbon.mjs` | Generates the desktop and phone WebP stills and their embedded previews from the first drawn WebGL frame. |
 
