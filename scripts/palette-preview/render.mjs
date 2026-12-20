@@ -3,9 +3,9 @@
 // the overrides exist only inside the headless browser.
 //   BASE_URL=http://localhost:3000 PLAYWRIGHT_CORE=... node scripts/palette-preview/render.mjs
 // Filters: ROUTES=/,/work/flowers  WIDTHS=1440,390,320  PALETTES=bl,sc (add "today" for a baseline).
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { PALETTES, PALETTE_NAMES } from "./map.mjs";
-import { BASE, CHROME, GPU_ARGS, OUT, chromium } from "./shared.mjs";
+import { BASE, CHROME, GPU_ARGS, OUT, chromium, siteRoutes } from "./shared.mjs";
 
 const list = (name, fallback) => (process.env[name] ? process.env[name].split(",") : fallback);
 const WIDTHS = { 1440: 900, 390: 844, 320: 700 };
@@ -16,16 +16,7 @@ const LABEL = { today: "Today's site", ...PALETTES };
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
-// Routes come from the build's sitemap, reconciled with the slugs in the work registry.
-const sitemap = await (await fetch(BASE + "/sitemap.xml")).text();
-const published = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
-const dataDir = new URL("../../data/", import.meta.url);
-const registry = new Set(readdirSync(dataDir).flatMap((f) =>
-  [...readFileSync(new URL(f, dataDir), "utf8").matchAll(/^\s*slug:\s*"([^"]+)"/gm)].map((m) => `/work/${m[1]}`)));
-const mismatch = [
-  ...[...registry].filter((p) => !published.includes(p)).map((p) => `${p} is in the registry but not the sitemap`),
-  ...published.filter((p) => p !== "/" && !registry.has(p)).map((p) => `${p} is in the sitemap but not the registry`),
-];
+const { published, mismatch } = await siteRoutes();
 const ROUTES = list("ROUTES", [...published, "/work/does-not-exist"]);
 
 const shots = [];
