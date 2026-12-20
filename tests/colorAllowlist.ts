@@ -33,11 +33,4 @@ export const exceptions: Exception[] = [
  * Not yet moved to palette roles. The counts are exact: a new literal fails the test, and so does
  * removing one without lowering its count. Each phase takes its entries out as it lands.
  */
-export const pending: Record<string, { count: number; phase: string }> = {
-  "app/_brand/filament.ts": { count: 5, phase: "R7" },
-  "app/_brand/mark.tsx": { count: 5, phase: "R7" },
-  "app/_brand/motif.tsx": { count: 19, phase: "R7" },
-  "app/_brand/tokens.ts": { count: 13, phase: "R7" },
-  "app/opengraph-image.tsx": { count: 15, phase: "R7" },
-  "app/work/[slug]/opengraph-image.tsx": { count: 16, phase: "R7" },
-};
+export const pending: Record<string, { count: number; phase: string }> = {};

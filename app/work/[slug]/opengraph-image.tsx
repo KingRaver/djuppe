@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
+import { alpha } from "@/app/_palette/palette";
 import { brandFonts } from "@/app/_brand/fonts";
 import { Motif } from "@/app/_brand/motif";
-import { brand, display, grain, mono, scanlines } from "@/app/_brand/tokens";
+import { brand, display, mono, scanlines } from "@/app/_brand/tokens";
 import { getWork, works } from "@/data/projects";
 
 // Deliberately a static `alt` rather than a per-project one via generateImageMetadata.
@@ -30,8 +31,8 @@ function titleSize(title: string) {
 function Spec({ label, value }: { label: string; value: string }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", maxWidth: 300 }}>
-      <span style={{ fontSize: 13, letterSpacing: 3, color: "#6f7476", marginBottom: 8 }}>{label}</span>
-      <span style={{ fontSize: 17, color: brand.silver }}>{value}</span>
+      <span style={{ fontSize: 13, letterSpacing: 3, color: brand.muted, marginBottom: 8 }}>{label}</span>
+      <span style={{ fontSize: 17, color: brand.text }}>{value}</span>
     </div>
   );
 }
@@ -51,8 +52,8 @@ export default async function ProjectOpenGraphImage({ params }: { params: Promis
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            background: brand.ink,
-            color: brand.white,
+            background: brand.bg,
+            color: brand.text,
             fontSize: 96,
             fontFamily: display,
           }}
@@ -77,26 +78,26 @@ export default async function ProjectOpenGraphImage({ params }: { params: Promis
           height: "100%",
           display: "flex",
           position: "relative",
-          background: brand.ink,
+          background: brand.bg,
           fontFamily: mono,
         }}
       >
         <div
           style={{
             ...FILL,
-            background: `radial-gradient(circle at 80% 52%, rgba(215,91,42,0.42) 0%, rgba(168,66,30,0.16) 26%, rgba(7,9,10,0) 62%)`,
+            background: `radial-gradient(circle at 80% 52%, ${alpha(brand.copper, 0.55)} 0%, ${alpha(brand.copper, 0.2)} 24%, ${alpha(brand.copper, 0)} 64%)`,
           }}
         />
         <div
           style={{
             ...FILL,
-            background: `radial-gradient(circle at 4% 6%, rgba(71,106,135,0.26) 0%, rgba(7,9,10,0) 50%)`,
+            background: `radial-gradient(circle at 4% 6%, ${alpha(brand.cool, 0.55)} 0%, ${alpha(brand.cool, 0)} 50%)`,
           }}
         />
         <div
           style={{
             ...FILL,
-            background: `repeating-linear-gradient(90deg, rgba(217,221,220,0.05) 0px, rgba(217,221,220,0.05) 1px, rgba(0,0,0,0) 1px, rgba(0,0,0,0) 60px), repeating-linear-gradient(180deg, rgba(217,221,220,0.05) 0px, rgba(217,221,220,0.05) 1px, rgba(0,0,0,0) 1px, rgba(0,0,0,0) 60px)`,
+            background: `repeating-linear-gradient(90deg, ${alpha(brand.text, 0.06)} 0px, ${alpha(brand.text, 0.06)} 1px, ${alpha(brand.text, 0)} 1px, ${alpha(brand.text, 0)} 60px), repeating-linear-gradient(180deg, ${alpha(brand.text, 0.06)} 0px, ${alpha(brand.text, 0.06)} 1px, ${alpha(brand.text, 0)} 1px, ${alpha(brand.text, 0)} 60px)`,
           }}
         />
         <div style={{ ...FILL, background: scanlines, opacity: 0.45 }} />
@@ -123,11 +124,11 @@ export default async function ProjectOpenGraphImage({ params }: { params: Promis
               alignItems: "center",
               fontSize: 16,
               letterSpacing: 5,
-              color: brand.steel,
+              color: brand.muted,
             }}
           >
             <div style={{ display: "flex", alignItems: "center" }}>
-              <div style={{ width: 9, height: 9, background: brand.ember, marginRight: 15 }} />
+              <div style={{ width: 9, height: 9, background: brand.copper, marginRight: 15 }} />
               <span>{featured ? "DJUPPE" : `DJUPPE / ${project.number}`}</span>
             </div>
             <span>{(featured ? project.category : project.type).toUpperCase()}</span>
@@ -143,7 +144,7 @@ export default async function ProjectOpenGraphImage({ params }: { params: Promis
                 fontSize: titleSize(project.title),
                 lineHeight: 1.02,
                 letterSpacing: -3,
-                color: brand.white,
+                color: brand.text,
               }}
             >
               {project.title}
@@ -153,31 +154,29 @@ export default async function ProjectOpenGraphImage({ params }: { params: Promis
                 style={{
                   width: 72,
                   height: 3,
-                  background: `linear-gradient(90deg, ${brand.ember} 0%, rgba(215,91,42,0) 100%)`,
+                  background: `linear-gradient(90deg, ${brand.copper} 0%, ${alpha(brand.copper, 0)} 100%)`,
                   marginRight: 20,
                 }}
               />
-              <span style={{ fontSize: 20, color: brand.silver, lineHeight: 1.35 }}>{project.description}</span>
+              <span style={{ fontSize: 20, color: brand.text, lineHeight: 1.35 }}>{project.description}</span>
             </div>
           </div>
 
           {/* Museum label */}
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", height: 1, background: "rgba(217,221,220,0.16)", marginBottom: 26 }} />
+            <div style={{ display: "flex", height: 1, background: alpha(brand.text, 0.24), marginBottom: 26 }} />
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-              {featured ? <span style={{ color: brand.steel }}>SELECTED WORKS</span> : (
+              {featured ? <span style={{ color: brand.muted }}>SELECTED WORKS</span> : (
                 <div style={{ display: "flex", gap: 56 }}>
                   <Spec label="LOCATION" value={project.location} />
                   <Spec label="CLASSIFICATION" value={project.type} />
                   <Spec label="YEAR" value={project.year} />
                 </div>
               )}
-              <span style={{ fontSize: 15, letterSpacing: 4, color: brand.silver }}>DJUPPE.ART</span>
+              <span style={{ fontSize: 15, letterSpacing: 4, color: brand.text }}>DJUPPE.ART</span>
             </div>
           </div>
         </div>
-
-        <img src={grain(0.06, 0.22)} width={1200} height={630} style={{ ...FILL }} alt="" />
       </div>
     ),
     { ...size, fonts: await brandFonts() },

@@ -2,7 +2,7 @@
 
 Type: plan  
 Status: open  
-Last verified: 2026-12-20 at `fbbac8f` plus the R6 switch changes\
+Last verified: 2026-12-20 at `2997454` plus the R7 share art changes\
 Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_AUDIT.md)
 
 **Goal:** Give every Djuppe page and user-facing surface one cohesive color system. Blue & Limestone is the default and Slate & Chalk is the alternate. Both palettes are cool, and copper warmth carries through them as accents.
@@ -43,6 +43,7 @@ Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_
 | A26 | 2026-12-20 | **The header takes each section's color (option A).** It is see-through at the top of a page and solid once scrolled, in the pair of the surface beneath it. Chosen over one panel-colored bar and one light bar. |
 | A27 | 2026-12-20 | **The hero ribbon fades out just above the bottom labels,** so it cannot slide behind them on phones, short windows or while scrolling. Approved from a browser mockup of the current build and the fade. |
 | A28 | 2026-12-20 | **The browser toolbar takes the panel color:** Slate in Blue & Limestone, Blue in Slate & Chalk, on every page. The manifest, which cannot switch, uses Slate. Chosen over the hero color and a color that follows each section. |
+| A29 | 2026-12-20 | **Share images and icons take the hero's Blue with Limestone text, in both palettes.** Chosen over Slate and Limestone. The copper glow stays at full strength, with the lower label contrast accepted, over a version dimmed to reach 4.5:1. |
 
 ## Folder purposes
 
@@ -343,10 +344,15 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
 - Checks on this build (2026-12-20): `npm run lint`, `npm run typecheck`, `npm test` (45/45) and `npm run build` passed, and `render.mjs` made 262 captures with no contrast findings and no capture problems.
 - WebKit (2026-12-20): the same 2026 switch checks in Playwright's WebKit 27.2 passed 2016. The other 10 report that `/work/observation-tower` is wider than the screen at 768 px and below, from a photo frame that is clipped and cannot be scrolled to. djuppe.art, which predates R6, measures the same. Not checked in Safari itself: WebDriver did not create a session.
 
-### [ ] R7 — Share images and install icons (last, operator-led)
+### [x] R7 — Share images and install icons (last, operator-led)
 
-- [ ] Derive the share images and install icons from the default palette, including the motif, mark and filament art. (DA-05)
-- [ ] Fetch every generated image from its advertised URL. Check its response, its dimensions and its size against the roughly 600 KB budget, check project title and image pairings, and inspect cropped and maskable icons.
+- [x] Derive the share images and install icons from the default palette, including the motif, mark and filament art. (DA-05)
+  - Verified: 2026-12-20. [`tokens.ts`](../app/_brand/tokens.ts) reads the default palette's hero pair, and the mark, motifs, filament and both share routes take their colors from it (A29). Layouts and wording are unchanged. The share cards no longer carry film grain, which took them to about 750 KB on the new colors; the icons keep it. The last R7 entries are gone from the A12 allowlist, so only the permanent exceptions remain.
+- [x] Fetch every generated image from its advertised URL. Check its response, its dimensions and its size against the roughly 600 KB budget, check project title and image pairings, and inspect cropped and maskable icons.
+  - Verified: 2026-12-20. On a local production build, the eight share cards (the homepage and seven projects) and five icons answered 200 as `image/png` at their declared sizes. The largest card is 468 KB, down from 594 KB. Each route's `og:image` and `twitter:image` point to its own card, the invalid slug answers 404 with the homepage card, and the manifest and robots answer. Maskable icons keep the mark inside the 80% safe circle, and card titles read at 300 px wide.
+  - Contrast (2026-12-20): behind the small labels, leaving out the 1 px grid lines, the weakest 5th-percentile contrast across the eight cards is 3.5:1, where the glow lightens the Blue (accepted, A29).
+  - Checks (2026-12-20): `npm run lint`, `npm run typecheck`, `npm test` (45/45) and `npm run build` passed. The page captures were not re-run, as no page style changed. Not checked: previews in real chat apps and installs on a real phone.
+- Verified: 2026-12-20. The operator approved the full set, eight share cards and the icons, from the images fetched off the local production build.
 - **Done when:** every share image and icon passes those checks and the operator has approved them.
 
 ### [ ] R8 — Verify production and keep the matrix current

@@ -1,3 +1,4 @@
+import { alpha } from "../_palette/palette";
 import { brand, grain } from "./tokens";
 
 const FILL = { position: "absolute", top: 0, right: 0, bottom: 0, left: 0 } as const;
@@ -11,7 +12,7 @@ type MarkOptions = {
 
 /**
  * The DJUPPE mark: a forged D — square spine, rounded bowl — over a heat bloom,
- * cut by an ember seam at the base.
+ * cut by a copper seam at the base.
  *
  * The D is drawn from primitives rather than set in Big Shoulders on purpose. The
  * display face is condensed, so at a 16px favicon its counter closes and the glyph
@@ -38,7 +39,7 @@ export function Mark({ size, maskable = false, rounded = false }: MarkOptions) {
         alignItems: "center",
         justifyContent: "center",
         position: "relative",
-        background: brand.ink,
+        background: brand.bg,
         borderRadius: rounded ? size * 0.22 : 0,
         overflow: "hidden",
       }}
@@ -47,14 +48,14 @@ export function Mark({ size, maskable = false, rounded = false }: MarkOptions) {
       <div
         style={{
           ...FILL,
-          background: `radial-gradient(circle at 78% 86%, ${brand.ember} 0%, rgba(184,118,58,0.30) 32%, rgba(7,9,10,0) 66%)`,
+          background: `radial-gradient(circle at 78% 86%, ${alpha(brand.copper, 0.7)} 0%, ${alpha(brand.copper, 0.24)} 32%, ${alpha(brand.copper, 0)} 66%)`,
         }}
       />
       {/* A cool temper edge opposite it, so the field is not a single flat wash. */}
       <div
         style={{
           ...FILL,
-          background: `radial-gradient(circle at 14% 8%, rgba(71,106,135,0.40) 0%, rgba(7,9,10,0) 54%)`,
+          background: `radial-gradient(circle at 14% 8%, ${alpha(brand.cool, 0.6)} 0%, ${alpha(brand.cool, 0)} 54%)`,
         }}
       />
 
@@ -67,14 +68,14 @@ export function Mark({ size, maskable = false, rounded = false }: MarkOptions) {
           marginBottom: box * 0.1,
         }}
       >
-        <div style={{ width: spine, height: glyphH, background: brand.white }} />
+        <div style={{ width: spine, height: glyphH, background: brand.text }} />
         <div
           style={{
             width: glyphW - spine,
             height: glyphH,
-            borderTop: `${stroke}px solid ${brand.white}`,
-            borderRight: `${stroke}px solid ${brand.white}`,
-            borderBottom: `${stroke}px solid ${brand.white}`,
+            borderTop: `${stroke}px solid ${brand.text}`,
+            borderRight: `${stroke}px solid ${brand.text}`,
+            borderBottom: `${stroke}px solid ${brand.text}`,
             borderTopRightRadius: glyphH / 2,
             borderBottomRightRadius: glyphH / 2,
           }}
@@ -89,7 +90,7 @@ export function Mark({ size, maskable = false, rounded = false }: MarkOptions) {
           right: inset + box * 0.2,
           bottom: inset + box * 0.14,
           height: seam,
-          background: `linear-gradient(90deg, ${brand.amber} 0%, ${brand.ember} 60%, rgba(215,91,42,0.15) 100%)`,
+          background: `linear-gradient(90deg, ${brand.copper} 0%, ${brand.copper} 60%, ${alpha(brand.copper, 0.15)} 100%)`,
         }}
       />
 

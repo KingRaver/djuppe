@@ -1,4 +1,5 @@
 import type { ProjectVisual } from "@/data/projects";
+import { alpha, colors, mix } from "../_palette/palette";
 import { brand } from "./tokens";
 
 type Variant = ProjectVisual["variant"];
@@ -18,7 +19,7 @@ export function Motif({ variant, size = 300 }: { variant: Variant; size?: number
     justifyContent: "center",
   } as const;
 
-  const hot = `radial-gradient(circle at 42% 36%, #ffd9a8 0%, ${brand.ember} 44%, #8f3617 100%)`;
+  const hot = `radial-gradient(circle at 42% 36%, ${brand.copperPale} 0%, ${brand.copper} 44%, ${brand.copperDeep} 100%)`;
 
   switch (variant) {
     // A compression curve: a heavy ring cropped by its own frame.
@@ -31,9 +32,9 @@ export function Motif({ variant, size = 300 }: { variant: Variant; size?: number
               width: size,
               height: size,
               borderRadius: size / 2,
-              border: `${size * 0.09}px solid ${brand.silver}`,
-              borderRightColor: "rgba(217,221,220,0.12)",
-              borderBottomColor: "rgba(217,221,220,0.12)",
+              border: `${size * 0.09}px solid ${brand.text}`,
+              borderRightColor: alpha(brand.text, 0.12),
+              borderBottomColor: alpha(brand.text, 0.12),
               transform: "rotate(-38deg)",
             }}
           />
@@ -44,7 +45,7 @@ export function Motif({ variant, size = 300 }: { variant: Variant; size?: number
     case "temper":
       return (
         <div style={{ ...frame, flexDirection: "column", justifyContent: "center" }}>
-          {["#8f3617", brand.ember, brand.amber, "#6f6a52", brand.temperBlue, "#3d4a63"].map((c, i) => (
+          {[brand.copperDeep, brand.copper, brand.copperPale, colors.putty, colors.violet, brand.cool].map((c, i) => (
             <div
               key={i}
               style={{
@@ -52,7 +53,7 @@ export function Motif({ variant, size = 300 }: { variant: Variant; size?: number
                 width: size,
                 height: size * 0.088,
                 marginBottom: size * 0.032,
-                background: `linear-gradient(90deg, ${c} 0%, rgba(7,9,10,0) 100%)`,
+                background: `linear-gradient(90deg, ${c} 0%, ${alpha(c, 0)} 100%)`,
               }}
             />
           ))}
@@ -68,7 +69,7 @@ export function Motif({ variant, size = 300 }: { variant: Variant; size?: number
               display: "flex",
               width: size * 0.46,
               height: size * 0.78,
-              background: `linear-gradient(160deg, ${brand.silver} 0%, #5c6163 100%)`,
+              background: `linear-gradient(160deg, ${brand.text} 0%, ${mix(brand.text, brand.bg, 0.55)} 100%)`,
               transform: "skewY(14deg)",
             }}
           />
@@ -77,7 +78,7 @@ export function Motif({ variant, size = 300 }: { variant: Variant; size?: number
               display: "flex",
               width: size * 0.46,
               height: size * 0.78,
-              background: `linear-gradient(200deg, #2b3033 0%, #14181a 100%)`,
+              background: `linear-gradient(200deg, ${mix(brand.bg, brand.shade, 0.5)} 0%, ${brand.shade} 100%)`,
               transform: "skewY(-14deg)",
             }}
           />
@@ -96,7 +97,7 @@ export function Motif({ variant, size = 300 }: { variant: Variant; size?: number
               bottom: 0,
               left: size * 0.36,
               width: size * 0.28,
-              background: `linear-gradient(90deg, rgba(215,91,42,0.42) 0%, rgba(7,9,10,0) 100%)`,
+              background: `linear-gradient(90deg, ${alpha(brand.copper, 0.42)} 0%, ${alpha(brand.copper, 0)} 100%)`,
             }}
           />
         </div>
@@ -114,7 +115,7 @@ export function Motif({ variant, size = 300 }: { variant: Variant; size?: number
                 width: size * 0.132,
                 height: size * 0.132,
                 margin: size * 0.014,
-                border: `2px solid rgba(217,221,220,${0.14 + (i % 6) * 0.11})`,
+                border: `2px solid ${alpha(brand.text, 0.14 + (i % 6) * 0.11)}`,
                 transform: "rotate(45deg)",
               }}
             />
@@ -131,7 +132,7 @@ export function Motif({ variant, size = 300 }: { variant: Variant; size?: number
               display: "flex",
               width: size,
               height: size * 0.055,
-              background: `linear-gradient(90deg, rgba(217,221,220,0.15) 0%, ${brand.silver} 46%, rgba(217,221,220,0.15) 100%)`,
+              background: `linear-gradient(90deg, ${alpha(brand.text, 0.15)} 0%, ${brand.text} 46%, ${alpha(brand.text, 0.15)} 100%)`,
             }}
           />
           <div
@@ -140,7 +141,7 @@ export function Motif({ variant, size = 300 }: { variant: Variant; size?: number
               width: size,
               height: size * 0.34,
               marginTop: size * 0.05,
-              background: `linear-gradient(180deg, rgba(215,91,42,0.45) 0%, rgba(7,9,10,0) 100%)`,
+              background: `linear-gradient(180deg, ${alpha(brand.copper, 0.6)} 0%, ${alpha(brand.copper, 0)} 100%)`,
             }}
           />
         </div>
@@ -160,7 +161,7 @@ export function Motif({ variant, size = 300 }: { variant: Variant; size?: number
                 width: size * scale,
                 height: size * scale,
                 borderRadius: (size * scale) / 2,
-                border: `${size * 0.022}px solid rgba(217,221,220,${0.22 + i * 0.2})`,
+                border: `${size * 0.022}px solid ${alpha(brand.text, 0.22 + i * 0.2)}`,
               }}
             />
           ))}

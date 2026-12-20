@@ -50,7 +50,7 @@ vec3 oklabMix(vec3 a, vec3 b, float t) {
 `;
 
 /**
- * The steel tempering sequence, lifted straight from the palette in app/_brand/tokens.ts:
+ * The steel tempering sequence, from forgeColors in app/_palette/palette.ts:
  * amber -> ember -> violet -> temper blue. These are the oxide colours carbon steel actually
  * takes as it is drawn back, which is why the site already speaks in them — the hero spec
  * line reads "Surface / 683 K".

@@ -127,11 +127,16 @@ export function glslSrgb(hex: string) {
 }
 
 /** Moves `from` toward `to` by `amount` (0 to 1) in sRGB. */
-function mix(from: string, to: string, amount: number) {
+export function mix(from: string, to: string, amount: number) {
   const end = channels(to);
   return `#${channels(from)
     .map((value, i) => Math.round(value + (end[i] - value) * amount).toString(16).padStart(2, "0"))
     .join("")}`;
+}
+
+/** A hex color at `amount` opacity (0 to 1), for renderers without color-mix(). */
+export function alpha(hex: string, amount: number) {
+  return `${hex}${Math.round(amount * 255).toString(16).padStart(2, "0")}`;
 }
 
 function luminance(hex: string) {
