@@ -32,6 +32,7 @@ Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_
 | A15 | 2026-12-20 | The hero ribbon is not guaranteed to stay. It is slow to appear, and its future is open question Q1. No phase recolors it before Q1 is answered. *Resolved by A16.* |
 | A16 | 2026-12-20 | **The ribbon stays, with a still-first load (Q1, option A).** A still image of the ribbon's first frame shows at first paint, and the live ribbon fades in over it once it has actually drawn. |
 | A17 | 2026-12-20 | **Reduced-motion and no-WebGL visitors see the same still (Q5).** The flat ribbon drawing is retired, so every visitor sees one ribbon shape. |
+| A18 | 2026-12-20 | **Palette switch behavior (Q2).** The visitor's choice is remembered between visits, stored only in their browser as the palette name. Every first visit opens on Blue & Limestone, whatever the device's dark-mode setting. The switch is two small color swatches with the active one marked, and the full palette names as their accessible names. Switching fades the colors over about a third of a second, and is instant for reduced motion. |
 
 ## Folder purposes
 
@@ -165,6 +166,7 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
 ### [ ] R4 — Design and build the header treatment
 
 - [ ] Replace difference blending with an explicit, readable treatment. Cover the expanded and condensed states, every homepage section the header passes over, the gallery routes' own headers, the mobile menu toggle, and the hero with both the still and the live ribbon behind it. Mock up the treatment for operator approval before building it. (DA-02)
+- [ ] Mock up the palette switch in the header and the mobile menu (A18) for operator approval, alongside the header treatment.
 - [ ] Check text and focus contrast for the header over every surface, in both palettes and while scrolling.
 - **Done when:** the operator has approved the header on every surface and the header checks in the matrix pass in both palettes.
 
@@ -180,8 +182,8 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
 
 ### [ ] R6 — Palette switch, saved choice and browser chrome
 
-- [ ] Restore a valid saved choice before first paint, according to the Q2 answers. Keep Blue & Limestone if storage or JavaScript is unavailable, keep the project routes static, and check cold load, hydration and system color settings. (DA-04)
-- [ ] Put the shared named switch in the site header, the mobile menu and each gallery header. Keep the route, anchor, focus, scroll position and chosen palette when switching and between pages. (DA-02)
+- [ ] Restore a valid saved choice before first paint (A18). A missing, invalid or unreadable choice opens Blue & Limestone, and the device's dark-mode setting does not change the first palette. Keep the project routes static, and check cold load, hydration and system color settings. (DA-04)
+- [ ] Put the shared swatch switch (A18) in the site header, the mobile menu and each gallery header. Mark the active swatch visibly and expose it to assistive technology, with the full palette names as accessible names. Fade the change over about a third of a second, and switch instantly under reduced motion, including the hero's still and live ribbon. Keep the route, anchor, focus, scroll position and chosen palette when switching and between pages. (DA-02)
 - [ ] Set the initial browser chrome and manifest colors from the palette source, and update the theme color when a visitor switches, where browsers support it. (DA-04)
 - **Done when:** keyboard and touch can switch both ways on every public template, the 404 returns to the site with the choice intact, and reloads, direct project links and back and forward keep the stored choice.
 
@@ -220,7 +222,7 @@ These sit outside the phase sequence and wait on the operator (A13).
 ## Open questions
 
 - **Q1. Does the hero ribbon stay, and in what form?** *Answered 2026-12-20: it stays, with a still-first load (A16).* On a desktop connection the ribbon appeared about 1.5 to 2.5 seconds after the page opened. On a simulated slow phone, today's site showed the flat drawing for 2.5 to 5 seconds before swapping to the differently shaped live ribbon. The still-first mockup showed the ribbon from the first frame with no visible hand-off.
-- **Q2. How does the saved palette behave?** Does the site remember a visitor's choice between visits? Does a visitor whose device is set to dark mode still start on Blue & Limestone? What does the switch say? Does the change happen instantly or with a short fade?
+- **Q2. How does the saved palette behave?** *Answered 2026-12-20 (A18):* the choice is remembered between visits, every first visit opens on Blue & Limestone, the switch is two color swatches, and the change fades briefly except under reduced motion.
 - **Q3. Which roles do About and Capabilities take?** The 2026-12-20 mockups used the Hero pair for About and the Gallery pair for Capabilities, which keeps light and dark sections alternating down the homepage.
 - **Q4. What happens to the earlier drafts?** `work/djuppe-palettes.html` and `work/djuppe-palette-comparison.html` are untracked. Keep them, commit them to `plans/`, or delete them.
 - **Q5. What do reduced-motion and no-WebGL visitors see?** *Answered 2026-12-20: the same still as the first-paint image (A17).* The differently shaped flat drawing is retired.
