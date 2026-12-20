@@ -17,6 +17,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **The site description is now “You stop pushing and the piece starts pulling.”** It replaces the sentence about the work making suggestions of its own.
 - **The homepage link preview carries less text.** The share image drops the line “Engineered by force. Finished by instinct.” and its copper dash, with the headline and drawing left where they were. The site description drops “That’s the part I’m after.”
 - **The documentation reorg plan is closed.** The old project image note no longer loads on the live site. The two placeholders there still need their own fix.
 - **The documentation has been reorganized.** An audit checks each document against the code, a plan lists the moves and corrections, and a new `guides/` folder starts with its index. The README and font notes now carry a label giving their type, status and last check. The original build plan is now `plans/SITE_BUILD.md`, and the project image note moved to `guides/`, so the site no longer publishes it. The README drops the removed homepage copy and the before-launch checklist, names the two placeholders still on the site, and links to the image note. Older records carry dated correction notes.
