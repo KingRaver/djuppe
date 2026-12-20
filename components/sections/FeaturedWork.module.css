@@ -132,6 +132,11 @@
   align-items: start;
 }
 
+/* A photograph on its own row sits in the middle. */
+.row > :only-child {
+  justify-self: center;
+}
+
 @media (max-width: 900px) {
   .layout,
   .details {
