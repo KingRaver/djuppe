@@ -2,7 +2,7 @@
 
 Type: plan  
 Status: open  
-Last verified: 2026-12-20 at `93b4114`  
+Last verified: 2026-12-20 at `28d8736`  
 Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_AUDIT.md)
 
 **Goal:** Give every Djuppe page and user-facing surface one cohesive color system. Blue & Limestone is the default and Slate & Chalk is the alternate. Both palettes are cool, and copper warmth carries through them as accents.
@@ -19,8 +19,8 @@ Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_
 | A2 | 2026-12-20 | Both palettes must work across the entire site. Five colors serve as substantial surfaces, with enough range to tell the hero, gallery, project panels, Process and Contact apart. |
 | A3 | 2026-12-20 | Replace the near-black surfaces. Keep the approved blue, slate and violet roles. *Refined by A7 for warm colors.* |
 | A4 | 2026-12-20 | Every phase is verified against the full site, using the real layouts, imagery and project routes. |
-| A5 | 2026-12-20 | The original `PLAN.md` is the record of the completed build. The palette rollout has its own plan in the Claude `docs-reorg` format. |
-| A6 | 2026-12-20 | Palette plans and drafts belong in `plans/`. Dated audit evidence belongs in `audits/`. *Refined by A19 for the earlier drafts.* |
+| A5 | 2026-12-20 | The original `PLAN.md` is the record of the completed build. The palette rollout has its own plan, built to the `docs-reorg` standard: purpose-named folders, a label header on every document, progress kept only in the plan that owns it, and audits kept as recorded. The repository-wide docs-reorg run is separate work and not part of this rollout. |
+| A6 | 2026-12-20 | Palette plans and drafts belong in `plans/`. Dated audit evidence belongs in `audits/`. *Refined by A19: drafts and mockups belong in `research/`.* |
 | A7 | 2026-12-20 | **Warmth kept in both palettes.** No warm color is simply deleted. Each one is retuned to match the palette, so warmth reads as accents in an otherwise cool palette. The copper DJUPPE wordmark stays copper. Copper accent text is used only where it passes contrast, which in practice means the light surfaces. |
 | A8 | 2026-12-20 | Phases may merge and deploy one at a time. A partly recolored production site during the rollout is acceptable. |
 | A9 | 2026-12-20 | The same rules hold across the entire site. Where a case is unclear, the implementer asks the operator instead of choosing. |
@@ -33,15 +33,17 @@ Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_
 | A16 | 2026-12-20 | **The ribbon stays, with a still-first load (Q1, option A).** A still image of the ribbon's first frame shows at first paint, and the live ribbon fades in over it once it has actually drawn. |
 | A17 | 2026-12-20 | **Reduced-motion and no-WebGL visitors see the same still (Q5).** The flat ribbon drawing is retired, so every visitor sees one ribbon shape. |
 | A18 | 2026-12-20 | **Palette switch behavior (Q2).** The visitor's choice is remembered between visits, stored only in their browser as the palette name. Every first visit opens on Blue & Limestone, whatever the device's dark-mode setting. The switch is two small color swatches with the active one marked, and the full palette names as their accessible names. Switching fades the colors over about a third of a second, and is instant for reduced motion. |
-| A19 | 2026-12-20 | **The earlier palette drafts stay in `work/` and are committed there (Q4).** They do not belong in `plans/`. |
+| A19 | 2026-12-20 | **The palette drafts and the selected prototype are kept together in `research/palette/` (Q4).** They are what was explored before the palette was chosen, so they belong in `research/`, not `plans/`. |
 
 ## Folder purposes
 
 | Folder | Holds | Question it answers |
 |---|---|---|
-| `plans/` | The rollout sequence, current checklist status, verification evidence and the approved mockups | What is being built, and what is verified? |
-| `audits/` | Dated findings observed in code and on the deployed site | What did the baseline show? |
-| `work/` | The earlier palette drafts and mockups the selection came from | What was explored before the palette was chosen? |
+| `plans/` | Plans, open or closed: this rollout's sequence, checklist status and verification evidence | What is being built, and what was |
+| `audits/` | Audit reports: scope, method, findings with evidence, as found | What was found wrong, and when |
+| `research/` | Reference notes, studies and idea pools: the palette drafts and the selected prototype | What did we look at, and what might we use |
+
+Each folder has a `README.md` index.
 
 ## Label header
 
@@ -63,7 +65,7 @@ Checked against commit `93b4114` and the [deployed audit](../audits/2026-12-20_P
 
 ### Palette reference
 
-The [selected prototype](palette-preview.html) set these five pairs. R1 extends them to every surface and state of the site.
+The [selected prototype](../research/palette/palette-preview.html) set these five pairs. R1 extends them to every surface and state of the site.
 
 | Surface | Blue & Limestone background / text | Slate & Chalk background / text |
 |---|---|---|
@@ -106,9 +108,10 @@ Counts are hex plus `rgb()` literals at `93b4114`. R2 replaces them with palette
 
 | File | Type | Action |
 |---|---|---|
-| [`PLAN.md`](../PLAN.md) | Historical build plan | Stays at the root with its original contents and links. |
+| [`PLAN.md`](../PLAN.md) | Historical build plan | Stays at the root for now, with its original contents and links. Under the docs-reorg standard it belongs in `plans/`; the separate docs-reorg run moves it. |
 | `plans/PALETTE_ROLLOUT.md` | Open plan | Owns palette progress and verification. |
-| [`plans/palette-preview.html`](palette-preview.html) | Approved prototype | The selected palette mockup, moved from the untracked `work/` folder so the plan's link works for anyone. |
+| [`research/palette/palette-preview.html`](../research/palette/palette-preview.html) | Research | The selected palette prototype, replacing the plan's former local-only link. |
+| [`research/palette/djuppe-palettes.html`](../research/palette/djuppe-palettes.html), [`djuppe-palette-comparison.html`](../research/palette/djuppe-palette-comparison.html) | Research | Earlier palette drafts the selection came from. |
 | [`audits/2026-12-20_PALETTE_AUDIT.md`](../audits/2026-12-20_PALETTE_AUDIT.md) | Completed audit | Preserves the baseline findings from deployed behavior and code. |
 
 ## Phases
@@ -139,7 +142,7 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
   - Verified: 2026-12-20. Eight public routes and the branded 404 at desktop and phone widths, both dialog types, direct no-JavaScript image links, both homepage motion paths, share images and icons. Local tests passed 5/5 and typecheck exited 0. [Source audit](../audits/2026-12-20_PALETTE_AUDIT.md#system-state-observed-at-baseline)
 - [x] Choose between a flat five-color palette and keeping warmth.
   - Verified: 2026-12-20. Operator compared flat and warmth-kept versions of both palettes on the live site in a test browser, then chose warmth kept for both (A7).
-- [ ] Build a repeatable preview tool in the repository. It applies either palette to the real pages without changing the components, covers every route and state in the matrix, and captures both palettes at 1440 px and 390 px. The 2026-12-20 mockup script is the starting point, but it covered only the main page surfaces, so it needs extending.
+- [ ] Build a repeatable preview tool under `scripts/`, outside the documentation folders. It applies either palette to the real pages without changing the components, covers every route and state in the matrix, and captures both palettes at 1440 px and 390 px. The 2026-12-20 mockup script is the starting point, but it covered only the main page surfaces, so it needs extending.
 - [ ] Assign a palette role in both palettes to every surface and state: the seven homepage sections, the three project templates, the gallery and project-panel blocks, both viewers and their backdrops, the mobile menu, the 404, photo surrounds, placeholder art for works without photos, section labels, links, focus rings, hover, active and selected states, and separators. About and Capabilities need assignments (Q3). Bring each unclear case to the operator (A9). (DA-01, DA-02, DA-04)
 - [ ] Map every current warm color to a palette-matched accent role. Cover the focus ring, the line under the header, the peach labels on dark panels, the Process curve, the Material Intelligence stage light, the Contact glow and the gallery accents. Approve the copper values per surface. (A7, DA-03)
 - [x] Mock up the hero options for Q1 and record the operator's choice.
@@ -226,5 +229,5 @@ These sit outside the phase sequence and wait on the operator (A13).
 - **Q1. Does the hero ribbon stay, and in what form?** *Answered 2026-12-20: it stays, with a still-first load (A16).* On a desktop connection the ribbon appeared about 1.5 to 2.5 seconds after the page opened. On a simulated slow phone, today's site showed the flat drawing for 2.5 to 5 seconds before swapping to the differently shaped live ribbon. The still-first mockup showed the ribbon from the first frame with no visible hand-off.
 - **Q2. How does the saved palette behave?** *Answered 2026-12-20 (A18):* the choice is remembered between visits, every first visit opens on Blue & Limestone, the switch is two color swatches, and the change fades briefly except under reduced motion.
 - **Q3. Which roles do About and Capabilities take?** The 2026-12-20 mockups used the Hero pair for About and the Gallery pair for Capabilities, which keeps light and dark sections alternating down the homepage.
-- **Q4. What happens to the earlier drafts?** *Answered 2026-12-20 (A19):* `work/djuppe-palettes.html`, `work/djuppe-palette-comparison.html` and `work/palette-preview.html` stay in `work/` and are committed there.
+- **Q4. What happens to the earlier drafts?** *Answered 2026-12-20 (A19):* the two drafts and the selected prototype are committed together in `research/palette/`.
 - **Q5. What do reduced-motion and no-WebGL visitors see?** *Answered 2026-12-20: the same still as the first-paint image (A17).* The differently shaped flat drawing is retired.

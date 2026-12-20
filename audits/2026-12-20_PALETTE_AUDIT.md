@@ -37,22 +37,23 @@ Remediation plan: [plans/PALETTE_ROLLOUT.md](../plans/PALETTE_ROLLOUT.md)
 - **Evidence:** The common header uses difference blending and yields to dedicated headers on three gallery routes. The full-frame viewer uses `#181714`; the multi-image viewer uses slate, with Workshop & Fabrication and Flowers overriding its foreground. [Navigation](../components/Navigation.tsx#L22) · [Header blending](../app/globals.css#L148) · [Full-frame viewer](../components/ui/GalleryFrame.module.css#L44) · [Multi-image viewer](../components/sections/ProjectGallery.module.css#L1)
 - **Impact:** A palette control in the common header alone would leave three project routes without access to the switch. Blended headers and color overrides need contrast checks in their real contexts.
 
+> **Correction 2026-12-20 (DA-02):** The header-blending link points four lines early. The rule is at [`app/globals.css#L152`](../app/globals.css#L152). The original text above is kept as recorded.
+
 ### DA-03 — Hero renderers and experiments encode their own colors (Medium)
 
 - **Evidence:** The stepped wordmark, static forge illustration, and shader define their colors independently. The shader embeds the ember and amber values directly. Material Intelligence uses separate stage gradients. [Wordmark](../components/sections/HeroWordmark.tsx#L14) · [Forge fallback](../components/three/ForgeFallback.tsx#L6) · [Shader](../components/three/forgeShaders.ts#L60) · [Material stages](../app/globals.css#L1026)
 - **Impact:** A CSS-only palette change leaves visible color differences between rendered hero states and can change copy contrast over moving highlights.
+
+> **Correction 2026-12-20 (DA-03):** The material-stage link points early. The stage gradients start at [`app/globals.css#L1040`](../app/globals.css#L1040). The finding also leaves out three files that set their own colors: the 3D scene's lights and materials in [`components/three/ForgeScene.tsx`](../components/three/ForgeScene.tsx), and the share-image art in [`app/_brand/motif.tsx`](../app/_brand/motif.tsx) and [`app/_brand/filament.ts`](../app/_brand/filament.ts). The plan's [color inventory](../plans/PALETTE_ROLLOUT.md#color-inventory) lists every file. The original text above is kept as recorded.
 
 ### DA-04 — Browser chrome and the 404 retain the near-black treatment (Medium)
 
 - **Evidence:** The deployed viewport metadata reports `theme-color: #07090a` and `color-scheme: dark`. The manifest background and theme are also `#07090a`, and the branded 404 uses the same near-black page background. [Viewport](../app/layout.tsx#L36) · [Manifest](../app/manifest.ts#L11) · [404 styles](../app/globals.css#L1792)
 - **Impact:** Browser chrome, installed launch surfaces, and error pages can present a different visual system from the main site.
 
+> **Correction 2026-12-20 (DA-04):** The 404 link points four lines late. The rule starts at [`app/globals.css#L1788`](../app/globals.css#L1788). The original text above is kept as recorded.
+
 ### DA-05 — Share art and icons have a parallel palette source (Low)
 
 - **Evidence:** The image generators use literal color values through `app/_brand/tokens.ts` and their own gradients. The deployed home share card is close to the roughly 600 KB budget recorded in the changelog. [Brand values](../app/_brand/tokens.ts#L1) · [Homepage share renderer](../app/opengraph-image.tsx) · [Project share renderer](../app/work/%5Bslug%5D/opengraph-image.tsx) · [Share-card size history](../CHANGELOG.md#L39)
 - **Impact:** A palette migration needs a canonical share treatment and a size check to preserve recognizability and thumbnail delivery.
-
-## Corrections
-
-- **2026-12-20, DA-02 and DA-03 and DA-04 (line links).** Three source links point a few lines from the code they describe. Header blending is at [`app/globals.css#L152`](../app/globals.css#L152), not L148. The Material Intelligence stage gradients start at [`#L1040`](../app/globals.css#L1040), not L1026. The 404 rule starts at [`#L1788`](../app/globals.css#L1788), not L1792. The findings themselves are unchanged.
-- **2026-12-20, DA-03 (scope).** The finding names the wordmark, fallback, shader and stage gradients. The 3D scene's lights and materials in [`components/three/ForgeScene.tsx`](../components/three/ForgeScene.tsx) also set their own colors, as do the share-image art in [`app/_brand/motif.tsx`](../app/_brand/motif.tsx) and [`app/_brand/filament.ts`](../app/_brand/filament.ts). The plan's [color inventory](../plans/PALETTE_ROLLOUT.md#color-inventory) lists every file.
