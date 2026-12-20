@@ -86,9 +86,10 @@ Each phase has four gates: **Moves/Writes** done, **References** updated or reco
 - [x] Create `guides/README.md`.
   - Verified: 2026-12-20. Index added, naming what R3 brings and the three guides that stay elsewhere. `plans/README.md` gained a "Frozen references" placeholder for R3. 127 relative links checked, with only the DA-15 link broken (C-08). `npm run lint` and `npm run typecheck` exited 0, and `npm test` passed 45 of 45. Changelog entry added.
 
-### [ ] R2 — Label in place
+### [x] R2 — Label in place
 
-- [ ] Add headers to `README.md` and `assets/fonts/README.md`, with no other edits.
+- [x] Add headers to `README.md` and `assets/fonts/README.md`, with no other edits.
+  - Verified: 2026-12-20. `git diff --numstat` showed 4 insertions and 0 deletions for each file. `npm run lint` and `npm run typecheck` exited 0, and `npm test` passed 45 of 45. Changelog entry extended. Both files still hold the stale text that C-01 to C-05 correct in R5.
 
 ### [ ] R3 — Moves
 

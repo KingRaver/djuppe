@@ -1,5 +1,9 @@
 # DJUPPE
 
+Type: guide  
+Status: complete  
+Last verified: 2026-12-20 at `d3628fe`
+
 Djuppe’s Next.js portfolio brings together work across materials and scales, from folded sculptures to a floating observation tower.
 
 ## Run locally
