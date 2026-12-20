@@ -31,6 +31,7 @@ Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_
 | A14 | 2026-12-20 | Share images and install icons come last (R7), led by the operator. |
 | A15 | 2026-12-20 | The hero ribbon is not guaranteed to stay. It is slow to appear, and its future is open question Q1. No phase recolors it before Q1 is answered. *Resolved by A16.* |
 | A16 | 2026-12-20 | **The ribbon stays, with a still-first load (Q1, option A).** A still image of the ribbon's first frame shows at first paint, and the live ribbon fades in over it once it has actually drawn. |
+| A17 | 2026-12-20 | **Reduced-motion and no-WebGL visitors see the same still (Q5).** The flat ribbon drawing is retired, so every visitor sees one ribbon shape. |
 
 ## Folder purposes
 
@@ -92,7 +93,7 @@ Counts are hex plus `rgb()` literals at `93b4114`. R2 replaces them with palette
 | [`components/sections/HeroWordmark.tsx`](../components/sections/HeroWordmark.tsx) | 33 | R5 |
 | [`app/_brand/motif.tsx`](../app/_brand/motif.tsx), [`mark.tsx`](../app/_brand/mark.tsx), [`filament.ts`](../app/_brand/filament.ts), [`tokens.ts`](../app/_brand/tokens.ts) | 42 | R7 |
 | [`app/opengraph-image.tsx`](../app/opengraph-image.tsx), [`app/work/[slug]/opengraph-image.tsx`](../app/work/%5Bslug%5D/opengraph-image.tsx) | 31 | R7 |
-| [`components/three/ForgeFallback.tsx`](../components/three/ForgeFallback.tsx), [`ForgeScene.tsx`](../components/three/ForgeScene.tsx), [`forgeShaders.ts`](../components/three/forgeShaders.ts), [`ForgeAtmosphere.tsx`](../components/three/ForgeAtmosphere.tsx) | 28 | R5, per Q1 |
+| [`components/three/ForgeFallback.tsx`](../components/three/ForgeFallback.tsx), [`ForgeScene.tsx`](../components/three/ForgeScene.tsx), [`forgeShaders.ts`](../components/three/forgeShaders.ts), [`ForgeAtmosphere.tsx`](../components/three/ForgeAtmosphere.tsx) | 28 | R5 (`ForgeFallback.tsx` is retired, A17) |
 | [`components/sections/FeaturedWork.module.css`](../components/sections/FeaturedWork.module.css) | 13 | R3 |
 | [`components/ui/GalleryFrame.module.css`](../components/ui/GalleryFrame.module.css), [`components/sections/ProjectGallery.module.css`](../components/sections/ProjectGallery.module.css) | 12 | R3 |
 | [`components/sections/ProcessSection.tsx`](../components/sections/ProcessSection.tsx), [`SelectedWorks.module.css`](../components/sections/SelectedWorks.module.css), [`SteelAndStone.module.css`](../components/sections/SteelAndStone.module.css), [`WorkshopAndFabrication.module.css`](../components/sections/WorkshopAndFabrication.module.css), [`Flowers.module.css`](../components/sections/Flowers.module.css), [`app/work/[slug]/page.module.css`](../app/work/%5Bslug%5D/page.module.css) | 8 | R3 |
@@ -140,9 +141,11 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
 - [ ] Map every current warm color to a palette-matched accent role. Cover the focus ring, the line under the header, the peach labels on dark panels, the Process curve, the Material Intelligence stage light, the Contact glow and the gallery accents. Approve the copper values per surface. (A7, DA-03)
 - [x] Mock up the hero options for Q1 and record the operator's choice.
   - Verified: 2026-12-20. Operator compared today's load, a still-first load and no ribbon in the test browser, including a simulated slow phone, and chose the still-first load (A16).
-- [ ] Approve the ribbon's palette treatment and the still used for reduced motion and no-WebGL (Q5).
+- [x] Decide what reduced-motion and no-WebGL visitors see.
+  - Verified: 2026-12-20. Operator chose the same still for both, retiring the flat drawing (A17).
+- [ ] Approve the ribbon's palette treatment in both palettes.
 - [ ] The operator approves the full palette for the whole site from the preview captures. Record the approved role map and any exceptions in this plan.
-- **Done when:** every surface and state in the matrix has an approved role in both palettes, Q3 and Q5 are answered, and the approval is recorded with its captures.
+- **Done when:** every surface and state in the matrix has an approved role in both palettes, Q3 is answered, and the approval is recorded with its captures.
 
 ### [ ] R2 — Establish the shared palette contract
 
@@ -168,8 +171,9 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
 ### [ ] R5 — Hero artwork
 
 - [ ] Carry the approved roles into the stepped wordmark, keeping its copper (A7), and into the Material Intelligence specimens and stage light.
-- [ ] Apply the approved ribbon colors from R1 to the shader, the 3D scene's lights and materials, plus the flat drawing if Q5 keeps it. (DA-03)
-- [ ] Build the still-first load (A16). Generate the still from the final ribbon for each palette and for the desktop and phone framings, and keep it small enough to load ahead of the 3D scene. Show it at first paint, and fade to the live ribbon only after the first drawn frame, replacing the early ready flag (constraint 5). Use the still for reduced motion and no-WebGL as decided in Q5.
+- [ ] Apply the approved ribbon colors from R1 to the shader and the 3D scene's lights and materials. (DA-03)
+- [ ] Build the still-first load (A16). Generate the still from the final ribbon for each palette and for the desktop and phone framings, and keep it small enough to load ahead of the 3D scene. Show it at first paint, and fade to the live ribbon only after the first drawn frame, replacing the early ready flag (constraint 5). Show the same still, with no live ribbon, for reduced motion and no-WebGL (A17).
+- [ ] Retire the flat drawing: remove `ForgeFallback` and its styles, and drop its colors from the inventory and the A12 allowlist.
 - [ ] Check that switching palettes swaps the still and the live ribbon together, with no flash of the other palette.
 - [ ] Check legibility of the hero copy over the artwork in both palettes, including moving highlights if the ribbon stays.
 - **Done when:** the hero matches its approved mockup in both palettes with WebGL on, WebGL off and reduced motion, and a throttled phone profile shows the still from first paint with no empty hero and no visible jump at the hand-off.
@@ -219,4 +223,4 @@ These sit outside the phase sequence and wait on the operator (A13).
 - **Q2. How does the saved palette behave?** Does the site remember a visitor's choice between visits? Does a visitor whose device is set to dark mode still start on Blue & Limestone? What does the switch say? Does the change happen instantly or with a short fade?
 - **Q3. Which roles do About and Capabilities take?** The 2026-12-20 mockups used the Hero pair for About and the Gallery pair for Capabilities, which keeps light and dark sections alternating down the homepage.
 - **Q4. What happens to the earlier drafts?** `work/djuppe-palettes.html` and `work/djuppe-palette-comparison.html` are untracked. Keep them, commit them to `plans/`, or delete them.
-- **Q5. What do reduced-motion and no-WebGL visitors see?** The proposal is the same still as the first-paint image, which retires the differently shaped flat drawing. The alternative is to keep the flat drawing, recolored, for those visitors.
+- **Q5. What do reduced-motion and no-WebGL visitors see?** *Answered 2026-12-20: the same still as the first-paint image (A17).* The differently shaped flat drawing is retired.
