@@ -29,6 +29,18 @@ export const colors = {
   copperCream: "#F8E2CC", // Blue
 } as const;
 
+/** Fixed materials for the homepage wordmark, shared by both site palettes. */
+export const heroWordmarkColors = {
+  copperEdge: ["#ffd2a5", "#b26b4a", "#ffe4c7", "#bd744a", "#7d422d"],
+  copperSide: ["#624033", "#351f1c", "#895139", "#4b2a25"],
+  face: ["#fff7e7", "#fff4e0", "#f9ebd3", "#f2dfc2"],
+  edgeOutline: "#c27b56",
+  sideOutline: "#33211e",
+  faceOutline: "#1c1010",
+  shine: "#ffffff",
+  shadow: "#010305",
+} as const;
+
 export type ColorName = keyof typeof colors;
 export type Colors = Record<ColorName, string>;
 
@@ -41,7 +53,7 @@ export const DEFAULT_PALETTE: PaletteName = "blue-limestone";
 
 type Definition = {
   label: string;
-  /** The cool end of the header line and the hero heat line. */
+  /** The cool end of the header line. */
   cool: ColorName;
   about: PairName;
   pairs: Record<PairName, { bg: ColorName; text: ColorName; accent: ColorName }>;
@@ -157,9 +169,6 @@ export function createPalettes(source: Colors = colors): Record<PaletteName, Pal
     const root = {
       "--palette-glow": source.copper,
       "--palette-cool": source[cool],
-      // The hero heat line runs from copper through limestone into the palette's cool color.
-      "--palette-heat-warm": source.copperSienna,
-      "--palette-heat-light": source.limestone,
       "--palette-scrollbar-thumb": pairs.panel.bg,
       "--palette-scrollbar-track": pairs.gallery.bg,
     };

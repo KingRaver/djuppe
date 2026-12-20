@@ -89,8 +89,7 @@ function ForgedRibbon({ pointer }: { pointer: Pointer }) {
     }
   });
 
-  // Raised off centre so the arc grazes the top of the frame as it turns: the fixed header
-  // difference-blends against whatever is behind it, and that strip used to be empty.
+  // The hero frames the arc below the header while this offset keeps it behind the wordmark.
   return (
     <group ref={group} scale={0.9} position={[0.8, 0.55, 0]} rotation={[-0.18, -0.35, -0.13]}>
       <mesh geometry={geometry} castShadow receiveShadow>

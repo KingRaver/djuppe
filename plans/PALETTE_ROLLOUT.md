@@ -2,7 +2,7 @@
 
 Type: plan  
 Status: open  
-Last verified: 2026-12-20 at `35ab00c` plus the R3 changes  
+Last verified: 2026-12-20 at `871b259` plus the R4 header changes\
 Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_AUDIT.md)
 
 **Goal:** Give every Djuppe page and user-facing surface one cohesive color system. Blue & Limestone is the default and Slate & Chalk is the alternate. Both palettes are cool, and copper warmth carries through them as accents.
@@ -40,6 +40,7 @@ Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_
 | A23 | 2026-12-20 | **Pale copper on Blue and Lichen.** `#F8E2CC` on Blue and `#F5D6BA` on Lichen. The copper values on the other surfaces are approved as listed. |
 | A24 | 2026-12-20 | **The ribbon keeps its current colors** (amber, ember, violet and blue) in both palettes. |
 | A25 | 2026-12-20 | **The palette is approved for the whole site, in both palettes,** as recorded in [Approved role map](#approved-role-map). |
+| A26 | 2026-12-20 | **The header takes each section's color (option A).** It is see-through at the top of a page and solid once scrolled, in the pair of the surface beneath it. Chosen over one panel-colored bar and one light bar. |
 
 ## Folder purposes
 
@@ -167,7 +168,7 @@ The same pair applies in both palettes unless two are listed.
 | Photo surrounds | Surface background with 8% of its text color |
 | Placeholder art (no published work needs it today) | Surface background with a soft copper light |
 | Skip link | Gallery |
-| Header | R4 designs it. The preview matches its text to the surface underneath as a placeholder. |
+| Header | The pair of the surface underneath (A26); the gallery pair while the phone menu is open. |
 
 ### States
 
@@ -294,11 +295,17 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
 - Verified: 2026-12-20. The operator approved four new exceptions in [`colorAllowlist.ts`](../tests/colorAllowlist.ts) for items drawn over photographs: the corner badge's text and border, the portrait's corner frame and its label. The badge takes palette roles on the stand-in for a missing photograph.
 - **Done when:** every route matches the approved R1 captures, layout and image framing match the baseline, and the A12 allowlist contains only approved exceptions.
 
-### [ ] R4 — Design and build the header treatment
+### [x] R4 — Design and build the header treatment
 
-- [ ] Replace difference blending with an explicit, readable treatment. Cover the expanded and condensed states, every homepage section the header passes over, the gallery routes' own headers, the mobile menu toggle, and the hero with both the still and the live ribbon behind it. Mock up the treatment for operator approval before building it. (DA-02)
-- [ ] Mock up the palette switch in the header and the mobile menu (A18) for operator approval, alongside the header treatment.
-- [ ] Check text and focus contrast for the header over every surface, in both palettes and while scrolling.
+- [x] Replace difference blending with an explicit, readable treatment. Cover the expanded and condensed states, every homepage section the header passes over, the gallery routes' own headers, the mobile menu toggle, and the hero with both the still and the live ribbon behind it. Mock up the treatment for operator approval before building it. (DA-02)
+  - Verified: 2026-12-20. The operator approved the section-colored header (A26), then the lowered ribbon and soft fade. The homepage centers the existing DJUPPE letter shapes over the ribbon, uses the selected shallow copper layers and the lighter vanilla face, and removes the three introduction lines. The header fills when the page begins to scroll and changes its foreground and background together. The final local build passed 54 Chromium route renders across both palettes and three widths, plus four hero fallback checks for reduced motion, disabled WebGL, JavaScript off and forced colors. Lint, typecheck, all 40 tests and the production build passed.
+- [x] Mock up the palette switch in the header and the mobile menu (A18) for operator approval, alongside the header treatment.
+  - Verified: 2026-12-20. The operator approved the interactive swatch mock after reviewing the desktop header, phone menu and gallery header. Chromium verified that both swatches apply the corresponding palette and mark it active in the desktop header, open phone menu, and desktop and phone gallery headers. The mock lives in [`switch.mjs`](../scripts/palette-preview/switch.mjs), and R6 builds the public switch.
+- [x] Check text and focus contrast for the header over every surface, in both palettes and while scrolling.
+  - Verified in Chromium: 2026-12-20. Across 32 checks at 1440, 1024, 390 and 320 px in both palettes, the moving ribbon left the header pixels unchanged at the top and at three partial scroll positions. The lowest text and focus contrast at the top was 4.57:1 and 4.44:1 in Blue & Limestone, and 7.32:1 and 4.31:1 in Slate & Chalk. All 96 settled scrolled contrast checks passed, and the lowest text contrast during a live surface change was 4.68:1.
+  - Verified in Safari: 2026-12-20. The wordmark was centered, the live ribbon rendered with the mask, and the header filled after scrolling at both 1440 and 390 px in both palettes. Tested with the Safari installed on the Mac through WebDriver.
+- **Handoff, 2026-12-20.** R4 is complete and verified locally on `feat/palette-r4-header`. Merge pending. R6 builds the switch. Process and About retain their existing anchor offsets.
+  - Working rules: show a visual change before making it, take wording literally, change nothing unasked, ask one decision at a time, and treat the two palettes as separate.
 - **Done when:** the operator has approved the header on every surface and the header checks in the matrix pass in both palettes.
 
 ### [ ] R5 — Hero artwork

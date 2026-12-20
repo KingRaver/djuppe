@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import type { SurfaceName } from "@/app/_palette/palette";
 
 const links = [
   { href: "/#work", id: "work", label: "Work" },
@@ -19,17 +20,25 @@ const links = [
  */
 const NAV_HEIGHT = 66;
 
-export function Navigation() {
+/** The surface at the top of each page that doesn't open on the hero's. */
+type TopSurfaces = Record<string, SurfaceName>;
+
+export function Navigation({ topSurfaces }: { topSurfaces: TopSurfaces }) {
   const pathname = usePathname();
   // These galleries have their own section navigation.
   if (["/work/stone-displays", "/work/workshop-and-fabrication", "/work/flowers"].includes(pathname)) return null;
-  return <SiteNavigation pathname={pathname} />;
+  return <SiteNavigation pathname={pathname} topSurface={topSurfaces[pathname] ?? "hero"} />;
 }
 
-function SiteNavigation({ pathname }: { pathname: string }) {
+function SiteNavigation({ pathname, topSurface }: { pathname: string; topSurface: SurfaceName }) {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState<string | null>(null);
-  const [condensed, setCondensed] = useState(false);
+  const [scrollState, setScrollState] = useState<"top" | "scrolled" | "condensed">("top");
+  // What the bar is over, once it has looked. Tied to the route so a new page never inherits it.
+  const [beneath, setBeneath] = useState<{ pathname: string; surface: string } | null>(null);
+  // The menu outlives `open` while it slides away, and the bar has to stay dressed for it.
+  const [menuLeaving, setMenuLeaving] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
@@ -117,24 +126,67 @@ function SiteNavigation({ pathname }: { pathname: string }) {
     return () => observer.disconnect();
   }, [pathname]);
 
-  // The bar had no scroll state at all: identical at the top of the hero and 5000px down.
+  // Fill the bar as soon as the page scrolls, then shorten it once its original height has passed.
   useEffect(() => {
     function handleScroll() {
-      setCondensed(window.scrollY > NAV_HEIGHT);
+      const { scrollY } = window;
+      setScrollState(scrollY > NAV_HEIGHT ? "condensed" : scrollY > 0 ? "scrolled" : "top");
     }
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // The bar wears the palette roles of whichever surface is under it.
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
+    let frame = 0;
+
+    function measure(bar: HTMLElement) {
+      frame = 0;
+      const surface = document
+        .elementsFromPoint(window.innerWidth / 2, bar.offsetHeight / 2)
+        .find((element) => !bar.contains(element) && !element.closest(".mobile-menu"))
+        ?.closest<HTMLElement>("[data-surface]")?.dataset.surface;
+      if (surface) setBeneath({ pathname, surface });
+    }
+    function schedule() {
+      frame ||= requestAnimationFrame(() => measure(header!));
+    }
+
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    // Content can move under the bar without a scroll, as images and fonts arrive.
+    const layout = new ResizeObserver(schedule);
+    layout.observe(document.body);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      layout.disconnect();
+    };
+  }, [pathname]);
+
   // The section links point back to the homepage, so nothing is "current" while off it.
   const currentSection = pathname === "/" ? current : null;
   // Only the homepage prints DJUPPE at display size, so only there does the bar stand down.
   const wordmarkStandby = pathname === "/" && heroTitleVisible && !open;
 
+  const menuShowing = open || menuLeaving;
+  const surface = menuShowing ? "gallery" : beneath?.pathname === pathname ? beneath.surface : topSurface;
+
   return (
     <>
-      <header className="nav" data-condensed={condensed ? "true" : undefined}>
+      <header
+        ref={headerRef}
+        className="nav"
+        data-surface={surface}
+        data-scrolled={scrollState !== "top" ? "true" : undefined}
+        data-condensed={scrollState === "condensed" ? "true" : undefined}
+        data-menu={menuShowing ? "true" : undefined}
+      >
         <div className="nav-inner container-wide">
           <Link
             className="wordmark"
@@ -162,13 +214,16 @@ function SiteNavigation({ pathname }: { pathname: string }) {
             aria-expanded={open}
             aria-controls="mobile-navigation"
             aria-label={open ? "Close navigation" : "Open navigation"}
-            onClick={() => setOpen((value) => !value)}
+            onClick={() => {
+              setOpen((value) => !value);
+              setMenuLeaving(true);
+            }}
           >
             <span /><span />
           </button>
         </div>
       </header>
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={() => setMenuLeaving(false)}>
         {open && (
           <motion.nav
             ref={menuRef}

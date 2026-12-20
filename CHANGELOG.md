@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- **The palette preview includes the approved swatches.** They can be tried in the desktop header, phone menu, and gallery headers before the public switch is built.
 - **The site now has one palette source, the first build step of the color rollout.** Blue & Limestone is set as the default in the page itself, and a test fails when a color is typed anywhere else, apart from listed exceptions and files still waiting to move. Project-page footers are the first to use it, so they turn slate. The rest of the site keeps its current colors for now.
 - **The new colors are approved for every page, ahead of the build.** Blue & Limestone and Slate & Chalk now have a color for every surface and interaction state, with copper accents, including a pale copper on blue and green. A preview tool applies either palette to the real pages for review and capture, and the approved captures are kept with the plan. The live site's colors are unchanged.
 - **The site-wide palette rollout has a plan and baseline audit.** The plan covers Blue & Limestone and Slate & Chalk, keeps copper warmth as accents in both, and requires approval of the palette on every surface before the build starts.
@@ -14,10 +15,10 @@ All notable changes to this project are documented here.
 
 ### Changed
 
-- **Every page now uses the Blue & Limestone colors.** The homepage sections, project pages, galleries, photo viewers, phone menu, skip link and 404 take their approved colors, with copper for section labels, focus rings and hover states. Layouts and photographs are unchanged. Slate & Chalk is built in but has no switch yet. The header and the hero artwork still have their earlier treatment, so the header is faint over the blue hero and the green contact section until it is redesigned.
-- **DJUPPE on the homepage is now drawn in ivory over stepped copper layers.** The wordmark stands out from the rotating ribbon at desktop and phone sizes.
-- **The homepage introduction now ends with “Sometimes the shape finds me.”** The second sentence echoes “Sometimes I know the shape.” and leaves room for discovery in the making.
-- **Djuppe introduces the work in his own words.** The homepage opens with “An instinct for the in-between.” The title and footer use DJUPPE alone to leave room for work across media. Shared homepage links pair “Form follows fascination.” with the Filament drawing and a first-person description.
+- **The header takes the colors of the section beneath it as you scroll.** The ribbon sits lower and fades before reaching the transparent header at the top of the homepage.
+- **The homepage centers DJUPPE in vanilla cream over two shallow copper layers.** The rotating ribbon stays behind the wordmark, and the three lines of introduction copy have been removed.
+- **Every page now uses the Blue & Limestone colors.** The homepage sections, project pages, galleries, photo viewers, phone menu, skip link and 404 take their approved colors, with copper for section labels, focus rings and hover states. Slate & Chalk is built in and its switch is planned for a later phase.
+- **The title and footer use DJUPPE alone.** Shared homepage links pair “Form follows fascination.” with the Filament drawing and a first-person description.
 - **Stone Displays is now Steel and stone.** The existing project URL opens an 11-photo gallery with vanilla cream and slate charcoal backgrounds. Visitors can jump to the low displays, wall display, stands or table and compare views using the full-frame viewer.
 - **The Observation Tower header was reworked.** The photo sits flush with the page's right edge at 588px wide (1440px screen), pulled up beside "TOWER" and 100px under "OBSERVATION" from 561px up, so there is little empty space above it; on phones it stays under the title, 12px below TOWER's baseline. The title now clears the "Works register" link instead of touching it, and on screens 900px wide or less the header is only as tall as its content, so the title no longer sits at the bottom of a tall screen under a wide empty band. Scoped to this page; Quinta Mira Rio's header is unchanged.
 - **The Observation Tower header photo now nests into the title.** From 901px up it sits in the corner to the right of "TOWER" and under "OBSERVATION": its bottom edge rests on TOWER's baseline and its right edge meets the end of OBSERVATION, so the letters frame it on two sides. Below 901px it stays under the title. Scoped to this page; Quinta Mira Rio's header is unchanged.
@@ -25,7 +26,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
-- **Bright reflections on the rotating ribbon could obscure the homepage text.** A thin dark outline keeps the headline and both lines of the introduction legible as the ribbon turns.
+- **A thin dark outline keeps the homepage wordmark legible over bright reflections on the ribbon.**
 - **The White Folded Sculpture heading keeps “SCULPTURE” on one line.** The title scales to fit its text column on the homepage and project page.
 - **A photograph that does not show the Observation Tower was removed from its gallery.** The shoreline frame (`observation-tower-05.webp`) showed a different object and had been attributed to the tower by mistake. The tower's gallery is back to its four confirmed photographs.
 - **The stage was described as facing the river when it is angled off it.** The photographs show the booth and both hanging arrays aimed across the field, with the estuary beyond the deck rather than in front of it — the structure is set at an angle that puts the sunset behind the stage and in the crowd's line of sight. `description` said the opposite outright ("turned to face the river") and `note` implied it ("built to carry sound over water"); both are corrected, and the statement now names the angle as the design move it is rather than leaving orientation to inference. The error predates the rename and was carried through it unchecked.

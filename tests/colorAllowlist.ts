@@ -6,8 +6,7 @@ type Exception = { file: string; literal: string; count: number; reason: string 
 /** These stay: none of them is a palette color. */
 export const exceptions: Exception[] = [
   // Masks: only the alpha is used, so the color never reaches the screen.
-  { file: "app/globals.css", literal: "black", count: 1, reason: "hero grid mask" },
-  { file: "app/globals.css", literal: "rgb(0 0 0 / 60%)", count: 1, reason: "hero grid mask" },
+  { file: "app/globals.css", literal: "black", count: 2, reason: "hero grid and ribbon masks" },
 
   // The survey datum is drawn over photographs, so its tones follow the photo and not the palette.
   { file: "app/globals.css", literal: "rgb(242 243 239 / 62%)", count: 2, reason: "light datum over a photograph" },
@@ -39,12 +38,11 @@ export const pending: Record<string, { count: number; phase: string }> = {
   "app/_brand/mark.tsx": { count: 5, phase: "R7" },
   "app/_brand/motif.tsx": { count: 19, phase: "R7" },
   "app/_brand/tokens.ts": { count: 13, phase: "R7" },
-  "app/globals.css": { count: 42, phase: "R4 (header), R5 (hero artwork, specimen and stage light)" },
+  "app/globals.css": { count: 39, phase: "R5 (hero artwork, specimen and stage light)" },
   "app/layout.tsx": { count: 1, phase: "R6 (theme color)" },
   "app/manifest.ts": { count: 2, phase: "R6" },
   "app/opengraph-image.tsx": { count: 15, phase: "R7" },
   "app/work/[slug]/opengraph-image.tsx": { count: 16, phase: "R7" },
-  "components/sections/HeroWordmark.tsx": { count: 33, phase: "R5" },
   "components/three/ForgeFallback.tsx": { count: 13, phase: "R5 (retired, A17)" },
   "components/three/ForgeScene.tsx": { count: 9, phase: "R5" },
   "components/three/forgeShaders.ts": { count: 4, phase: "R5" },
