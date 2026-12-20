@@ -2,7 +2,7 @@
 
 Type: plan  
 Status: open  
-Last verified: 2026-12-20 at `2997454` plus the R7 share art changes\
+Last verified: 2026-12-20 at `63adcc1`, in production\
 Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_AUDIT.md)
 
 **Goal:** Give every Djuppe page and user-facing surface one cohesive color system. Blue & Limestone is the default and Slate & Chalk is the alternate. Both palettes are cool, and copper warmth carries through them as accents.
@@ -355,12 +355,19 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
 - Verified: 2026-12-20. The operator approved the full set, eight share cards and the icons, from the images fetched off the local production build.
 - **Done when:** every share image and icon passes those checks and the operator has approved them.
 
-### [ ] R8 — Verify production and keep the matrix current
+### [x] R8 — Verify production and keep the matrix current
 
-- [ ] After release, re-run the matrix against [djuppe.art](https://djuppe.art/). Confirm production colors and the default and saved-choice behavior match the approved captures.
-- [ ] Record the production revision and results. Resolve any regressions before closing the plan.
-- [ ] Keep route coverage derived from the work registry so future projects enter both palettes' matrix.
+- [x] After release, re-run the matrix against [djuppe.art](https://djuppe.art/). Confirm production colors and the default and saved-choice behavior match the approved captures.
+  - Verified: 2026-12-20. Production served `63adcc1` (deployed 16:03 UTC). [`render.mjs`](../scripts/palette-preview/README.md) made 262 captures over the eight public routes and an invalid slug, with no contrast findings and no capture problems, including both viewers, gallery stepping, reduced motion, no WebGL and direct image links without JavaScript. Page captures at 1440 and 390 px and the captured phone menu, viewer and reduced-motion states were compared by eye with the [approved captures](../research/palette/captures/): surface colors and page heights match. The visible differences are the hero (R4, R5), the swatches and the recentred gallery links (R6).
+  - Verified: 2026-12-20. [`verify.mjs`](../scripts/palette-preview/verify.mjs) checks each surface and the header against the role map, the default with light and dark system settings, invalid and blocked storage, restoring before React loads, switching by mouse, touch and keyboard, reload, client navigation, back, forward and the 404's return link. All 1106 checks passed in Chrome 159 and in Playwright's WebKit 27.2 (in Chrome, the color checks were re-run after two faults in the script were fixed). The eight share cards (largest 468 KB), five icons, canonical URLs, manifest and robots passed 80 checks, and the cards were reviewed at 300 px.
+  - Verified: 2026-12-20. On a simulated slow phone in Chrome, first paint came at 1.3 s, the ribbon was in the first screenshot and the live ribbon took over at about 5 s with no visible jump, in both palettes.
+- [x] Record the production revision and results. Resolve any regressions before closing the plan.
+  - Verified: 2026-12-20. Results above, against `63adcc1`. No palette regressions found, and no site code changed.
+- [x] Keep route coverage derived from the work registry so future projects enter both palettes' matrix.
+  - Verified: 2026-12-20. `render.mjs` and `verify.mjs` take their routes from one function in [`shared.mjs`](../scripts/palette-preview/shared.mjs): the sitemap, which the site builds from the registry, checked against the registry's slugs. `verify.mjs` fails on a surface the role map does not cover.
 - **Done when:** results are recorded against the production revision with no open regressions.
+- Not checked: Safari itself (WebDriver did not create a session, as in R6), a real phone (toolbar color, install, sideways panning) and share previews in real chat apps.
+- Not a palette regression: in WebKit, `/work/observation-tower` is 54 px wider than a 390 px screen and 10 px wider at 768 px. R6 measured the same on the site before the switch. `overflow-x: hidden` should keep visitors from scrolling to it.
 
 ### Deferred passes
 
