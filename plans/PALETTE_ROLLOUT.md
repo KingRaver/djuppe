@@ -20,7 +20,7 @@ Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_
 | A3 | 2026-12-20 | Replace the near-black surfaces. Keep the approved blue, slate and violet roles. *Refined by A7 for warm colors.* |
 | A4 | 2026-12-20 | Every phase is verified against the full site, using the real layouts, imagery and project routes. |
 | A5 | 2026-12-20 | The original `PLAN.md` is the record of the completed build. The palette rollout has its own plan in the Claude `docs-reorg` format. |
-| A6 | 2026-12-20 | Palette plans and drafts belong in `plans/`. Dated audit evidence belongs in `audits/`. |
+| A6 | 2026-12-20 | Palette plans and drafts belong in `plans/`. Dated audit evidence belongs in `audits/`. *Refined by A19 for the earlier drafts.* |
 | A7 | 2026-12-20 | **Warmth kept in both palettes.** No warm color is simply deleted. Each one is retuned to match the palette, so warmth reads as accents in an otherwise cool palette. The copper DJUPPE wordmark stays copper. Copper accent text is used only where it passes contrast, which in practice means the light surfaces. |
 | A8 | 2026-12-20 | Phases may merge and deploy one at a time. A partly recolored production site during the rollout is acceptable. |
 | A9 | 2026-12-20 | The same rules hold across the entire site. Where a case is unclear, the implementer asks the operator instead of choosing. |
@@ -33,6 +33,7 @@ Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_
 | A16 | 2026-12-20 | **The ribbon stays, with a still-first load (Q1, option A).** A still image of the ribbon's first frame shows at first paint, and the live ribbon fades in over it once it has actually drawn. |
 | A17 | 2026-12-20 | **Reduced-motion and no-WebGL visitors see the same still (Q5).** The flat ribbon drawing is retired, so every visitor sees one ribbon shape. |
 | A18 | 2026-12-20 | **Palette switch behavior (Q2).** The visitor's choice is remembered between visits, stored only in their browser as the palette name. Every first visit opens on Blue & Limestone, whatever the device's dark-mode setting. The switch is two small color swatches with the active one marked, and the full palette names as their accessible names. Switching fades the colors over about a third of a second, and is instant for reduced motion. |
+| A19 | 2026-12-20 | **The earlier palette drafts stay in `work/` and are committed there (Q4).** They do not belong in `plans/`. |
 
 ## Folder purposes
 
@@ -40,6 +41,7 @@ Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_
 |---|---|---|
 | `plans/` | The rollout sequence, current checklist status, verification evidence and the approved mockups | What is being built, and what is verified? |
 | `audits/` | Dated findings observed in code and on the deployed site | What did the baseline show? |
+| `work/` | The earlier palette drafts and mockups the selection came from | What was explored before the palette was chosen? |
 
 ## Label header
 
@@ -224,5 +226,5 @@ These sit outside the phase sequence and wait on the operator (A13).
 - **Q1. Does the hero ribbon stay, and in what form?** *Answered 2026-12-20: it stays, with a still-first load (A16).* On a desktop connection the ribbon appeared about 1.5 to 2.5 seconds after the page opened. On a simulated slow phone, today's site showed the flat drawing for 2.5 to 5 seconds before swapping to the differently shaped live ribbon. The still-first mockup showed the ribbon from the first frame with no visible hand-off.
 - **Q2. How does the saved palette behave?** *Answered 2026-12-20 (A18):* the choice is remembered between visits, every first visit opens on Blue & Limestone, the switch is two color swatches, and the change fades briefly except under reduced motion.
 - **Q3. Which roles do About and Capabilities take?** The 2026-12-20 mockups used the Hero pair for About and the Gallery pair for Capabilities, which keeps light and dark sections alternating down the homepage.
-- **Q4. What happens to the earlier drafts?** `work/djuppe-palettes.html` and `work/djuppe-palette-comparison.html` are untracked. Keep them, commit them to `plans/`, or delete them.
+- **Q4. What happens to the earlier drafts?** *Answered 2026-12-20 (A19):* `work/djuppe-palettes.html`, `work/djuppe-palette-comparison.html` and `work/palette-preview.html` stay in `work/` and are committed there.
 - **Q5. What do reduced-motion and no-WebGL visitors see?** *Answered 2026-12-20: the same still as the first-paint image (A17).* The differently shaped flat drawing is retired.
