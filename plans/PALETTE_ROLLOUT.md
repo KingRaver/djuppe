@@ -2,7 +2,7 @@
 
 Type: plan  
 Status: open  
-Last verified: 2026-12-20 at `28d8736`  
+Last verified: 2026-12-20 at `baad722`  
 Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_AUDIT.md)
 
 **Goal:** Give every Djuppe page and user-facing surface one cohesive color system. Blue & Limestone is the default and Slate & Chalk is the alternate. Both palettes are cool, and copper warmth carries through them as accents.
@@ -131,10 +131,12 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
 | Contrast and interaction | Check text against the actual surfaces behind it, including over images and gradients. Use 4.5:1 for ordinary text, 3:1 for qualifying large text, and 3:1 for required control and focus indicators. Cover hover, active, selected and keyboard focus. Use visible labels or state cues alongside color. Record failures that depend on copy for the A13 text pass instead of rewording text. [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [WCAG non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) |
 | Browser and generated assets | Check fresh load, reload, direct routes, back and forward, the saved preference, system color settings, metadata and canonical URLs, manifest, robots, icons and the advertised share images. Check small share previews. Repeat mobile switching and template rendering in Safari/WebKit before release. |
 
-### [ ] R0 — Adopt the palette rollout plan
+### [x] R0 — Adopt the palette rollout plan
 
-- [ ] Confirm the scope, the R1 approval gate and decisions A1–A15.
-- [ ] Approve the phase order and use this plan as the only progress record.
+- [x] Confirm the scope, the R1 approval gate and decisions A1–A20.
+  - Verified: 2026-12-20. Operator approved the plan with decisions A1–A20 and open questions Q1–Q5 answered.
+- [x] Approve the phase order and use this plan as the only progress record.
+  - Verified: 2026-12-20. Operator approved phases R0–R8 and asked for PR #29 to be merged.
 - **Done when:** the operator has approved this plan and PR #29 is merged.
 
 ### [ ] R1 — Design and approve the palette for every surface
