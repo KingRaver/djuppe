@@ -1,8 +1,9 @@
 # Djuppe site-wide palette rollout
 
 Type: plan  
-Status: open  
+Status: complete-with-open-items (two deferred passes: text contrast on blue, featured-work sequence)  
 Last verified: 2026-12-20 at `63adcc1`, in production\
+Completed: 2026-12-20 at `b5dcba1`  
 Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_AUDIT.md)
 
 **Goal:** Give every Djuppe page and user-facing surface one cohesive color system. Blue & Limestone is the default and Slate & Chalk is the alternate. Both palettes are cool, and copper warmth carries through them as accents.
@@ -120,7 +121,7 @@ Counts are hex plus `rgb()` literals at `93b4114`. R2 replaces them with palette
 | File | Type | Action |
 |---|---|---|
 | [`PLAN.md`](../PLAN.md) | Historical build plan | Stays at the root for now, with its original contents and links. Under the docs-reorg standard it belongs in `plans/`; the separate docs-reorg run moves it. |
-| `plans/PALETTE_ROLLOUT.md` | Open plan | Owns palette progress and verification. |
+| `plans/PALETTE_ROLLOUT.md` | Closed plan | Records palette progress and verification. |
 | [`research/palette/palette-preview.html`](../research/palette/palette-preview.html) | Research | The selected palette prototype, replacing the plan's former local-only link. |
 | [`research/palette/djuppe-palettes.html`](../research/palette/djuppe-palettes.html), [`djuppe-palette-comparison.html`](../research/palette/djuppe-palette-comparison.html) | Research | Earlier palette drafts the selection came from. |
 | [`audits/2026-12-20_PALETTE_AUDIT.md`](../audits/2026-12-20_PALETTE_AUDIT.md) | Completed audit | Preserves the baseline findings from deployed behavior and code. |
@@ -371,7 +372,7 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
 
 ### Deferred passes
 
-These sit outside the phase sequence and wait on the operator (A13).
+These sit outside the phase sequence and wait on the operator (A13). Both were still waiting when the plan closed on 2026-12-20.
 
 | Pass | Waits for | Covers |
 |---|---|---|
