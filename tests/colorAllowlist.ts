@@ -38,8 +38,6 @@ export const pending: Record<string, { count: number; phase: string }> = {
   "app/_brand/mark.tsx": { count: 5, phase: "R7" },
   "app/_brand/motif.tsx": { count: 19, phase: "R7" },
   "app/_brand/tokens.ts": { count: 13, phase: "R7" },
-  "app/layout.tsx": { count: 1, phase: "R6 (theme color)" },
-  "app/manifest.ts": { count: 2, phase: "R6" },
   "app/opengraph-image.tsx": { count: 15, phase: "R7" },
   "app/work/[slug]/opengraph-image.tsx": { count: 16, phase: "R7" },
 };

@@ -212,13 +212,9 @@ if (process.env.START === "viewer") {
   await page.keyboard.press("2");
 }
 console.log("test browser open", vw, "x", vh);
-// If the page is closed but the window stays, open a fresh page instead of leaving it blank.
-async function reopen() {
-  if (!browser.isConnected() || ctx.pages().length) return;
-  const pg = await ctx.newPage().catch(() => null);
-  if (pg) { pg.on("close", reopen); await pg.goto(BASE + "/").catch(() => {}); }
-}
-ctx.on("page", (pg) => pg.on("close", reopen));
-page.on("close", reopen);
+// Closing the last page quits the test browser (on a Mac the red button alone leaves Chrome running).
+const quitWhenEmpty = () => { if (!ctx.pages().length) void browser.close(); };
+ctx.on("page", (pg) => pg.on("close", quitWhenEmpty));
+page.on("close", quitWhenEmpty);
 await new Promise((r) => browser.on("disconnected", r));
 console.log("closed");

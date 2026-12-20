@@ -36,6 +36,10 @@
   min-height: 74px;
 }
 
+.gallery header :global(.palette-switch) {
+  margin-left: 12px;
+}
+
 .brand,
 .gallery :where(h1, h2) {
   font-family: var(--display);
@@ -155,8 +159,21 @@ body:has(.viewer[open]) {
 
 @media (max-width: 660px) {
   .gallery header .bar {
+    position: relative;
     display: block;
     padding-top: 18px;
+  }
+
+  /* Level with the wordmark, above the section links. */
+  .gallery header :global(.palette-switch) {
+    position: absolute;
+    top: 9px;
+    right: 0;
+  }
+
+  /* A little shorter, to stop above the last section link's tap area. */
+  .gallery header :global(.palette-switch button) {
+    height: 40px;
   }
 
   .brand {

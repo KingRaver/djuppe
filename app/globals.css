@@ -187,6 +187,7 @@ a {
 }
 
 .nav-inner {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -336,6 +337,81 @@ a {
   display: flex;
   justify-content: space-between;
   margin-top: 3rem;
+}
+
+/* The two palette swatches (A18), in the header, the phone menu and the gallery headers. */
+.palette-switch {
+  display: flex;
+  align-items: center;
+}
+
+.palette-switch button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 44px;
+  cursor: pointer;
+}
+
+.palette-switch button:focus-visible {
+  outline-offset: -4px;
+}
+
+.palette-switch i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
+}
+
+/* Marked from <html>, so it is already right at first paint for a saved choice. */
+html[data-palette="blue-limestone"] .palette-switch [data-name="blue-limestone"] i,
+html[data-palette="slate-chalk"] .palette-switch [data-name="slate-chalk"] i {
+  outline: 1.5px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Without script the swatches could do nothing. */
+@media (scripting: none) {
+  .palette-switch {
+    display: none;
+  }
+}
+
+.nav .palette-switch {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  translate: 0 -50%;
+}
+
+.nav .workshop-status {
+  margin-right: 84px;
+}
+
+.nav:has(.menu-toggle.is-open) .palette-switch {
+  display: none;
+}
+
+.mobile-menu .palette-switch {
+  gap: 6px;
+  margin-top: 2rem;
+}
+
+.mobile-menu .palette-switch span {
+  margin-right: auto;
+}
+
+/* A palette change cross-fades the whole page, gradients and artwork with it. choice.ts skips
+   the transition under reduced motion. Clicks go through it, so a second switch isn't lost. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 330ms;
+  animation-timing-function: ease;
 }
 
 .hero {
@@ -1549,6 +1625,11 @@ a {
 
   .nav-inner {
     grid-template-columns: 1fr auto;
+  }
+
+  /* Beside the menu button. */
+  .nav .palette-switch {
+    right: 52px;
   }
 
   .nav-links,

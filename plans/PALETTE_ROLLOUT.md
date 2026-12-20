@@ -2,7 +2,7 @@
 
 Type: plan  
 Status: open  
-Last verified: 2026-12-20 at `695e542` plus the R5 hero changes\
+Last verified: 2026-12-20 at `fbbac8f` plus the R6 switch changes\
 Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_AUDIT.md)
 
 **Goal:** Give every Djuppe page and user-facing surface one cohesive color system. Blue & Limestone is the default and Slate & Chalk is the alternate. Both palettes are cool, and copper warmth carries through them as accents.
@@ -42,6 +42,7 @@ Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_
 | A25 | 2026-12-20 | **The palette is approved for the whole site, in both palettes,** as recorded in [Approved role map](#approved-role-map). |
 | A26 | 2026-12-20 | **The header takes each section's color (option A).** It is see-through at the top of a page and solid once scrolled, in the pair of the surface beneath it. Chosen over one panel-colored bar and one light bar. |
 | A27 | 2026-12-20 | **The hero ribbon fades out just above the bottom labels,** so it cannot slide behind them on phones, short windows or while scrolling. Approved from a browser mockup of the current build and the fade. |
+| A28 | 2026-12-20 | **The browser toolbar takes the panel color:** Slate in Blue & Limestone, Blue in Slate & Chalk, on every page. The manifest, which cannot switch, uses Slate. Chosen over the hero color and a color that follows each section. |
 
 ## Folder purposes
 
@@ -326,12 +327,21 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
 - **Done when:** the hero matches its approved mockup in both palettes with WebGL on, WebGL off and reduced motion, and a throttled phone profile shows the still from first paint with no empty hero and no visible jump at the hand-off.
 - Checks on this build (2026-12-20): `npm run lint`, `npm run typecheck`, `npm test` (40/40) and `npm run build` passed, and `render.mjs` made 262 captures with no contrast findings and no capture problems. Not checked: Safari/WebKit.
 
-### [ ] R6 — Palette switch, saved choice and browser chrome
+### [x] R6 — Palette switch, saved choice and browser chrome
 
-- [ ] Restore a valid saved choice before first paint (A18). A missing, invalid or unreadable choice opens Blue & Limestone, and the device's dark-mode setting does not change the first palette. Keep the project routes static, and check cold load, hydration and system color settings. (DA-04)
-- [ ] Put the shared swatch switch (A18) in the site header, the mobile menu and each gallery header. Mark the active swatch visibly and expose it to assistive technology, with the full palette names as accessible names. Fade the change over about a third of a second, and switch instantly under reduced motion, including the hero's still and live ribbon. Keep the route, anchor, focus, scroll position and chosen palette when switching and between pages. (DA-02)
-- [ ] Set the initial browser chrome and manifest colors from the palette source, and update the theme color when a visitor switches, where browsers support it. (DA-04)
+- [x] Restore a valid saved choice before first paint (A18). A missing, invalid or unreadable choice opens Blue & Limestone, and the device's dark-mode setting does not change the first palette. Keep the project routes static, and check cold load, hydration and system color settings. (DA-04)
+  - Verified: 2026-12-20. A short inline script ([`choice.ts`](../app/_palette/choice.ts)) reads `djuppe-palette` from local storage before anything paints. On a production build with the JavaScript bundles blocked, a saved Slate & Chalk was already applied on every static route, and an invalid value left Blue & Limestone. Missing, inherited-name and unreadable values are covered in [`paletteChoice.test.ts`](../tests/paletteChoice.test.ts). Light and dark system settings both opened Blue & Limestone, project routes still prerender, and there were no hydration errors. The 404 arrives from Next as an empty error shell, so it paints nothing until React draws it, then takes the saved choice.
+- [x] Put the shared swatch switch (A18) in the site header, the mobile menu and each gallery header. Mark the active swatch visibly and expose it to assistive technology, with the full palette names as accessible names. Fade the change over about a third of a second, and switch instantly under reduced motion, including the hero's still and live ribbon. Keep the route, anchor, focus, scroll position and chosen palette when switching and between pages. (DA-02)
+  - Verified: 2026-12-20. [`PaletteSwitch`](../components/ui/PaletteSwitch.tsx) passed 2026 checks in headless Chrome against `next start` on port 3157: nine routes including an invalid slug, at 1440, 1024, 901, 768, 661, 660, 390 and 320 px, with keyboard both ways, touch both ways at the touch widths, focus, scroll and address unchanged, reload, client navigation, back, forward, the 404's return link and blocked storage. One switch is visible in each state and none overlaps another control. The change is a 330 ms cross-fade of the whole page, with none under reduced motion. Without JavaScript the swatches are hidden.
+- [x] Set the initial browser chrome and manifest colors from the palette source, and update the theme color when a visitor switches, where browsers support it. (DA-04)
+  - Verified: 2026-12-20. The viewport tag and manifest take the panel color from `palette.ts` (A28), and their A12 allowlist entries are gone. The `theme-color` tag followed every switch, reload and navigation checked above. A saved Slate & Chalk page carries two identical tags after React loads. Not seen on a real phone toolbar.
 - **Done when:** keyboard and touch can switch both ways on every public template, the 404 returns to the site with the choice intact, and reloads, direct project links and back and forward keep the stored choice.
+- Differences from the R4 mock (2026-12-20):
+  - The fade is a view transition, so gradients and artwork fade with the flat colors. Browsers without view transitions switch instantly.
+  - Gallery headers move the swatches beside the wordmark at 660 px and below, not 900 px, where they would have sat over the section links. There they are 40 px tall, to clear the last link's tap area.
+  - [`switch.mjs`](../scripts/palette-preview/switch.mjs) now adds nothing where the site has its own swatches.
+- Checks on this build (2026-12-20): `npm run lint`, `npm run typecheck`, `npm test` (45/45) and `npm run build` passed, and `render.mjs` made 262 captures with no contrast findings and no capture problems.
+- WebKit (2026-12-20): the same 2026 switch checks in Playwright's WebKit 27.2 passed 2016. The other 10 report that `/work/observation-tower` is wider than the screen at 768 px and below, from a photo frame that is clipped and cannot be scrolled to. djuppe.art, which predates R6, measures the same. Not checked in Safari itself: WebDriver did not create a session.
 
 ### [ ] R7 — Share images and install icons (last, operator-led)
 
