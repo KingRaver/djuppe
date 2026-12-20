@@ -51,3 +51,8 @@ Remediation plan: [plans/PALETTE_ROLLOUT.md](../plans/PALETTE_ROLLOUT.md)
 
 - **Evidence:** The image generators use literal color values through `app/_brand/tokens.ts` and their own gradients. The deployed home share card is close to the roughly 600 KB budget recorded in the changelog. [Brand values](../app/_brand/tokens.ts#L1) · [Homepage share renderer](../app/opengraph-image.tsx) · [Project share renderer](../app/work/%5Bslug%5D/opengraph-image.tsx) · [Share-card size history](../CHANGELOG.md#L39)
 - **Impact:** A palette migration needs a canonical share treatment and a size check to preserve recognizability and thumbnail delivery.
+
+## Corrections
+
+- **2026-12-20, DA-02 and DA-03 and DA-04 (line links).** Three source links point a few lines from the code they describe. Header blending is at [`app/globals.css#L152`](../app/globals.css#L152), not L148. The Material Intelligence stage gradients start at [`#L1040`](../app/globals.css#L1040), not L1026. The 404 rule starts at [`#L1788`](../app/globals.css#L1788), not L1792. The findings themselves are unchanged.
+- **2026-12-20, DA-03 (scope).** The finding names the wordmark, fallback, shader and stage gradients. The 3D scene's lights and materials in [`components/three/ForgeScene.tsx`](../components/three/ForgeScene.tsx) also set their own colors, as do the share-image art in [`app/_brand/motif.tsx`](../app/_brand/motif.tsx) and [`app/_brand/filament.ts`](../app/_brand/filament.ts). The plan's [color inventory](../plans/PALETTE_ROLLOUT.md#color-inventory) lists every file.

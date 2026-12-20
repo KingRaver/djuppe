@@ -2,48 +2,62 @@
 
 Type: plan  
 Status: open  
-Last verified: 2026-12-20 at `c7037b9`  
+Last verified: 2026-12-20 at `93b4114`  
 Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_AUDIT.md)
 
-**Goal:** Give every Djuppe page and user-facing surface a cohesive color system with Blue & Limestone as the default and Slate & Chalk as the alternate.
+**Goal:** Give every Djuppe page and user-facing surface one cohesive color system. Blue & Limestone is the default and Slate & Chalk is the alternate. Both palettes are cool, and copper warmth carries through them as accents.
 
-**Scope:** Palette roles, reusable implementation, all site pages and interactions, rendered hero artwork, browser chrome, generated share and install assets, and whole-site verification. Preserve project photography, layouts, and the original build plan.
+**Scope:** Palette roles, a shared implementation, every page and interaction state, the header, hero artwork, the palette switch, browser chrome, share images and install icons, and whole-site verification. Project photography, layouts and the original build plan stay as they are.
 
-## Agreed decisions (operator, 2026-12-20)
+**Gate:** No build work starts until the operator has seen and approved the palette on every surface of the site (R1).
 
-| # | Decision |
-|---|---|
-| A1 | Blue & Limestone opens by default. One named palette switch changes it to Slate & Chalk and back. |
-| A2 | Both palettes must work across the entire site. Use five colors as substantial surfaces, with enough range to distinguish the hero, gallery, project panels, Process, and Contact. |
-| A3 | The rejected near-black surfaces and bright orange treatments should be replaced. Retain the approved blue, slate, and violet roles. |
-| A4 | Every phase is verified against the full site. Use the actual layouts, imagery, and project routes to approve the visual direction. |
-| A5 | The original `PLAN.md` is the record of the completed build. The palette rollout has its own plan in the Claude `docs-reorg` format. |
-| A6 | Palette plans and drafts belong in `plans/`, and dated audit evidence belongs in `audits/`. |
+## Agreed decisions
+
+| # | Date | Decision |
+|---|---|---|
+| A1 | 2026-12-20 | Blue & Limestone opens by default. One named palette switch changes it to Slate & Chalk and back. |
+| A2 | 2026-12-20 | Both palettes must work across the entire site. Five colors serve as substantial surfaces, with enough range to tell the hero, gallery, project panels, Process and Contact apart. |
+| A3 | 2026-12-20 | Replace the near-black surfaces. Keep the approved blue, slate and violet roles. *Refined by A7 for warm colors.* |
+| A4 | 2026-12-20 | Every phase is verified against the full site, using the real layouts, imagery and project routes. |
+| A5 | 2026-12-20 | The original `PLAN.md` is the record of the completed build. The palette rollout has its own plan in the Claude `docs-reorg` format. |
+| A6 | 2026-12-20 | Palette plans and drafts belong in `plans/`. Dated audit evidence belongs in `audits/`. |
+| A7 | 2026-12-20 | **Warmth kept in both palettes.** No warm color is simply deleted. Each one is retuned to match the palette, so warmth reads as accents in an otherwise cool palette. The copper DJUPPE wordmark stays copper. Copper accent text is used only where it passes contrast, which in practice means the light surfaces. |
+| A8 | 2026-12-20 | Phases may merge and deploy one at a time. A partly recolored production site during the rollout is acceptable. |
+| A9 | 2026-12-20 | The same rules hold across the entire site. Where a case is unclear, the implementer asks the operator instead of choosing. |
+| A10 | 2026-12-20 | Every surface and state is designed and mocked up before the build begins. The operator approves the full palette for the whole site before R2 starts. |
+| A11 | 2026-12-20 | The header is its own phase (R4), with dedicated design and verification. |
+| A12 | 2026-12-20 | Add a test that fails when a color literal appears outside the palette source. |
+| A13 | 2026-12-20 | Text contrast fixes that depend on copy, notably muted or accent text on the blue surfaces, wait for a later text pass the operator coordinates. The featured-work sequence waits for the operator's pass on names and captions. |
+| A14 | 2026-12-20 | Share images and install icons come last (R7), led by the operator. |
+| A15 | 2026-12-20 | The hero ribbon is not guaranteed to stay. It is slow to appear, and its future is open question Q1. No phase recolors it before Q1 is answered. |
 
 ## Folder purposes
 
 | Folder | Holds | Question it answers |
 |---|---|---|
-| `plans/` | The rollout sequence, current checklist status, and verification evidence | What is being built, and what is verified? |
+| `plans/` | The rollout sequence, current checklist status, verification evidence and the approved mockups | What is being built, and what is verified? |
 | `audits/` | Dated findings observed in code and on the deployed site | What did the baseline show? |
 
 ## Label header
 
-Each document starts with its `Type`, `Status`, and `Last verified` fields. The plan links to its source audit, and the audit links to the remediation plan. Record phase progress and dated `Verified:` lines in this plan. Keep audit findings as observed and record any later correction with a dated note and finding ID.
+Each document starts with its `Type`, `Status` and `Last verified` fields. The plan links to its source audit, and the audit links to this plan. Record phase progress and dated `Verified:` lines in this plan. Keep audit findings as observed, and record any later correction with a dated note and finding ID.
 
 ## Constraints found during planning
 
-Verified against local commit `c7037b9` and the [deployed audit](../audits/2026-12-20_PALETTE_AUDIT.md).
+Checked against commit `93b4114` and the [deployed audit](../audits/2026-12-20_PALETTE_AUDIT.md).
 
-1. **Static work routes.** The detail and project share routes derive from the work registry with `generateStaticParams()`. Keep public paths, metadata, and static rendering. Restore a saved palette ahead of first paint without making the site request-dependent. [Work route](../app/work/%5Bslug%5D/page.tsx#L18) · [Project share route](../app/work/%5Bslug%5D/opengraph-image.tsx#L17)
-2. **Two navigation and viewer paths.** The three dedicated gallery routes own their headers, and two viewer implementations provide responsive controls and direct image links. Use one palette state across navigation variants and preserve native viewer behavior. [Site navigation](../components/Navigation.tsx#L22) · [Shared project gallery](../components/sections/ProjectGallery.tsx) · [Full-frame viewer](../components/ui/GalleryFrame.tsx)
-3. **Multiple color renderers.** CSS, the SVG fallback, the WebGL scene, and generated images need access to approved palette roles. Use one source for named sRGB colors and document renderer-specific conversion. [Hero](../components/sections/Hero.tsx) · [Shader](../components/three/forgeShaders.ts#L60) · [Generated brand values](../app/_brand/tokens.ts)
-4. **External asset limits.** Preserve 1200 × 630 Open Graph cards, the existing roughly 600 KB size budget, icon dimensions, and maskable safe areas. Use a deterministic default palette for public assets. [Manifest](../app/manifest.ts) · [Share-card size history](../CHANGELOG.md#L39)
-5. **Current project checks.** Use `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` as the repository gates. Run the full-site matrix below on the actual revision for each phase. [Package scripts](../package.json#L9)
+1. **Static work routes.** The project pages and their share images are generated ahead of time from the work registry with `generateStaticParams()`. Keep public paths, metadata and static rendering. Restore a saved palette before first paint without making pages depend on the request. [Work route](../app/work/%5Bslug%5D/page.tsx#L18) · [Project share route](../app/work/%5Bslug%5D/opengraph-image.tsx#L17)
+2. **Two header and two viewer paths.** The site header hides itself on the three gallery routes, which have their own headers. The site has two photo viewers. One palette state must reach all header variants, and native viewer behavior must survive. [Header](../components/Navigation.tsx#L22) · [Gallery viewer](../components/sections/ProjectGallery.tsx) · [Full-frame viewer](../components/ui/GalleryFrame.tsx)
+3. **Colors are typed directly into 23 files**, about 390 values in all, and none of them reads from a shared palette. The largest is `app/globals.css` with about 220. The rest are in the hero wordmark, the share-image art, the static ribbon drawing, the featured-work and gallery styles, the brand tokens, the 3D scene's lights and materials, and the shader, which also writes colors as `vec3` numbers. See [Color inventory](#color-inventory).
+4. **Several color renderers.** CSS, the SVG drawing, the WebGL scene and the generated images all need the approved values. Use one source of named sRGB colors and document each renderer's conversion. [Hero](../components/sections/Hero.tsx) · [3D scene lights](../components/three/ForgeScene.tsx#L122) · [Shader](../components/three/forgeShaders.ts#L60) · [Brand values](../app/_brand/tokens.ts)
+5. **The header blends against the page.** It uses difference blending, which turns its white text tan over blue and makes it unreadable over some light surfaces. [Header blending](../app/globals.css#L152)
+6. **External asset limits.** Keep 1200 × 630 share cards, the roughly 600 KB size budget, icon dimensions and maskable safe areas. The deployed homepage card is already 594 KB. [Manifest](../app/manifest.ts) · [Share-card size history](../CHANGELOG.md#L40)
+7. **Repository checks.** `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` are the gates. Today's tests cover project data only. [Package scripts](../package.json#L8)
+8. **Contrast on blue is tight.** Full-strength Limestone on Blue measures 4.68:1 and Chalk on Blue 4.6:1, against a 4.5:1 minimum for normal text. Muted text and copper text on blue cannot pass, so warmth on blue surfaces has to come from artwork, not text (A7, A13).
 
-### Palette reference for the full-site design pass
+### Palette reference
 
-The [selected prototype](http://127.0.0.1:4137/palette-preview.html) established these five pairs. R1 assigns shared chrome, utility surfaces, interaction states, and art roles against full pages and original project photographs.
+The [selected prototype](palette-preview.html) set these five pairs. R1 extends them to every surface and state of the site.
 
 | Surface | Blue & Limestone background / text | Slate & Chalk background / text |
 |---|---|---|
@@ -53,90 +67,149 @@ The [selected prototype](http://127.0.0.1:4137/palette-preview.html) established
 | Process | Putty `#C7C7B9` / Slate `#303D46` | Violet `#68506F` / Chalk `#E8E7DF` |
 | Contact | Lichen `#56654F` / Limestone `#F1E8D2` | Mist `#CBD3D6` / Slate `#303D46` |
 
+### Copper accent proposal
+
+From the 2026-12-20 mockups, for approval in R1. Each value is the most saturated copper that reaches 4.5:1 on its surface.
+
+| Surface | Copper accent | Contrast |
+|---|---|---|
+| Limestone `#F1E8D2`, Chalk `#E8E7DF` | `#9A4A26` | 5.09, 5.01 |
+| Putty `#C7C7B9` | `#7A3315` | 5.32 |
+| Mist `#CBD3D6` | `#8C3F1E` | 4.86 |
+| Slate `#303D46` | `#E4A57A` | 5.29 |
+| Violet `#68506F` | `#F5D6BA` | 5.13 |
+| Blue `#476A87`, Lichen `#56654F` | none: the passing values are too pale to read as warm | — |
+
+### Color inventory
+
+Counts are hex plus `rgb()` literals at `93b4114`. R2 replaces them with palette roles, and the A12 test keeps them out afterwards.
+
+| File | Literals | Owner phase |
+|---|---|---|
+| [`app/globals.css`](../app/globals.css) | 223 | R3, R4 (header) |
+| [`components/sections/HeroWordmark.tsx`](../components/sections/HeroWordmark.tsx) | 33 | R5 |
+| [`app/_brand/motif.tsx`](../app/_brand/motif.tsx), [`mark.tsx`](../app/_brand/mark.tsx), [`filament.ts`](../app/_brand/filament.ts), [`tokens.ts`](../app/_brand/tokens.ts) | 42 | R7 |
+| [`app/opengraph-image.tsx`](../app/opengraph-image.tsx), [`app/work/[slug]/opengraph-image.tsx`](../app/work/%5Bslug%5D/opengraph-image.tsx) | 31 | R7 |
+| [`components/three/ForgeFallback.tsx`](../components/three/ForgeFallback.tsx), [`ForgeScene.tsx`](../components/three/ForgeScene.tsx), [`forgeShaders.ts`](../components/three/forgeShaders.ts), [`ForgeAtmosphere.tsx`](../components/three/ForgeAtmosphere.tsx) | 28 | R5, per Q1 |
+| [`components/sections/FeaturedWork.module.css`](../components/sections/FeaturedWork.module.css) | 13 | R3 |
+| [`components/ui/GalleryFrame.module.css`](../components/ui/GalleryFrame.module.css), [`components/sections/ProjectGallery.module.css`](../components/sections/ProjectGallery.module.css) | 12 | R3 |
+| [`components/sections/ProcessSection.tsx`](../components/sections/ProcessSection.tsx), [`SelectedWorks.module.css`](../components/sections/SelectedWorks.module.css), [`SteelAndStone.module.css`](../components/sections/SteelAndStone.module.css), [`WorkshopAndFabrication.module.css`](../components/sections/WorkshopAndFabrication.module.css), [`Flowers.module.css`](../components/sections/Flowers.module.css), [`app/work/[slug]/page.module.css`](../app/work/%5Bslug%5D/page.module.css) | 8 | R3 |
+| [`app/layout.tsx`](../app/layout.tsx), [`app/manifest.ts`](../app/manifest.ts) | 3 | R6 |
+
 ## File mapping
 
 | File | Type | Action |
 |---|---|---|
-| [`PLAN.md`](../PLAN.md) | Historical build plan | Stays at the root, with its original contents and links. |
-| `plans/PALETTE_ROLLOUT.md` | Open plan | Owns palette implementation progress and verification. |
-| [`audits/2026-12-20_PALETTE_AUDIT.md`](../audits/2026-12-20_PALETTE_AUDIT.md) | Completed audit | Preserves baseline findings from deployed behavior and code. |
-
-### New files
-
-| Path | Built from |
-|---|---|
-| `audits/2026-12-20_PALETTE_AUDIT.md` | The deployed baseline and local palette, route, and asset ownership inspected at `c7037b9`. |
-| `plans/PALETTE_ROLLOUT.md` | Prototype palette pairs, operator decisions A1–A6, and findings DA-01–DA-05. |
-| `plans/README.md`, `audits/README.md` | Indexes of documents and their header statuses. |
+| [`PLAN.md`](../PLAN.md) | Historical build plan | Stays at the root with its original contents and links. |
+| `plans/PALETTE_ROLLOUT.md` | Open plan | Owns palette progress and verification. |
+| [`plans/palette-preview.html`](palette-preview.html) | Approved prototype | The selected palette mockup, moved from the untracked `work/` folder so the plan's link works for anyone. |
+| [`audits/2026-12-20_PALETTE_AUDIT.md`](../audits/2026-12-20_PALETTE_AUDIT.md) | Completed audit | Preserves the baseline findings from deployed behavior and code. |
 
 ## Phases
 
-Each implementation phase has one commit and PR and four gates. **Writes:** review the phase diff against its scope. **References:** verify source links, palette consumers, routes, and assets touched by the phase. **Tests:** run the repository checks and the matrix below. **Docs:** record commands, URLs, viewport results, screenshots or assertions, and any deviation as dated `Verified:` lines. Update `Last verified` and the changelog when landing each phase.
+Each implementation phase has one commit and PR, and four gates. **Writes:** review the phase diff against its scope. **References:** check source links, palette consumers, routes and assets the phase touches. **Tests:** run the repository checks and the matrix below. **Docs:** record commands, URLs, viewport results, screenshots or assertions, and any deviation as dated `Verified:` lines. Update `Last verified` and the changelog when each phase lands.
 
 ### Full-site verification matrix
 
-Run on the exact build under review. Until the switch is connected, use a test-only palette override. Compare both palettes at 1440 px and 390 px once they are renderable. During the migration, record still-unconverted surfaces in the results and keep their tasks open.
+Run it on the exact build under review. Until the switch exists, use the R1 preview tool to apply each palette. Compare both palettes at 1440 px and 390 px. During the migration, record any surfaces not yet converted and keep their tasks open.
 
 | Coverage | Checks |
 |---|---|
-| All routes | Reconcile the build’s sitemap with the work registry. Capture `/`, `/work/observation-tower`, `/work/quinta-mira-rio`, `/work/white-folded-sculpture`, `/work/illuminated-lattice`, `/work/stone-displays`, `/work/workshop-and-fabrication`, `/work/flowers`, and an invalid work slug. Check 320 px on the homepage and every project template. Include newly published routes from the registry. |
-| Homepage | Review all seven sections and their color transitions. Check expanded and condensed nav, mobile menu, Selected Work and the works register, Material Intelligence stage changes, Process, Capabilities, and Contact. Inspect moving hero highlights, reduced motion, and the WebGL-disabled fallback. |
-| Project states | Check image surrounds, captions, route headers, section anchors, next-project/register links, and footers. Open both viewer types, exercise keyboard focus and Escape, step each multi-image gallery, and verify direct image access with JavaScript disabled. |
-| Contrast and interaction | Check text against adjacent surfaces and image overlays. Use 4.5:1 for ordinary text, 3:1 for qualifying large text, and 3:1 for required control and focus indicators. Include hover, active, selected, and keyboard focus states. Use visible labels or state cues alongside color. [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [WCAG non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) |
-| Browser and generated assets | Check fresh load, reload, direct routes, browser back/forward, persisted preference, system color settings, metadata and canonical URLs, manifest, robots, icons, and advertised Open Graph assets. Check small share previews. Repeat mobile switching and template rendering in Safari/WebKit before release. |
+| All routes | Reconcile the build's sitemap with the work registry. Capture `/`, `/work/observation-tower`, `/work/quinta-mira-rio`, `/work/white-folded-sculpture`, `/work/illuminated-lattice`, `/work/stone-displays`, `/work/workshop-and-fabrication`, `/work/flowers` and an invalid work slug. Check 320 px on the homepage and every project template. Include newly published routes from the registry. |
+| Homepage | Review all seven sections and the color changes between them. Check the expanded and condensed header, mobile menu, Selected Work and the works register, Material Intelligence stage changes, Process, About, Capabilities and Contact. Check the hero in whichever form Q1 settles on, plus reduced motion and the no-WebGL fallback. |
+| Project states | Check image surrounds, captions, route headers, section anchors, next-project and register links, and footers. Open both viewer types, test keyboard focus and Escape, step each multi-image gallery, and check direct image links with JavaScript disabled. |
+| Contrast and interaction | Check text against the actual surfaces behind it, including over images and gradients. Use 4.5:1 for ordinary text, 3:1 for qualifying large text, and 3:1 for required control and focus indicators. Cover hover, active, selected and keyboard focus. Use visible labels or state cues alongside color. Record failures that depend on copy for the A13 text pass instead of rewording text. [WCAG text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [WCAG non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) |
+| Browser and generated assets | Check fresh load, reload, direct routes, back and forward, the saved preference, system color settings, metadata and canonical URLs, manifest, robots, icons and the advertised share images. Check small share previews. Repeat mobile switching and template rendering in Safari/WebKit before release. |
 
 ### [ ] R0 — Adopt the palette rollout plan
 
-- [ ] Confirm the rollout scope, the full-site release gate, and the R1 design decision in Q1.
-- [ ] Approve the sequence and use this plan as the sole progress record.
+- [ ] Confirm the scope, the R1 approval gate and decisions A1–A15.
+- [ ] Approve the phase order and use this plan as the only progress record.
+- **Done when:** the operator has approved this plan and PR #29 is merged.
 
-### [ ] R1 — Approve the roles on the actual site
+### [ ] R1 — Design and approve the palette for every surface
 
 - [x] Establish the deployed baseline.
   - Verified: 2026-12-20. Eight public routes and the branded 404 at desktop and phone widths, both dialog types, direct no-JavaScript image links, both homepage motion paths, share images and icons. Local tests passed 5/5 and typecheck exited 0. [Source audit](../audits/2026-12-20_PALETTE_AUDIT.md#system-state-observed-at-baseline)
-- [ ] Map both palettes across all seven homepage sections, all project templates, navigation, menus, viewers, and the 404. Review the existing cream galleries with their original photographs and define permitted artwork exceptions. (DA-01, DA-02, DA-03, DA-04)
-- [ ] Capture both palettes against the full matrix and record approved surface/text assignments and interaction roles before migrating components.
+- [x] Choose between a flat five-color palette and keeping warmth.
+  - Verified: 2026-12-20. Operator compared flat and warmth-kept versions of both palettes on the live site in a test browser, then chose warmth kept for both (A7).
+- [ ] Build a repeatable preview tool in the repository. It applies either palette to the real pages without changing the components, covers every route and state in the matrix, and captures both palettes at 1440 px and 390 px. The 2026-12-20 mockup script is the starting point, but it covered only the main page surfaces, so it needs extending.
+- [ ] Assign a palette role in both palettes to every surface and state: the seven homepage sections, the three project templates, the gallery and project-panel blocks, both viewers and their backdrops, the mobile menu, the 404, photo surrounds, placeholder art for works without photos, section labels, links, focus rings, hover, active and selected states, and separators. About and Capabilities need assignments (Q3). Bring each unclear case to the operator (A9). (DA-01, DA-02, DA-04)
+- [ ] Map every current warm color to a palette-matched accent role. Cover the focus ring, the line under the header, the peach labels on dark panels, the Process curve, the Material Intelligence stage light, the Contact glow and the gallery accents. Approve the copper values per surface. (A7, DA-03)
+- [ ] Mock up the hero options for Q1 and record the operator's choice.
+- [ ] The operator approves the full palette for the whole site from the preview captures. Record the approved role map and any exceptions in this plan.
+- **Done when:** every surface and state in the matrix has an approved role in both palettes, Q1 and Q3 are answered, and the approval is recorded with its captures.
 
 ### [ ] R2 — Establish the shared palette contract
 
-- [ ] Define shared sRGB primitives and semantic surface/text pairs, plus roles for muted text, links, focus, active and selected controls, separators, and dialog backdrops. Use the same required roles in both palettes. (DA-01, DA-02)
-- [ ] Set Blue & Limestone in the initial document. Restore a valid saved choice before visible paint and retain the default if storage or JavaScript is unavailable. Preserve static work rendering and validate cold load, hydration, and system color settings. (DA-04)
-- [ ] Prove that changing a named palette value reaches its intended CSS consumers in a representative shared component. Verify contrast and run the complete matrix before broad migration.
+- [ ] Define the shared sRGB colors and the semantic surface and text pairs from the R1 role map, with roles for muted text, links, the copper accent, focus, active and selected controls, separators and dialog backdrops. Both palettes define the same roles. (DA-01, DA-02)
+- [ ] Render Blue & Limestone as the static default in the initial document.
+- [ ] Add the A12 test: fail on any color literal outside the palette source, with an explicit, commented allowlist for exceptions such as photo-dependent overlays.
+- [ ] Prove the contract on one representative shared component: changing a named palette value reaches its CSS consumers, and contrast tests pass for every approved pair.
+- **Done when:** both palettes define every required role, the A12 test runs in `npm test`, and the representative component passes the matrix.
 
-### [ ] R3 — Apply palette roles to every page and UI state
+### [ ] R3 — Recolor every page and component
 
-- [ ] Migrate the homepage, shared chrome, skip link, focus, menu, and footer. Use explicit readable header treatments anywhere difference blending falls outside the approved roles or contrast. (DA-01, DA-02)
-- [ ] Migrate editorial detail pages, homepage and detail featured works, the three dedicated galleries, both viewer types, and the 404. Preserve the existing photos, responsive framing, navigation links, and viewer interactions. (DA-01, DA-02, DA-04)
-- [ ] Inspect each route in both palettes at desktop and phone widths, and verify the full interaction matrix.
+- [ ] Migrate the homepage sections, skip link, focus styles, mobile menu and footer to palette roles. The header is out of scope here (R4).
+- [ ] Migrate the editorial project pages, featured work on the homepage and detail routes, the three galleries, both viewers and the 404. Keep the photos, framing, links and viewer behavior as they are. (DA-01, DA-02, DA-04)
+- [ ] Inspect every route in both palettes at desktop and phone widths and run the interaction matrix.
+- **Done when:** every route matches the approved R1 captures, layout and image framing match the baseline, and the A12 allowlist contains only approved exceptions.
 
-### [ ] R4 — Align hero artwork and public brand assets
+### [ ] R4 — Design and build the header treatment
 
-- [ ] Carry approved art roles into the stepped wordmark, static forge illustration, WebGL material and lights, shader inputs, and Material Intelligence specimens. Verify live switching, moving-highlight legibility, and fallback parity. (DA-03)
-- [ ] Derive generated share and install assets from the default palette. Align initial browser chrome and manifest colors and update theme color on a visitor’s switch where supported. (DA-04, DA-05)
-- [ ] Fetch every generated image from its actual advertised URL. Verify its response, dimensions and size, check project title/image pairings, and inspect cropped or masked icons.
+- [ ] Replace difference blending with an explicit, readable treatment. Cover the expanded and condensed states, every homepage section the header passes over, the gallery routes' own headers, the mobile menu toggle, and the hero in its Q1 form. Mock up the treatment for operator approval before building it. (DA-02)
+- [ ] Check text and focus contrast for the header over every surface, in both palettes and while scrolling.
+- **Done when:** the operator has approved the header on every surface and the header checks in the matrix pass in both palettes.
 
-### [ ] R5 — Connect the switch and qualify a deploy preview
+### [ ] R5 — Hero artwork
 
-- [ ] Use the shared named switch in desktop navigation, the mobile menu, and each dedicated gallery header. Preserve route, anchor, focus, scroll position, and chosen palette across page transitions. (DA-02)
-- [ ] Run the repository checks and full-site matrix on a deploy preview. Capture the eight public routes and 404 in both palettes, include Safari/WebKit mobile coverage, and record state and accessibility results.
-- [ ] Approve the deploy preview with the palette system and switch ready to release together.
+- [ ] Carry the approved roles into the stepped wordmark, keeping its copper (A7), and into the Material Intelligence specimens and stage light.
+- [ ] Carry out the Q1 decision for the ribbon: recolor it, add a still-first load, replace it, or remove it, and update the static fallback and reduced-motion path to match. (DA-03)
+- [ ] Check legibility of the hero copy over the artwork in both palettes, including moving highlights if the ribbon stays.
+- **Done when:** the hero matches its approved mockup in both palettes with WebGL on, WebGL off and reduced motion.
+
+### [ ] R6 — Palette switch, saved choice and browser chrome
+
+- [ ] Restore a valid saved choice before first paint, according to the Q2 answers. Keep Blue & Limestone if storage or JavaScript is unavailable, keep the project routes static, and check cold load, hydration and system color settings. (DA-04)
+- [ ] Put the shared named switch in the site header, the mobile menu and each gallery header. Keep the route, anchor, focus, scroll position and chosen palette when switching and between pages. (DA-02)
+- [ ] Set the initial browser chrome and manifest colors from the palette source, and update the theme color when a visitor switches, where browsers support it. (DA-04)
+- **Done when:** keyboard and touch can switch both ways on every public template, the 404 returns to the site with the choice intact, and reloads, direct project links and back and forward keep the stored choice.
+
+### [ ] R7 — Share images and install icons (last, operator-led)
+
+- [ ] Derive the share images and install icons from the default palette, including the motif, mark and filament art. (DA-05)
+- [ ] Fetch every generated image from its advertised URL. Check its response, its dimensions and its size against the roughly 600 KB budget, check project title and image pairings, and inspect cropped and maskable icons.
+- **Done when:** every share image and icon passes those checks and the operator has approved them.
+
+### [ ] R8 — Verify production and keep the matrix current
+
+- [ ] After release, re-run the matrix against [djuppe.art](https://djuppe.art/). Confirm production colors and the default and saved-choice behavior match the approved captures.
+- [ ] Record the production revision and results. Resolve any regressions before closing the plan.
+- [ ] Keep route coverage derived from the work registry so future projects enter both palettes' matrix.
+- **Done when:** results are recorded against the production revision with no open regressions.
+
+### Deferred passes
+
+These sit outside the phase sequence and wait on the operator (A13).
+
+| Pass | Waits for | Covers |
+|---|---|---|
+| Text contrast on blue | Operator's text pass | Muted and accent text on Blue in both palettes, and hero copy over the artwork |
+| Featured-work sequence | Operator's pass on names and captions | The run of consecutive Slate panels in Blue & Limestone |
 
 ### Audit coverage
 
 | Finding | Handled by |
 |---|---|
-| [DA-01](../audits/2026-12-20_PALETTE_AUDIT.md#da-01--page-surfaces-use-several-independent-palettes-medium) | R1 role map, R2 contract, R3 page migration |
-| [DA-02](../audits/2026-12-20_PALETTE_AUDIT.md#da-02--navigation-and-viewers-have-separate-color-and-state-paths-medium) | R1 role map, R2 contract, R3 chrome and viewers, R5 switch |
-| [DA-03](../audits/2026-12-20_PALETTE_AUDIT.md#da-03--hero-renderers-and-experiments-encode-their-own-colors-medium) | R1 art roles, R4 renderer migration |
-| [DA-04](../audits/2026-12-20_PALETTE_AUDIT.md#da-04--browser-chrome-and-the-404-retain-the-near-black-treatment-medium) | R1 role map, R2 initial paint, R3 error page, R4 browser and manifest |
-| [DA-05](../audits/2026-12-20_PALETTE_AUDIT.md#da-05--share-art-and-icons-have-a-parallel-palette-source-low) | R4 generation and asset size checks |
-
-### [ ] R6 — Verify production and keep the matrix current
-
-- [ ] After deployment, re-run the matrix against [djuppe.art](https://djuppe.art/). Confirm production colors and default/persisted behavior match the approved preview. Fetch the exact advertised share and install assets.
-- [ ] Record the production revision and results. Resolve any regressions or roll back the palette release before closing the plan.
-- [ ] Keep route coverage derived from the work registry so future projects enter both palettes’ verification matrix.
+| [DA-01](../audits/2026-12-20_PALETTE_AUDIT.md#da-01--page-surfaces-use-several-independent-palettes-medium) | R1 role map, R2 contract, R3 migration |
+| [DA-02](../audits/2026-12-20_PALETTE_AUDIT.md#da-02--navigation-and-viewers-have-separate-color-and-state-paths-medium) | R1 role map, R2 contract, R3 viewers, R4 header, R6 switch |
+| [DA-03](../audits/2026-12-20_PALETTE_AUDIT.md#da-03--hero-renderers-and-experiments-encode-their-own-colors-medium) | R1 warm-color map and Q1, R5 hero artwork |
+| [DA-04](../audits/2026-12-20_PALETTE_AUDIT.md#da-04--browser-chrome-and-the-404-retain-the-near-black-treatment-medium) | R1 role map, R2 default, R3 error page, R6 browser chrome |
+| [DA-05](../audits/2026-12-20_PALETTE_AUDIT.md#da-05--share-art-and-icons-have-a-parallel-palette-source-low) | R7 share images and icons |
 
 ## Open questions
 
-- **Q1. Which role assignments need refinement on the full-site preview?** Review the existing cream galleries with their photographs, the hero’s metal details, and transitions between homepage sections. The five reference pairs are the starting point. Record any approved adjustment during R1.
+- **Q1. Does the hero ribbon stay, and in what form?** On 2026-12-20 the ribbon appeared about 1.5 to 2.5 seconds after the page opened on a desktop connection, with the flat drawing shown until then. Options: (A) show a still of the ribbon instantly and fade into the live one, (B) a looping video recorded from the ribbon, (C) the flat drawing only, recolored, (D) no ribbon, with the copper wordmark carrying the hero. A and D are being mocked up for comparison.
+- **Q2. How does the saved palette behave?** Does the site remember a visitor's choice between visits? Does a visitor whose device is set to dark mode still start on Blue & Limestone? What does the switch say? Does the change happen instantly or with a short fade?
+- **Q3. Which roles do About and Capabilities take?** The 2026-12-20 mockups used the Hero pair for About and the Gallery pair for Capabilities, which keeps light and dark sections alternating down the homepage.
+- **Q4. What happens to the earlier drafts?** `work/djuppe-palettes.html` and `work/djuppe-palette-comparison.html` are untracked. Keep them, commit them to `plans/`, or delete them.
