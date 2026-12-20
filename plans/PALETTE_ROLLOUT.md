@@ -58,7 +58,6 @@ The [selected prototype](http://127.0.0.1:4137/palette-preview.html) established
 | File | Type | Action |
 |---|---|---|
 | [`PLAN.md`](../PLAN.md) | Historical build plan | Stays at the root, with its original contents and links. |
-| [`plans/PALETTE_ROLLOUT_CHECKLIST.md`](PALETTE_ROLLOUT_CHECKLIST.md) | Earlier draft | Moved into `plans/` and labeled superseded. Relative links were adjusted for its new location. |
 | `plans/PALETTE_ROLLOUT.md` | Open plan | Owns palette implementation progress and verification. |
 | [`audits/2026-12-20_PALETTE_AUDIT.md`](../audits/2026-12-20_PALETTE_AUDIT.md) | Completed audit | Preserves baseline findings from deployed behavior and code. |
 
@@ -67,7 +66,7 @@ The [selected prototype](http://127.0.0.1:4137/palette-preview.html) established
 | Path | Built from |
 |---|---|
 | `audits/2026-12-20_PALETTE_AUDIT.md` | The deployed baseline and local palette, route, and asset ownership inspected at `c7037b9`. |
-| `plans/PALETTE_ROLLOUT.md` | The prior checklist, prototype palette pairs, operator decisions A1–A6, and findings DA-01–DA-05. |
+| `plans/PALETTE_ROLLOUT.md` | Prototype palette pairs, operator decisions A1–A6, and findings DA-01–DA-05. |
 | `plans/README.md`, `audits/README.md` | Indexes of documents and their header statuses. |
 
 ## Phases

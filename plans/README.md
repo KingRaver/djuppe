@@ -17,4 +17,3 @@ Project plans, with progress recorded in the document that owns each rollout.
 | Plan | Path | Status |
 |---|---|---|
 | Original Djuppe implementation plan | [`../PLAN.md`](../PLAN.md) | complete (historical build plan) |
-| Earlier palette rollout checklist | [`PALETTE_ROLLOUT_CHECKLIST.md`](PALETTE_ROLLOUT_CHECKLIST.md) | superseded by [`PALETTE_ROLLOUT.md`](PALETTE_ROLLOUT.md) |
