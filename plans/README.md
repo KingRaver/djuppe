@@ -14,7 +14,7 @@ None.
 
 | Plan | Path | Status |
 |---|---|---|
-| Documentation organization | [`DOCS_REORG.md`](DOCS_REORG.md) | complete-with-open-items (live placeholder contact address and structured-data URL have no plan yet; Instagram account unconfirmed) |
+| Documentation organization | [`DOCS_REORG.md`](DOCS_REORG.md) | complete-with-open-items (live placeholder contact address has no plan yet; Instagram account unconfirmed) |
 | Djuppe site-wide palette rollout | [`PALETTE_ROLLOUT.md`](PALETTE_ROLLOUT.md) | complete-with-open-items (two deferred passes: text contrast on blue, featured-work sequence) |
 | Original Djuppe implementation plan | [`SITE_BUILD.md`](SITE_BUILD.md) | complete (historical build plan) |
 

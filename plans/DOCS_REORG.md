@@ -1,7 +1,7 @@
 # DOCS_REORG — documentation organization plan
 
 Type: plan  
-Status: complete-with-open-items (live placeholder contact address and structured-data URL have no plan yet; Instagram account unconfirmed)  
+Status: complete-with-open-items (live placeholder contact address has no plan yet; Instagram account unconfirmed)  
 Last verified: 2026-12-20 at `060ee24`, in production  
 Completed: 2026-12-20 at `060ee24`  
 Source audit: [audits/2026-12-20_DOCS_AUDIT.md](../audits/2026-12-20_DOCS_AUDIT.md)
