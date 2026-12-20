@@ -4,7 +4,7 @@
 //   BASE_URL=http://localhost:3000 PLAYWRIGHT_CORE=... node scripts/palette-preview/render.mjs
 // Filters: ROUTES=/,/work/flowers  WIDTHS=1440,390,320  PALETTES=bl,sc (add "today" for a baseline).
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
-import { PALETTES, css, followHeader } from "./map.mjs";
+import { PALETTES, PALETTE_NAMES, css, followHeader } from "./map.mjs";
 import { BASE, CHROME, GPU_ARGS, OUT, captureStill, chromium } from "./shared.mjs";
 
 const list = (name, fallback) => (process.env[name] ? process.env[name].split(",") : fallback);
@@ -103,7 +103,11 @@ async function load(browser, path, palette, width, options = {}) {
   const page = await context.newPage();
   await page.goto(BASE + path, { waitUntil: "networkidle" });
   await page.addStyleTag({ content: "html,body{scroll-behavior:auto !important}" });
-  if (palette !== "today") await page.addStyleTag({ content: css(palette) });
+  if (palette !== "today") {
+    // Surfaces already on palette roles switch by the attribute; the rest by the overrides.
+    await page.evaluate((name) => { document.documentElement.dataset.palette = name; }, PALETTE_NAMES[palette]);
+    await page.addStyleTag({ content: css(palette) });
+  }
   await page.evaluate(() => document.fonts.ready);
   // Walk the page once so reveals run and lazy photographs load.
   const height = await page.evaluate(() => document.documentElement.scrollHeight);

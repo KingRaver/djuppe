@@ -1,0 +1,189 @@
+// The one place a color is written (A12): tests/colorLiterals.test.ts fails on a color literal
+// anywhere else. Roles follow the approved role map in plans/PALETTE_ROLLOUT.md.
+//
+// Every value is sRGB. How each renderer takes it:
+// - CSS: the custom properties from paletteCss(), put in the initial document by app/layout.tsx.
+// - Satori (share images, icons): the hex string as it is. Satori resolves no custom properties.
+// - three.js: new Color(hex) or a color prop, which converts sRGB to linear itself.
+// - GLSL: each channel divided by 255 as a vec3, then srgbToLinear() in the shader.
+// - SVG: a custom property in the page, or the hex string when generated outside it.
+//
+// scripts/palette-preview/ imports this file straight into Node, so it keeps to erasable
+// TypeScript and imports nothing.
+
+export const colors = {
+  blue: "#476A87",
+  limestone: "#F1E8D2",
+  slate: "#303D46",
+  chalk: "#E8E7DF",
+  putty: "#C7C7B9",
+  violet: "#68506F",
+  lichen: "#56654F",
+  mist: "#CBD3D6",
+  // Coppers (A7, A23): each reaches 4.5:1 on the surfaces named.
+  copper: "#E4A57A", // Slate; also the soft warm glow
+  copperSienna: "#9A4A26", // Limestone and Chalk
+  copperUmber: "#7A3315", // Putty
+  copperClay: "#8C3F1E", // Mist
+  copperBlush: "#F5D6BA", // Violet and Lichen
+  copperCream: "#F8E2CC", // Blue
+} as const;
+
+export type ColorName = keyof typeof colors;
+export type Colors = Record<ColorName, string>;
+
+export type PairName = "hero" | "gallery" | "panel" | "process" | "contact";
+/** A pair, or a surface whose pair depends on the palette (A20). */
+export type SurfaceName = PairName | "about";
+export type PaletteName = "blue-limestone" | "slate-chalk";
+
+export const DEFAULT_PALETTE: PaletteName = "blue-limestone";
+
+type Definition = {
+  label: string;
+  /** The cool end of the header line and the hero heat line. */
+  cool: ColorName;
+  about: PairName;
+  pairs: Record<PairName, { bg: ColorName; text: ColorName; accent: ColorName }>;
+};
+
+const definitions: Record<PaletteName, Definition> = {
+  "blue-limestone": {
+    label: "Blue & Limestone",
+    cool: "blue",
+    about: "panel",
+    pairs: {
+      hero: { bg: "blue", text: "limestone", accent: "copperCream" },
+      gallery: { bg: "limestone", text: "slate", accent: "copperSienna" },
+      panel: { bg: "slate", text: "limestone", accent: "copper" },
+      process: { bg: "putty", text: "slate", accent: "copperUmber" },
+      contact: { bg: "lichen", text: "limestone", accent: "copperBlush" },
+    },
+  },
+  "slate-chalk": {
+    label: "Slate & Chalk",
+    cool: "violet",
+    about: "hero",
+    pairs: {
+      hero: { bg: "slate", text: "chalk", accent: "copper" },
+      gallery: { bg: "chalk", text: "slate", accent: "copperSienna" },
+      panel: { bg: "blue", text: "chalk", accent: "copperCream" },
+      process: { bg: "violet", text: "chalk", accent: "copperBlush" },
+      contact: { bg: "mist", text: "slate", accent: "copperClay" },
+    },
+  },
+};
+
+const channels = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+
+/** Moves `from` toward `to` by `amount` (0 to 1) in sRGB. */
+function mix(from: string, to: string, amount: number) {
+  const end = channels(to);
+  return `#${channels(from)
+    .map((value, i) => Math.round(value + (end[i] - value) * amount).toString(16).padStart(2, "0"))
+    .join("")}`;
+}
+
+function luminance(hex: string) {
+  const [r, g, b] = channels(hex)
+    .map((value) => value / 255)
+    .map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** WCAG contrast ratio between two opaque hex colors. */
+export function contrast(a: string, b: string) {
+  const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (high + 0.05) / (low + 0.05);
+}
+
+/** Secondary text: the text color taken as far toward the background as 4.6:1 allows. */
+function mutedText(text: string, bg: string) {
+  let muted = text;
+  for (let step = 0; step <= 60; step++) {
+    const candidate = mix(text, bg, step / 100);
+    if (contrast(candidate, bg) >= 4.6) muted = candidate;
+  }
+  return muted;
+}
+
+const fade = (color: string, percent: number) => `color-mix(in srgb, ${color} ${percent}%, transparent)`;
+
+/** The custom properties a surface hands to everything inside it. */
+function surfaceRoles({ bg, text, muted, accent }: Pair) {
+  return {
+    "--surface-bg": bg,
+    "--surface-text": text,
+    "--surface-muted": muted,
+    "--surface-link": text,
+    "--surface-accent": accent, // section labels, hover text, current page
+    "--surface-focus": accent,
+    "--surface-selected": accent, // the marked control in a set
+    "--surface-active-text": text,
+    "--surface-active-accent": accent,
+    "--surface-active-rule": fade(accent, 70),
+    "--surface-separator": fade(text, 24),
+    "--surface-control-border": fade(text, 45),
+    "--surface-hover-fill": fade(text, 8),
+    "--surface-inverse-bg": text, // filled hover and focus, text selection
+    "--surface-inverse-text": bg,
+    "--surface-photo": mix(bg, text, 0.08),
+    "--surface-backdrop": mix(bg, "#000000", 0.2), // behind the full-frame viewer
+  };
+}
+
+export type Pair = { bg: string; text: string; muted: string; accent: string };
+export type Palette = {
+  label: string;
+  pairs: Record<PairName, Pair>;
+  /** Custom properties for the document as a whole. */
+  root: Record<string, string>;
+  surfaces: Record<SurfaceName, ReturnType<typeof surfaceRoles>>;
+};
+
+/** Both palettes, resolved from the named colors. */
+export function createPalettes(source: Colors = colors): Record<PaletteName, Palette> {
+  const resolve = ({ label, cool, about, pairs: names }: Definition): Palette => {
+    const pairs = Object.fromEntries(
+      Object.entries(names).map(([name, { bg, text, accent }]) => [
+        name,
+        { bg: source[bg], text: source[text], muted: mutedText(source[text], source[bg]), accent: source[accent] },
+      ]),
+    ) as Record<PairName, Pair>;
+    const surfaces = Object.fromEntries(
+      Object.entries({ ...pairs, about: pairs[about] }).map(([name, pair]) => [name, surfaceRoles(pair)]),
+    ) as Palette["surfaces"];
+    const root = {
+      "--palette-glow": source.copper,
+      "--palette-cool": source[cool],
+      "--palette-scrollbar-thumb": pairs.panel.bg,
+      "--palette-scrollbar-track": pairs.gallery.bg,
+    };
+    return { label, pairs, root, surfaces };
+  };
+  return {
+    "blue-limestone": resolve(definitions["blue-limestone"]),
+    "slate-chalk": resolve(definitions["slate-chalk"]),
+  };
+}
+
+const rule = (selector: string, properties: Record<string, string>) =>
+  `${selector}{${Object.entries(properties).map(([name, value]) => `${name}:${value}`).join(";")}}`;
+
+/**
+ * The stylesheet for both palettes. The default applies with no attribute at all; the other
+ * takes over when <html data-palette> names it. An element opts in with data-surface.
+ */
+export function paletteCss(palettes = createPalettes()) {
+  const names = [DEFAULT_PALETTE, ...(Object.keys(palettes) as PaletteName[]).filter((name) => name !== DEFAULT_PALETTE)];
+  return names
+    .flatMap((name) => {
+      const { root, surfaces } = palettes[name];
+      const scope = name === DEFAULT_PALETTE ? "" : `:root[data-palette="${name}"]`;
+      return [
+        rule(scope || ":root", root),
+        ...Object.entries(surfaces).map(([surface, roles]) => rule(`${scope} [data-surface="${surface}"]`.trim(), roles)),
+      ];
+    })
+    .join("\n");
+}

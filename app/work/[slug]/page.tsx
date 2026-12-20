@@ -56,7 +56,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </Link>
         </div>
         <FeaturedWork work={project} detail />
-        <div className="project-page-footer">
+        <div className="project-page-footer" data-surface="panel">
           <div className="container-wide"><SiteFooter /></div>
         </div>
       </main>
@@ -147,7 +147,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </div>
       </Link>
 
-      <div className="project-page-footer">
+      <div className="project-page-footer" data-surface="panel">
         <div className="container-wide"><SiteFooter /></div>
       </div>
     </main>

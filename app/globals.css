@@ -46,6 +46,11 @@ body {
   color: var(--ink);
 }
 
+[data-surface] ::selection {
+  background: var(--surface-inverse-bg);
+  color: var(--surface-inverse-text);
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -1529,8 +1534,9 @@ a {
   justify-content: space-between;
   margin-top: 8rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-  color: #858b89;
+  border-top: 1px solid var(--surface-separator, var(--line));
+  /* The fallbacks cover the homepage, whose contact section takes no surface until R3. */
+  color: var(--surface-muted, #858b89);
 }
 
 .project-page {
@@ -1777,8 +1783,8 @@ a {
 
 .project-page-footer {
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
-  background: #0c0e0f;
-  color: var(--white);
+  background: var(--surface-bg);
+  color: var(--surface-text);
 }
 
 .project-page-footer .site-footer {

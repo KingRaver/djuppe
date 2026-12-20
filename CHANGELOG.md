@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- **The site now has one palette source, the first build step of the color rollout.** Blue & Limestone is set as the default in the page itself, and a test fails when a color is typed anywhere else, apart from listed exceptions and files still waiting to move. Project-page footers are the first to use it, so they turn slate. The rest of the site keeps its current colors for now.
 - **The new colors are approved for every page, ahead of the build.** Blue & Limestone and Slate & Chalk now have a color for every surface and interaction state, with copper accents, including a pale copper on blue and green. A preview tool applies either palette to the real pages for review and capture, and the approved captures are kept with the plan. The live site's colors are unchanged.
 - **The site-wide palette rollout has a plan and baseline audit.** The plan covers Blue & Limestone and Slate & Chalk, keeps copper warmth as accents in both, and requires approval of the palette on every surface before the build starts.
 - **Flowers** brings 11 original photographs to the portfolio, from the workbench to a terrace above the sea. The homepage entry leads with a waterfront photograph that opens the gallery.

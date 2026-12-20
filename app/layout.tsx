@@ -2,7 +2,10 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Navigation } from "@/components/Navigation";
 import { site } from "@/data/site";
+import { DEFAULT_PALETTE, paletteCss } from "./_palette/palette";
 import "./globals.css";
+
+const palette = paletteCss();
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -42,8 +45,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-palette={DEFAULT_PALETTE}>
       <body>
+        {/* React hoists this into the head, so the roles exist at first paint. */}
+        <style href="palette" precedence="palette">{palette}</style>
         <a
           href="#main-content"
           className="fixed left-4 top-3 z-200 -translate-y-20 bg-white px-4 py-3 font-mono text-xs text-black focus:translate-y-0"
