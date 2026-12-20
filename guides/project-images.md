@@ -8,9 +8,11 @@ Image files go in `public/images/projects/`. Name files `project-slug-01`, `proj
 
 The `featuredWorks` entries use `photos` with the source width, height and alt text. The first photo leads the project. Later photos appear below it, each at its saved aspect ratio with an optional caption.
 
-Steel and stone uses `stone-displays-01.jpg` for frame 55 and `steel-and-stone-NN.webp` for the other frames, where `NN` is the contact sheet number. Edit the four groups and saved image dimensions in `data/steelAndStone.ts`.
+Steel and stone uses `stone-displays-01.jpg` for frame 55 and full-resolution `steel-and-stone-NN.jpg` files for the other frames, where `NN` is the contact sheet number. Edit the five groups and saved image dimensions in `data/steelAndStone.ts`.
 
 Workshop & fabrication uses full-resolution `workshop-and-fabrication-NN.jpg` files. Keep the original frame number, including the leading zero for 01 and 02. Set the dimensions, caption and alt text in `data/workshopAndFabrication.ts`.
+
+Sculpture & light keeps the `white-folded-sculpture` slug. It uses full-resolution `white-folded-sculpture-NN.jpg` files, where `01` is the lead and the others are contact sheet numbers. Set the photos and `detailRows` in `data/projects.ts`.
 
 Flowers uses full-resolution `flowers-NN.jpg` files. Set the dimensions, caption and alt text in `data/flowers.ts`.
 

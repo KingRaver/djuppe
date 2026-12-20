@@ -1,6 +1,7 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { GalleryFrame } from "@/components/ui/GalleryFrame";
-import type { FeaturedWork as Work } from "@/data/projects";
+import type { FeaturedWork as Work, GalleryPhoto } from "@/data/projects";
 import styles from "./FeaturedWork.module.css";
 
 const featuredSizes: Record<Work["layout"], string> = {
@@ -8,6 +9,32 @@ const featuredSizes: Record<Work["layout"], string> = {
   portrait: "(max-width: 640px) calc(100vw - 36px), (max-width: 1220px) 45vw, 550px",
   wide: "(max-width: 640px) calc(100vw - 36px), (max-width: 900px) calc(100vw - 48px), (max-width: 1136px) calc(100vw - 112px), 1024px",
 };
+
+const ratio = (photo: GalleryPhoto) => photo.width / photo.height;
+
+// Columns follow the photo ratios so every photograph in a row has the same height.
+function detailRow(photos: GalleryPhoto[]) {
+  const total = photos.reduce((sum, photo) => sum + ratio(photo), 0);
+
+  return (
+    <div
+      key={photos[0].src}
+      className={styles.row}
+      style={{ "--columns": photos.map((photo) => `minmax(0, ${ratio(photo)}fr)`).join(" ") } as CSSProperties}
+    >
+      {photos.map((photo) => {
+        const share = ratio(photo) / total;
+        return (
+          <GalleryFrame
+            key={photo.src}
+            photo={photo}
+            sizes={`(max-width: 640px) calc(100vw - 36px), (max-width: 1472px) ${Math.ceil(share * 92)}vw, ${Math.ceil(share * 1360)}px`}
+          />
+        );
+      })}
+    </div>
+  );
+}
 
 export function FeaturedWork({ work, detail = false }: { work: Work; detail?: boolean }) {
   const [lead, ...details] = work.photos;
@@ -44,9 +71,10 @@ export function FeaturedWork({ work, detail = false }: { work: Work; detail?: bo
       </div>
       {detail && details.length > 0 && (
         <div className={styles.details}>
-          {details.map((photo) => (
-            <GalleryFrame key={photo.src} photo={photo} sizes="(max-width: 640px) calc(100vw - 36px), 45vw" />
-          ))}
+          {(work.detailRows ?? [details.length]).map((count, index, counts) => {
+            const start = counts.slice(0, index).reduce((sum, size) => sum + size, 0);
+            return detailRow(details.slice(start, start + count));
+          })}
         </div>
       )}
     </article>

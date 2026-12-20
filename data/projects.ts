@@ -161,6 +161,8 @@ export type FeaturedWork = {
   category: string;
   layout: "landscape" | "portrait" | "wide";
   photos: [GalleryPhoto, ...GalleryPhoto[]];
+  /** How many detail photographs sit side by side in each row of the project page. */
+  detailRows?: number[];
   /** Makes the homepage lead photograph itself a link to the project. */
   linkLead?: boolean;
 };
@@ -168,8 +170,8 @@ export type FeaturedWork = {
 export const featuredWorks: FeaturedWork[] = [
   {
     slug: "white-folded-sculpture",
-    title: "White folded sculpture",
-    description: "A folded white form rises from a rough stone base. Gallery light casts a long shadow across the floor.",
+    title: "Sculpture & light",
+    description: "Shadow, glow and reflection, shaped by the room around each piece.",
     category: "Sculpture",
     layout: "landscape",
     photos: [
@@ -179,7 +181,43 @@ export const featuredWorks: FeaturedWork[] = [
         width: 2048,
         height: 1536,
       },
+      {
+        src: "/images/projects/white-folded-sculpture-07.jpg",
+        caption: "07 / Lit frame",
+        alt: "A tall black door standing open in a lit frame on a gallery floor",
+        width: 1536,
+        height: 2048,
+      },
+      {
+        src: "/images/projects/white-folded-sculpture-17.jpg",
+        caption: "17 / Silver disc",
+        alt: "A large disc covered in crumpled silver foil, standing in front of scaffolding",
+        width: 1152,
+        height: 2048,
+      },
+      {
+        src: "/images/projects/white-folded-sculpture-37.jpg",
+        caption: "37 / Red sign",
+        alt: "A tall red illuminated sign lighting the corner of a room",
+        width: 1536,
+        height: 2048,
+      },
+      {
+        src: "/images/projects/white-folded-sculpture-16.jpg",
+        caption: "16 / Orange room",
+        alt: "A faceted orange room with framed works on the walls and objects arranged on a tiled floor",
+        width: 2048,
+        height: 1536,
+      },
+      {
+        src: "/images/projects/white-folded-sculpture-13.jpg",
+        caption: "13 / Wall recess",
+        alt: "A small lamp stands beside a lit recess in the wall of the faceted room",
+        width: 1152,
+        height: 2048,
+      },
     ],
+    detailRows: [3, 2],
   },
   {
     slug: "illuminated-lattice",

@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- **Steel and stone has three more photographs and sharper ones throughout.** A new “Tables and handrail” section shows a tread-plate table, a courtyard of tables and frames, and a stair handrail. Ten photographs that were small review copies are now full size.
+- **The first work is now Sculpture & light, with a gallery.** Five photographs join the white folded sculpture on its project page: a lit door frame, a silver disc, a red sign and two views of an orange room. The page keeps its web address.
 - **The palettes are checked on the live site.** Both match the approved colors on djuppe.art. A new script repeats the color, saved-choice, share image and icon checks, and picks up newly published projects on its own.
 - **Visitors can switch between Blue & Limestone and Slate & Chalk.** Two swatches in the site header, the phone menu and the gallery headers change the whole page with a short fade, or instantly for reduced motion. The choice is remembered in the visitor's browser, and every first visit opens on Blue & Limestone. The browser toolbar and installed app take the palette's panel color in place of near-black. On wide gallery pages, the section links move to the middle of the header to make room.
 - **The palette preview includes the approved swatches.** They can be tried in the desktop header, phone menu, and gallery headers before the public switch is built.

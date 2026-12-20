@@ -18,6 +18,7 @@ const sizes = {
     "(max-width: 660px) 65vw, (max-width: 1222px) 21vw, 256px",
   ],
   stands: "(max-width: 900px) 44vw, (max-width: 1493px) 20vw, 294px",
+  rail: "(max-width: 660px) 90vw, (max-width: 1493px) 35vw, 520px",
   table: "(max-width: 660px) 90vw, (max-width: 1244px) 44vw, 542px",
 };
 
@@ -45,7 +46,7 @@ export function SteelAndStone() {
             <section
               key={section.id}
               id={section.id}
-              data-surface={section.id === "stands" ? "panel" : undefined}
+              data-surface={section.id === "stands" || section.id === "rail" ? "panel" : undefined}
               aria-labelledby={`${section.id}-title`}
             >
               <div className={styles.section}>
