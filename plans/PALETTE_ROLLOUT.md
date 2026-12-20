@@ -34,6 +34,7 @@ Source audit: [audits/2026-12-20_PALETTE_AUDIT.md](../audits/2026-12-20_PALETTE_
 | A17 | 2026-12-20 | **Reduced-motion and no-WebGL visitors see the same still (Q5).** The flat ribbon drawing is retired, so every visitor sees one ribbon shape. |
 | A18 | 2026-12-20 | **Palette switch behavior (Q2).** The visitor's choice is remembered between visits, stored only in their browser as the palette name. Every first visit opens on Blue & Limestone, whatever the device's dark-mode setting. The switch is two small color swatches with the active one marked, and the full palette names as their accessible names. Switching fades the colors over about a third of a second, and is instant for reduced motion. |
 | A19 | 2026-12-20 | **The palette drafts and the selected prototype are kept together in `research/palette/` (Q4).** They are what was explored before the palette was chosen, so they belong in `research/`, not `plans/`. |
+| A20 | 2026-12-20 | **About and Capabilities (Q3).** Blue & Limestone: About is Slate with Limestone text, and Capabilities is Limestone with Slate text. Slate & Chalk: About is Slate with Chalk text, and Capabilities is Chalk with Slate text. |
 
 ## Folder purposes
 
@@ -143,7 +144,7 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
 - [x] Choose between a flat five-color palette and keeping warmth.
   - Verified: 2026-12-20. Operator compared flat and warmth-kept versions of both palettes on the live site in a test browser, then chose warmth kept for both (A7).
 - [ ] Build a repeatable preview tool under `scripts/`, outside the documentation folders. It applies either palette to the real pages without changing the components, covers every route and state in the matrix, and captures both palettes at 1440 px and 390 px. The 2026-12-20 mockup script is the starting point, but it covered only the main page surfaces, so it needs extending.
-- [ ] Assign a palette role in both palettes to every surface and state: the seven homepage sections, the three project templates, the gallery and project-panel blocks, both viewers and their backdrops, the mobile menu, the 404, photo surrounds, placeholder art for works without photos, section labels, links, focus rings, hover, active and selected states, and separators. About and Capabilities need assignments (Q3). Bring each unclear case to the operator (A9). (DA-01, DA-02, DA-04)
+- [ ] Assign a palette role in both palettes to every surface and state: the seven homepage sections, the three project templates, the gallery and project-panel blocks, both viewers and their backdrops, the mobile menu, the 404, photo surrounds, placeholder art for works without photos, section labels, links, focus rings, hover, active and selected states, and separators. About and Capabilities are assigned (A20). Bring each unclear case to the operator (A9). (DA-01, DA-02, DA-04)
 - [ ] Map every current warm color to a palette-matched accent role. Cover the focus ring, the line under the header, the peach labels on dark panels, the Process curve, the Material Intelligence stage light, the Contact glow and the gallery accents. Approve the copper values per surface. (A7, DA-03)
 - [x] Mock up the hero options for Q1 and record the operator's choice.
   - Verified: 2026-12-20. Operator compared today's load, a still-first load and no ribbon in the test browser, including a simulated slow phone, and chose the still-first load (A16).
@@ -151,7 +152,7 @@ Run it on the exact build under review. Until the switch exists, use the R1 prev
   - Verified: 2026-12-20. Operator chose the same still for both, retiring the flat drawing (A17).
 - [ ] Approve the ribbon's palette treatment in both palettes.
 - [ ] The operator approves the full palette for the whole site from the preview captures. Record the approved role map and any exceptions in this plan.
-- **Done when:** every surface and state in the matrix has an approved role in both palettes, Q3 is answered, and the approval is recorded with its captures.
+- **Done when:** every surface and state in the matrix has an approved role in both palettes and the approval is recorded with its captures.
 
 ### [ ] R2 — Establish the shared palette contract
 
@@ -228,6 +229,6 @@ These sit outside the phase sequence and wait on the operator (A13).
 
 - **Q1. Does the hero ribbon stay, and in what form?** *Answered 2026-12-20: it stays, with a still-first load (A16).* On a desktop connection the ribbon appeared about 1.5 to 2.5 seconds after the page opened. On a simulated slow phone, today's site showed the flat drawing for 2.5 to 5 seconds before swapping to the differently shaped live ribbon. The still-first mockup showed the ribbon from the first frame with no visible hand-off.
 - **Q2. How does the saved palette behave?** *Answered 2026-12-20 (A18):* the choice is remembered between visits, every first visit opens on Blue & Limestone, the switch is two color swatches, and the change fades briefly except under reduced motion.
-- **Q3. Which roles do About and Capabilities take?** The 2026-12-20 mockups used the Hero pair for About and the Gallery pair for Capabilities, which keeps light and dark sections alternating down the homepage.
+- **Q3. Which roles do About and Capabilities take?** *Answered 2026-12-20 (A20):* chosen in the test browser from three options. Blue & Limestone takes About in Slate and Capabilities in Limestone. Slate & Chalk takes About in Slate and Capabilities in Chalk.
 - **Q4. What happens to the earlier drafts?** *Answered 2026-12-20 (A19):* the two drafts and the selected prototype are committed together in `research/palette/`.
 - **Q5. What do reduced-motion and no-WebGL visitors see?** *Answered 2026-12-20: the same still as the first-paint image (A17).* The differently shaped flat drawing is retired.
