@@ -8,7 +8,9 @@ Project plans, with progress recorded in the document that owns each rollout.
 
 ## Open
 
-None.
+| Plan | Path | Status |
+|---|---|---|
+| Documentation organization | [`DOCS_REORG.md`](DOCS_REORG.md) | open |
 
 ## Closed
 
