@@ -1,6 +1,9 @@
+import { colors } from "../_palette/palette";
+
 // Each ellipse turns a little further along the same curve. Rendering the SVG
 // at twice its display size keeps the fine lines smooth at intersections.
 export function filament() {
+  const stops = [colors.mist, colors.chalk, colors.limestone, colors.copper, colors.copperBlush];
   const loops = Array.from({ length: 62 }, (_, index) => {
     const t = index / 61;
     const angle = 2.64 * t - 1.32;
@@ -16,11 +19,11 @@ export function filament() {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="-200 -200 400 400">
     <defs>
       <linearGradient id="wire" x2=".4" y2="1">
-        <stop stop-color="#99b4c4"/>
-        <stop offset=".25" stop-color="#f0f6ea"/>
-        <stop offset=".5" stop-color="#ebe0ca"/>
-        <stop offset=".75" stop-color="#df7f4d"/>
-        <stop offset="1" stop-color="#ffbd7e"/>
+        <stop stop-color="${stops[0]}"/>
+        <stop offset=".25" stop-color="${stops[1]}"/>
+        <stop offset=".5" stop-color="${stops[2]}"/>
+        <stop offset=".75" stop-color="${stops[3]}"/>
+        <stop offset="1" stop-color="${stops[4]}"/>
       </linearGradient>
     </defs>
     <g transform="rotate(-24)" stroke="url(#wire)" fill="none">${loops.join("")}</g>

@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
+import { alpha } from "@/app/_palette/palette";
 import { filament } from "./_brand/filament";
 import { brandFonts } from "./_brand/fonts";
-import { brand, display, grain, mono, scanlines } from "./_brand/tokens";
+import { brand, display, mono, scanlines } from "./_brand/tokens";
 
 export const alt = "DJUPPE — Form follows fascination.";
 export const size = { width: 1200, height: 630 };
@@ -18,7 +19,7 @@ export default async function OpenGraphImage() {
           height: "100%",
           display: "flex",
           position: "relative",
-          background: brand.ink,
+          background: brand.bg,
           fontFamily: mono,
         }}
       >
@@ -26,21 +27,21 @@ export default async function OpenGraphImage() {
         <div
           style={{
             ...FILL,
-            background: `radial-gradient(circle at 79% 58%, rgba(215,91,42,0.62) 0%, rgba(168,66,30,0.26) 22%, rgba(27,31,34,0.10) 46%, rgba(7,9,10,0) 66%)`,
+            background: `radial-gradient(circle at 79% 58%, ${alpha(brand.copper, 0.55)} 0%, ${alpha(brand.copper, 0.2)} 24%, ${alpha(brand.copper, 0)} 64%)`,
           }}
         />
-        {/* Quench blue on the cold side, so the frame reads as tempered rather than merely orange. */}
+        {/* A slate corner on the cold side, so the frame reads as tempered rather than flat. */}
         <div
           style={{
             ...FILL,
-            background: `radial-gradient(circle at 6% 4%, rgba(71,106,135,0.30) 0%, rgba(7,9,10,0) 48%)`,
+            background: `radial-gradient(circle at 6% 4%, ${alpha(brand.cool, 0.55)} 0%, ${alpha(brand.cool, 0)} 50%)`,
           }}
         />
         {/* Drawing-board grid — the engineering half of "engineering × alchemy". */}
         <div
           style={{
             ...FILL,
-            background: `repeating-linear-gradient(90deg, rgba(217,221,220,0.055) 0px, rgba(217,221,220,0.055) 1px, rgba(0,0,0,0) 1px, rgba(0,0,0,0) 60px), repeating-linear-gradient(180deg, rgba(217,221,220,0.055) 0px, rgba(217,221,220,0.055) 1px, rgba(0,0,0,0) 1px, rgba(0,0,0,0) 60px)`,
+            background: `repeating-linear-gradient(90deg, ${alpha(brand.text, 0.06)} 0px, ${alpha(brand.text, 0.06)} 1px, ${alpha(brand.text, 0)} 1px, ${alpha(brand.text, 0)} 60px), repeating-linear-gradient(180deg, ${alpha(brand.text, 0.06)} 0px, ${alpha(brand.text, 0.06)} 1px, ${alpha(brand.text, 0)} 1px, ${alpha(brand.text, 0)} 60px)`,
           }}
         />
         <div style={{ ...FILL, background: scanlines, opacity: 0.5 }} />
@@ -62,11 +63,11 @@ export default async function OpenGraphImage() {
               alignItems: "center",
               fontSize: 17,
               letterSpacing: 6,
-              color: brand.steel,
+              color: brand.muted,
             }}
           >
             <div style={{ display: "flex", alignItems: "center" }}>
-              <div style={{ width: 10, height: 10, background: brand.ember, marginRight: 16 }} />
+              <div style={{ width: 10, height: 10, background: brand.copper, marginRight: 16 }} />
               <span>DJUPPE / FABRICATION STUDIO</span>
             </div>
             <span>LISBON / PT</span>
@@ -86,7 +87,7 @@ export default async function OpenGraphImage() {
                   justifyContent: "center",
                   lineHeight: 1.02,
                   letterSpacing: -5,
-                  color: brand.white,
+                  color: brand.text,
                 }}
               >
                 <span>FORM FOLLOWS</span>
@@ -97,11 +98,11 @@ export default async function OpenGraphImage() {
                   style={{
                     width: 96,
                     height: 3,
-                    background: `linear-gradient(90deg, ${brand.ember} 0%, rgba(215,91,42,0) 100%)`,
+                    background: `linear-gradient(90deg, ${brand.copper} 0%, ${alpha(brand.copper, 0)} 100%)`,
                     marginRight: 22,
                   }}
                 />
-                <span style={{ fontSize: 21, letterSpacing: 1, color: brand.silver }}>
+                <span style={{ fontSize: 21, letterSpacing: 1, color: brand.text }}>
                   Engineered by force. Finished by instinct.
                 </span>
               </div>
@@ -124,15 +125,13 @@ export default async function OpenGraphImage() {
               alignItems: "center",
               fontSize: 16,
               letterSpacing: 5,
-              color: brand.steel,
+              color: brand.muted,
             }}
           >
             <span>ENGINEERING × ALCHEMY</span>
-            <span style={{ color: brand.silver }}>DJUPPE.ART</span>
+            <span style={{ color: brand.text }}>DJUPPE.ART</span>
           </div>
         </div>
-
-        <img src={grain(0.045, 0.22)} width={1200} height={630} style={{ ...FILL }} alt="" />
       </div>
     ),
     { ...size, fonts: await brandFonts() },
