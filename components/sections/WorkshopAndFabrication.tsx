@@ -48,7 +48,7 @@ export function WorkshopAndFabrication() {
             <section
               key={id}
               id={id}
-              className={id === "stands" || id === "objects" ? gallery.slate : undefined}
+              data-surface={id === "stands" || id === "objects" ? "panel" : undefined}
               aria-labelledby={`${id}-title`}
             >
               <div className={`${gallery.wrap} ${styles.grid} ${styles[id]}`}>

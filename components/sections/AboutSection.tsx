@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function AboutSection() {
   return (
-    <section id="about" className="about-section" aria-labelledby="about-title">
+    <section id="about" className="about-section" data-surface="about" aria-labelledby="about-title">
       <div className="about-grid container-wide">
         <Reveal className="portrait is-photographic">
           <Image

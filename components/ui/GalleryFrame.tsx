@@ -49,7 +49,7 @@ export function GalleryFrame({ photo, sizes, eager, link }: GalleryFrameProps) {
           View full frame <span aria-hidden="true">↗</span>
         </a>
       </figcaption>
-      <dialog ref={dialog} className={styles.dialog} aria-label="Full-frame photograph">
+      <dialog ref={dialog} className={styles.dialog} data-surface="panel" aria-label="Full-frame photograph">
         <form method="dialog" className={styles.controls}>
           <button type="submit" className="mono">Close</button>
         </form>

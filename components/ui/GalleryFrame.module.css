@@ -8,7 +8,7 @@
   display: block;
   width: 100%;
   height: auto;
-  background: #22211f;
+  background: var(--surface-photo);
 }
 
 .caption {
@@ -43,14 +43,13 @@
   max-height: calc(100dvh - 24px);
   margin: auto;
   padding: 12px;
-  border: 1px solid #625b53;
-  background: #181714;
-  color: #eeece5;
+  border: 1px solid var(--surface-control-border);
   overflow: auto;
 }
 
 .dialog::backdrop {
-  background: rgb(8 8 7 / 92%);
+  background: var(--surface-backdrop);
+  opacity: 0.94;
 }
 
 .dialog img {
@@ -72,6 +71,10 @@
 .controls button {
   min-height: 44px;
   padding: 0.3rem 0.8rem;
-  border: 1px solid #625b53;
+  border: 1px solid var(--surface-control-border);
   cursor: pointer;
+}
+
+.controls button:hover {
+  color: var(--surface-accent);
 }

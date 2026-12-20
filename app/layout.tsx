@@ -46,12 +46,13 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" data-palette={DEFAULT_PALETTE}>
-      <body>
+      <body data-surface="hero">
         {/* React hoists this into the head, so the roles exist at first paint. */}
         <style href="palette" precedence="palette">{palette}</style>
         <a
           href="#main-content"
-          className="fixed left-4 top-3 z-200 -translate-y-20 bg-white px-4 py-3 font-mono text-xs text-black focus:translate-y-0"
+          className="skip-link fixed left-4 top-3 z-200 -translate-y-20 px-4 py-3 font-mono text-xs focus:translate-y-0"
+          data-surface="gallery"
         >
           Skip to content
         </a>

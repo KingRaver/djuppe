@@ -17,6 +17,7 @@ export function FeaturedWork({ work, detail = false }: { work: Work; detail?: bo
     <article
       className={styles.work}
       data-layout={work.layout}
+      data-surface={work.layout === "wide" ? "gallery" : "panel"}
       aria-labelledby={`${work.slug}-title`}
     >
       <div className={styles.layout}>

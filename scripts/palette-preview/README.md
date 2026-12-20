@@ -2,13 +2,13 @@
 
 Type: guide  
 Status: open  
-Last verified: 2026-12-20 at `304efe0` plus the R2 changes
+Last verified: 2026-12-20 at `35ab00c` plus the R3 changes
 
-The R1 preview tool for [the palette rollout plan](../../plans/PALETTE_ROLLOUT.md). It applies either palette to the real pages with injected CSS, without changing any component. It applies [the approved role map](../../plans/PALETTE_ROLLOUT.md#approved-role-map).
+The R1 preview tool for [the palette rollout plan](../../plans/PALETTE_ROLLOUT.md). It shows either palette on the real pages, following [the approved role map](../../plans/PALETTE_ROLLOUT.md#approved-role-map). Since R3 the pages take their colors from the site itself, and the tool adds CSS only for what later phases still own.
 
 | File | What it does |
 |---|---|
-| `map.mjs` | The role map: which pair each surface and state takes, and the CSS for it. Change a role here. |
+| `map.mjs` | The CSS for what is not yet on palette roles: the header (R4) and the Material Intelligence specimen (R5). Roles themselves live in `app/_palette/palette.ts`. |
 | `render.mjs` | Headless captures of every route and state in the plan's matrix, in both palettes, at 1440, 390 and 320 px. Writes `out/index.html` (side by side), `out/contrast.json`, and checks direct image links with JavaScript off. |
 | `live.mjs` | A visible test window with a switcher: palettes (keys 1–3), jumps to sections and pages, a copper finder (c outlines, n steps through), a phone-width button, the still-first load beside today's, slow-phone simulation (s), replay (r) and hide (h). |
 | `shared.mjs` | Browser setup and the ribbon still used by both. |
@@ -25,7 +25,7 @@ BASE_URL=http://localhost:3123 PLAYWRIGHT_CORE=/path/to/node_modules/playwright-
 PLAYWRIGHT_CORE=/path/to/node_modules/playwright-core/index.mjs node scripts/palette-preview/live.mjs
 ```
 
-Without `BASE_URL` both scripts read `https://djuppe.art`. To narrow a run, set `ROUTES=/,/work/flowers`, `WIDTHS=390` or `PALETTES=bl`. Add `today` to `PALETTES` for a baseline.
+Without `BASE_URL` both scripts read `https://djuppe.art`, which shows the palettes only as far as the released phases go. To narrow a run, set `ROUTES=/,/work/flowers`, `WIDTHS=390` or `PALETTES=bl`. Add `today` to `PALETTES` for a baseline.
 
 ## What the captures do not show
 
@@ -33,4 +33,4 @@ Without `BASE_URL` both scripts read `https://djuppe.art`. To narrow a run, set 
 - **Still-first ribbon.** Simulated until R5, including the reduced-motion and no-WebGL captures.
 - **Contrast check.** It covers text against flat backgrounds and gradients' base colors. Text over photographs, and the header, are judged by eye.
 
-Since R2 the colors come from [`app/_palette/palette.ts`](../../app/_palette/palette.ts), which Node reads directly (22.18 or later; a module-type warning is expected). Surfaces already on palette roles follow `<html data-palette>`, which both scripts set. The overrides cover the rest until R3 to R6 move them over.
+Since R2 the colors come from [`app/_palette/palette.ts`](../../app/_palette/palette.ts), which Node reads directly (22.18 or later; a module-type warning is expected). The pages follow `<html data-palette>`, which both scripts set.

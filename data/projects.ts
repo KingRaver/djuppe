@@ -43,7 +43,7 @@ export type Project = {
 };
 
 // Add real images as `src: "/images/projects/project-slug-01.webp"`.
-// The procedural `variant` remains available as a loading/fallback treatment.
+// An entry without one shows the palette's stand-in; `variant` only names it in the corner mark.
 export const projects: Project[] = [
   {
     slug: "observation-tower",

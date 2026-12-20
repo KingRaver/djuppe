@@ -71,7 +71,7 @@ export function Hero() {
   );
 
   return (
-    <section ref={sectionRef} className="hero" aria-labelledby="hero-title" onPointerMove={handlePointer}>
+    <section ref={sectionRef} className="hero" data-surface="hero" aria-labelledby="hero-title" onPointerMove={handlePointer}>
       <ForgeFallback dimmed={sceneReady} />
       {canRenderWebGL && (
         <motion.div className="hero-scene" aria-hidden="true" style={reduceMotion ? undefined : { y: sceneY }}>

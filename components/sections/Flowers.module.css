@@ -1,6 +1,5 @@
 .flowers {
   --gap: clamp(16px, 1.8vw, 32px);
-  --on-slate: #fff1d6;
   --arrow-size: 18px;
 }
 
@@ -76,7 +75,7 @@
 }
 
 .flowers footer > div {
-  border-top: 1px solid #fff1d666;
+  border-top: 1px solid var(--surface-separator);
 }
 
 @media (max-width: 660px) {

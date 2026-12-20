@@ -14,7 +14,7 @@ export function SelectedWorks() {
 
       {featuredWorks.map((work) => <FeaturedWork key={work.slug} work={work} />)}
 
-      <div className={`works ${styles.archive}`}>
+      <div className="works" data-surface="gallery">
         <div className="container-wide">
           {observationTower && (
             <article className="project-feature">
@@ -42,7 +42,7 @@ export function SelectedWorks() {
               <Link className="project-link" href={`/work/${quintaMiraRio.slug}`} aria-label={`View ${quintaMiraRio.title}`}>
                 <ProjectMedia visual={quintaMiraRio.images[0]} sizes="(max-width: 900px) 100vw, 67vw" label={`${quintaMiraRio.number} / ${quintaMiraRio.year}`} />
               </Link>
-              <div className="measured-copy">
+              <div className="measured-copy" data-surface="panel">
                 <p className="section-kicker">Exposed site / sound</p>
                 <Link href={`/work/${quintaMiraRio.slug}`}><h3 className="project-title">{quintaMiraRio.title}</h3></Link>
                 <p>{quintaMiraRio.description}</p>

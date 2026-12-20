@@ -129,6 +129,7 @@ function surfaceRoles({ bg, text, muted, accent }: Pair) {
     "--surface-inverse-text": bg,
     "--surface-photo": mix(bg, text, 0.08),
     "--surface-backdrop": mix(bg, "#000000", 0.2), // behind the full-frame viewer
+    "--surface-shade": mix(bg, "#000000", 0.3), // the hero's vignette and scanlines
   };
 }
 
@@ -156,6 +157,9 @@ export function createPalettes(source: Colors = colors): Record<PaletteName, Pal
     const root = {
       "--palette-glow": source.copper,
       "--palette-cool": source[cool],
+      // The hero heat line runs from copper through limestone into the palette's cool color.
+      "--palette-heat-warm": source.copperSienna,
+      "--palette-heat-light": source.limestone,
       "--palette-scrollbar-thumb": pairs.panel.bg,
       "--palette-scrollbar-track": pairs.gallery.bg,
     };
