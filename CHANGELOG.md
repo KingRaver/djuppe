@@ -20,6 +20,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **The works have less descriptive copy.** Seven requested passages have been removed from the galleries and Observation Tower.
 - **The site description is now “You stop pushing. The piece pulls.”** It replaces the sentence about the work making suggestions of its own, and is short so that phone link previews are less likely to wrap it.
 - **The homepage link preview carries less text.** The share image drops the line “Engineered by force. Finished by instinct.” and its copper dash, with the headline and drawing left where they were. The site description drops “That’s the part I’m after.”
 - **The documentation reorg plan is closed.** The old project image note no longer loads on the live site. The two placeholders there still need their own fix.

@@ -131,7 +131,7 @@ export const steelAndStone = {
   slug: "stone-displays",
   title: "Steel and stone",
   category: "Furniture & display",
-  description: "Steel frames hold rough stone in a collection of low displays, wall shelves, stands and a table.",
+  description: "",
   layout: "wide",
   photos: [lead, ...details],
 } satisfies FeaturedWork;

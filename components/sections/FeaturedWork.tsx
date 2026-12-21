@@ -53,7 +53,7 @@ export function FeaturedWork({ work, detail = false }: { work: Work; detail?: bo
           <Heading className={`display ${styles.title}`} id={`${work.slug}-title`}>
             {work.title}
           </Heading>
-          <p className={styles.description}>{work.description}</p>
+          {work.description && <p className={styles.description}>{work.description}</p>}
           {!detail && (
             <Link href={`/work/${work.slug}`} className={`mono ${styles.link}`} aria-label={`View project: ${work.title}`}>
               View project <span aria-hidden="true">↗</span>

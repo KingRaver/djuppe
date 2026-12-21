@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   return {
     title: project.title,
     description: "year" in project
-      ? `${project.description} ${project.type} by Djuppe, ${project.year}.`
+      ? [project.description, `${project.type} by Djuppe, ${project.year}.`].filter(Boolean).join(" ")
       : project.description,
     alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
@@ -103,15 +103,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <div>Location<span>{project.location}</span></div>
           <div>Classification<span>{project.type}</span></div>
         </div>
-        <p className="project-page-note">{project.note}</p>
+        {project.note && <p className="project-page-note">{project.note}</p>}
       </header>
 
       <section className="project-lead-media" aria-label={`${project.title} overview`}>
         <ProjectMedia visual={project.images[0]} priority sizes="100vw" hideMark />
       </section>
 
-      <section className="project-story container" aria-labelledby="project-statement">
-        <h2 id="project-statement" className="project-story-intro">{project.description}</h2>
+      <section className="project-story container" aria-label={`${project.title} story`}>
+        {project.description && <h2 className="project-story-intro">{project.description}</h2>}
         <div className="project-story-body">
           {project.statement.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           {project.fabricationNotes && (
