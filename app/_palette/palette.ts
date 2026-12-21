@@ -60,20 +60,6 @@ export const forgeColors = {
   studioCeiling: "#222629",
 } as const;
 
-/** Stage lighting shared by both panel colors. The backdrop screens these lights over the panel. */
-const materialLighting = {
-  "--material-light-cutting": "radial-gradient(circle at 80% 45%, #566064, #101314 34%)",
-  "--material-light-folding": "linear-gradient(115deg, #0A0B0C 30%, #727778 50%, #121415 51%)",
-  "--material-light-welding": "radial-gradient(ellipse at 74% 48%, #7E5744, #30232D 20%, #101314 48%)",
-  "--material-light-grinding": "radial-gradient(circle at 72% 48%, #D9D4BC 0 1%, #AD572C 2%, #2A1A19 14%, #101314 42%)",
-  "--material-light-heating": "linear-gradient(100deg, #101314 54%, #516675 60%, #81586D 68%, #AE794E 74%, #121415 83%)",
-  "--material-light-joining": "radial-gradient(circle at 72% 45%, #8C9190, #262A2B 24%, #101314 52%)",
-  "--material-light-balancing": "linear-gradient(155deg, #111415 50%, #5D6262 50.2%, #0D0F10 53%)",
-  "--material-light-finishing": "radial-gradient(ellipse at 78% 50%, #D0D1CA, #4B5051 9%, #141718 37%, #101314 60%)",
-  "--material-light-rest": "radial-gradient(circle at 78% 45%, #2B3033, #101314 46%)",
-  "--material-specimen-shadow": "#000000",
-};
-
 export type ColorName = keyof typeof colors;
 export type Colors = Record<ColorName, string>;
 
@@ -243,6 +229,5 @@ export function paletteCss(palettes = createPalettes()) {
         ...Object.entries(surfaces).map(([surface, roles]) => rule(`${scope} [data-surface="${surface}"]`.trim(), roles)),
       ];
     })
-    .concat(rule(".material-section", materialLighting))
     .join("\n");
 }

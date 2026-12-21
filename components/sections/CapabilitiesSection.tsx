@@ -2,11 +2,11 @@ import { capabilities } from "@/data/capabilities";
 
 export function CapabilitiesSection() {
   return (
-    <section className="capabilities-section" data-surface="gallery" aria-labelledby="capabilities-title">
+    <section className="capabilities-section" data-surface="panel" aria-labelledby="capabilities-title">
       <div className="container-wide">
         <div className="capabilities-head">
           <div>
-            <p className="section-kicker">05 / Fields of practice</p>
+            <p className="section-kicker">01 / Fields of practice</p>
             <h2 id="capabilities-title" className="display">Workshop range.</h2>
           </div>
         </div>

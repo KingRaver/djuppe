@@ -10,8 +10,8 @@ const VARIANTS = {
   sc: { label: PALETTES.sc, palette: PALETTE_NAMES.sc },
   today: { label: "Today's site", palette: PALETTE_NAMES.bl },
 };
-const JUMPS = [["Home", "/"], ["Material Intelligence", "/#.material-section"], ["Process", "/#.process-section"],
-  ["About", "/#.about-section"], ["Capabilities", "/#.capabilities-section"], ["Contact", "/#.contact-section"],
+const JUMPS = [["Home", "/"], ["Capabilities", "/#.capabilities-section"], ["Process", "/#.process-section"],
+  ["About", "/#.about-section"], ["Contact", "/#.contact-section"],
   ["Editorial project", "/work/observation-tower"], ["Gallery", "/work/flowers"],
   ["Featured project", "/work/white-folded-sculpture"], ["404", "/work/does-not-exist"]];
 
