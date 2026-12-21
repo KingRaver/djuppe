@@ -73,7 +73,7 @@ export const workshopAndFabrication = {
   slug: "workshop-and-fabrication",
   title: "Workshop & fabrication",
   category: "Process",
-  description: "Folded sheets, drilled plates and nested boxes, photographed on the workbench and in daylight.",
+  description: "",
   layout: "portrait",
   photos: [lead, ...details],
 } satisfies FeaturedWork;

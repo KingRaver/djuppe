@@ -149,7 +149,7 @@ export default async function ProjectOpenGraphImage({ params }: { params: Promis
             >
               {project.title}
             </div>
-            <div style={{ display: "flex", alignItems: "center", marginTop: 26 }}>
+            {project.description && <div style={{ display: "flex", alignItems: "center", marginTop: 26 }}>
               <div
                 style={{
                   width: 72,
@@ -159,7 +159,7 @@ export default async function ProjectOpenGraphImage({ params }: { params: Promis
                 }}
               />
               <span style={{ fontSize: 20, color: brand.text, lineHeight: 1.35 }}>{project.description}</span>
-            </div>
+            </div>}
           </div>
 
           {/* Museum label */}

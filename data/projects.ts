@@ -52,8 +52,8 @@ export const projects: Project[] = [
     year: "2023",
     type: "Floating structure",
     location: "Crato, PT",
-    note: "Glass and timber on a moored pontoon, never entirely still.",
-    description: "A glazed lookout moored off the shore at Barragem das Nascentes, reached only by water.",
+    note: "",
+    description: "",
     statement: [
       "There is no high ground at the lagoon. A vantage over it has to be built, and building one on the water means giving up the idea that it will hold still. The tower is moored rather than founded, and it moves whenever the lake does.",
       "The structure is timber: splayed posts standing off a pontoon deck and braced back into it, carrying a glazed shaft the rest of the way up. A flared skirt of glass throws weather clear of the platform below. Nothing above the deck is solid except the frame, so for most of the day the tower reads as a line drawing of itself against the far shore, and after dark, with someone climbing inside it, as the only lit thing on the water.",
@@ -171,7 +171,7 @@ export const featuredWorks: FeaturedWork[] = [
   {
     slug: "white-folded-sculpture",
     title: "Sculpture & light",
-    description: "Shadow, glow and reflection, shaped by the room around each piece.",
+    description: "",
     category: "Sculpture",
     layout: "landscape",
     photos: [
@@ -222,7 +222,7 @@ export const featuredWorks: FeaturedWork[] = [
   {
     slug: "illuminated-lattice",
     title: "Structure & sound",
-    description: "Height, rhythm and resonance, shaped by the setting around each build.",
+    description: "",
     category: "Structure",
     layout: "portrait",
     photos: [

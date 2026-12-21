@@ -60,7 +60,7 @@ export const flowers = {
   slug: "flowers",
   title: "Flowers",
   category: "Installation",
-  description: "Red, white and clear petals, from the workbench to a terrace above the sea.",
+  description: "",
   layout: "landscape",
   linkLead: true,
   photos: [lead, ...details],

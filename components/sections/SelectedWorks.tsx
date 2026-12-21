@@ -27,11 +27,6 @@ export function SelectedWorks() {
                 <div className="project-feature-info">
                   <p className="mono">{observationTower.type}<br />{observationTower.location}</p>
                   <h3 className="project-title">{observationTower.title}</h3>
-                  <p>
-                    {observationTower.description}
-                    <br /><br />
-                    <span className="project-note">{observationTower.note}</span>
-                  </p>
                 </div>
               </Link>
             </article>
