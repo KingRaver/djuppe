@@ -29,9 +29,6 @@ export function ProcessSection() {
             <p className="section-kicker">03 / Process</p>
             <h2 id="process-title" className="display">Form is the last decision.</h2>
           </div>
-          <p>
-            The workshop does not move cleanly from idea to object. It measures, pushes, discovers the weak assumption, and returns with better information.
-          </p>
         </div>
 
         <div className="process-drawing" aria-hidden="true">

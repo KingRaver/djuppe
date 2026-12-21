@@ -71,7 +71,6 @@ export function Flowers() {
               <div className={`${gallery.wrap} ${styles.grid} ${styles.details}`}>
                 <div className={styles.title}>
                   <h2 id="details-title">{details.title}</h2>
-                  <p>Red, white and clear petals, layered around a small centre.</p>
                 </div>
                 {details.photos.map((photo, index) => frame(photo, sizes.details[index]))}
               </div>

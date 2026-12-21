@@ -36,7 +36,6 @@ export function SteelAndStone() {
             <div className={styles.aside}>
               <div>
                 <h2 id="displays-title">{displays.title}</h2>
-                <p>Each steel frame holds a rough block of stone. Objects and textiles rest on the thin plane above it.</p>
               </div>
               {frame(displays.photos[1], sizes.displays[1])}
             </div>
