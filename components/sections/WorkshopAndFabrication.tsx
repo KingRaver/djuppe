@@ -54,9 +54,6 @@ export function WorkshopAndFabrication() {
               <div className={`${gallery.wrap} ${styles.grid} ${styles[id]}`}>
                 <div className={styles.title}>
                   <h2 id={`${id}-title`}>{title}</h2>
-                  {id === "forming" && (
-                    <p>A stack of folded sheets on the bench. Held up to the light, a single piece shows the angle of each fold.</p>
-                  )}
                 </div>
                 {photos.map((photo, index) => frame(photo, sizes[id][index]))}
               </div>

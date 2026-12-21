@@ -9,7 +9,6 @@ export function CapabilitiesSection() {
             <p className="section-kicker">05 / Fields of practice</p>
             <h2 id="capabilities-title" className="display">Workshop range.</h2>
           </div>
-          <p>From first load path to final surface. The scale changes; the requirement for structural honesty does not.</p>
         </div>
         <div className="capability-list">
           {capabilities.map((capability) => (

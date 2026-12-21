@@ -40,7 +40,7 @@ export function SelectedWorks() {
               <div className="measured-copy" data-surface="panel">
                 <p className="section-kicker">Exposed site / sound</p>
                 <Link href={`/work/${quintaMiraRio.slug}`}><h3 className="project-title">{quintaMiraRio.title}</h3></Link>
-                <p>{quintaMiraRio.description}</p>
+                {quintaMiraRio.description && <p>{quintaMiraRio.description}</p>}
                 <div className="dimension-list mono">
                   <div><span>Object</span><span>{quintaMiraRio.number}</span></div>
                   <div><span>Year</span><span>{quintaMiraRio.year}</span></div>
