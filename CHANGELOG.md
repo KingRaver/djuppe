@@ -20,6 +20,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **Workshop range replaces Material Intelligence on the homepage.** It follows Selected Work on the panel color, slate in Blue & Limestone and blue in Slate & Chalk. The eight material stages and their specimen are gone, and the homepage sections are numbered 01 to 04.
 - **The homepage and project pages carry less copy.** Six passages were removed from the galleries, Quinta Mira Rio, Process and Fields of practice.
 - **The works have less descriptive copy.** Seven requested passages have been removed from the galleries and Observation Tower.
 - **The site description is now “You stop pushing. The piece pulls.”** It replaces the sentence about the work making suggestions of its own, and is short so that phone link previews are less likely to wrap it.

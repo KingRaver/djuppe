@@ -868,165 +868,11 @@ html[data-palette="slate-chalk"] .palette-switch [data-name="slate-chalk"] i {
   letter-spacing: 0.08em;
 }
 
-.material-section {
-  position: relative;
-  min-height: 100svh;
-  padding: clamp(7rem, 12vw, 12rem) 0;
-  overflow: hidden;
-}
-
-/* The stage light is laid over the panel color. */
-.material-backdrop {
-  position: absolute;
-  inset: 0;
-  mix-blend-mode: screen;
-  opacity: 0.8;
-  transition: background 700ms cubic-bezier(.16, 1, .3, 1);
-}
-
-.material-section[data-stage="0"] .material-backdrop { background: var(--material-light-cutting); }
-.material-section[data-stage="1"] .material-backdrop { background: var(--material-light-folding); }
-.material-section[data-stage="2"] .material-backdrop { background: var(--material-light-welding); }
-.material-section[data-stage="3"] .material-backdrop { background: var(--material-light-grinding); }
-.material-section[data-stage="4"] .material-backdrop { background: var(--material-light-heating); }
-.material-section[data-stage="5"] .material-backdrop { background: var(--material-light-joining); }
-.material-section[data-stage="6"] .material-backdrop { background: var(--material-light-balancing); }
-.material-section[data-stage="7"] .material-backdrop { background: var(--material-light-finishing); }
-
-.material-layout {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 6vw;
-  align-items: start;
-}
-
-.material-heading {
-  position: sticky;
-  top: 110px;
-}
-
-.material-heading h2 {
-  margin: 2.5rem 0 0;
-  max-width: 8ch;
-  font-size: clamp(5rem, 10vw, 11rem);
-}
-
-.material-specimen {
-  position: relative;
-  height: 42vh;
-  min-height: 360px;
-  margin: 7rem 0 3rem;
-}
-
-.specimen-ring {
-  position: absolute;
-  inset: 8% 12%;
-  border: clamp(28px, 5vw, 68px) solid color-mix(in srgb, var(--surface-text) 30%, transparent);
-  border-top-color: color-mix(in srgb, var(--surface-text) 68%, transparent);
-  border-radius: 50%;
-  box-shadow: inset 30px 20px 50px var(--material-specimen-shadow), 20px 40px 100px var(--material-specimen-shadow);
-  transform: perspective(700px) rotateX(63deg) rotateZ(-22deg);
-  transition: transform 900ms cubic-bezier(.16, 1, .3, 1), border-color 600ms ease;
-}
-
-.material-section[data-stage="4"] .specimen-ring {
-  border-top-color: var(--palette-glow);
-  border-right-color: var(--palette-cool);
-  transform: perspective(700px) rotateX(58deg) rotateZ(14deg) scale(1.08);
-}
-
-/* The badge is white over a photograph. On a surface, here and on the stand-in for a missing
-   photograph, it takes the surface's roles instead. */
-.project-media:not(.is-photographic) .media-mark,
-.material-specimen .media-mark {
+/* The badge is white over a photograph. On the stand-in for a missing photograph, it takes the
+   surface's roles instead. */
+.project-media:not(.is-photographic) .media-mark {
   border-color: var(--surface-control-border);
   color: var(--surface-muted);
-}
-
-.specimen-axis-x,
-.specimen-axis-y {
-  position: absolute;
-  background: var(--surface-separator);
-}
-
-.specimen-axis-x { top: 50%; left: 0; width: 100%; height: 1px; }
-.specimen-axis-y { top: 0; left: 50%; width: 1px; height: 100%; }
-
-.material-stages {
-  position: relative;
-  margin-top: 18vh;
-}
-
-/* The stage light swings from nothing to near-white; this keeps the reading column
-   on a known surface instead of letting contrast follow the gradient. */
-.material-stages::before {
-  position: absolute;
-  z-index: -1;
-  inset: -5vh -6vw;
-  content: "";
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in srgb, var(--surface-bg) 90%, transparent) 9%,
-    color-mix(in srgb, var(--surface-bg) 90%, transparent) 91%,
-    transparent
-  );
-}
-
-/* Inactive stages are colour-stepped rather than opacity-dimmed: the old 0.38 opacity
-   put body copy at roughly 2:1 against the section background. */
-.material-stage {
-  display: grid;
-  grid-template-columns: 58px 1fr;
-  gap: 1.5rem;
-  min-height: 25vh;
-  padding: 1.6rem 0;
-  border-top: 1px solid var(--surface-separator);
-  transition: border-color 350ms ease, transform 600ms cubic-bezier(.16, 1, .3, 1);
-}
-
-.material-stage.is-active {
-  border-top-color: var(--surface-active-rule);
-  transform: translateX(-16px);
-}
-
-.material-stage-index {
-  color: var(--surface-muted);
-  transition: color 350ms ease;
-}
-
-.material-stage.is-active .material-stage-index {
-  color: var(--surface-active-accent);
-}
-
-.material-stage h3 {
-  margin: 0;
-  color: var(--surface-muted);
-  font-family: var(--display);
-  font-size: clamp(3rem, 6vw, 6rem);
-  font-weight: 580;
-  letter-spacing: -0.03em;
-  line-height: 0.9;
-  text-transform: uppercase;
-  transition: color 350ms ease;
-}
-
-.material-stage.is-active h3 {
-  color: var(--surface-active-text);
-}
-
-.material-stage p {
-  max-width: 40ch;
-  color: var(--surface-muted);
-  line-height: 1.65;
-  transition: color 350ms ease;
-}
-
-.material-stage.is-active p {
-  color: var(--surface-active-text);
 }
 
 .process-section {
@@ -1705,24 +1551,6 @@ html[data-palette="slate-chalk"] .palette-switch [data-name="slate-chalk"] i {
     grid-template-columns: 1fr;
   }
 
-  .material-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .material-heading {
-    position: relative;
-    top: auto;
-  }
-
-  .material-specimen {
-    height: 34vh;
-    margin-top: 3rem;
-  }
-
-  .material-stages {
-    margin-top: 2rem;
-  }
-
   .process-steps {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -1787,7 +1615,6 @@ html[data-palette="slate-chalk"] .palette-switch [data-name="slate-chalk"] i {
   }
 
   .works-header h2,
-  .material-heading h2,
   .process-header h2,
   .about-copy h2,
   .capabilities-head h2 {
@@ -1808,10 +1635,6 @@ html[data-palette="slate-chalk"] .palette-switch [data-name="slate-chalk"] i {
 
   .works-index-list a span:last-child {
     display: none;
-  }
-
-  .material-stage {
-    min-height: 32vh;
   }
 
   .process-drawing {
@@ -1906,20 +1729,4 @@ html[data-palette="slate-chalk"] .palette-switch [data-name="slate-chalk"] i {
 
   .hero-scene .hero-still { opacity: 1 !important; transition-property: none !important; }
   .hero-live { visibility: hidden; }
-
-  /* With transitions collapsed, the scroll-driven backdrop and specimen would hard-cut
-     between eight states on the way down the section. Hold them still instead. */
-  .material-section .material-backdrop {
-    background: var(--material-light-rest) !important;
-  }
-
-  .material-section .specimen-ring {
-    transform: perspective(700px) rotateX(63deg) rotateZ(-22deg) !important;
-    border-top-color: color-mix(in srgb, var(--surface-text) 68%, transparent) !important;
-    border-right-color: color-mix(in srgb, var(--surface-text) 30%, transparent) !important;
-  }
-
-  .material-stage.is-active {
-    transform: none;
-  }
 }

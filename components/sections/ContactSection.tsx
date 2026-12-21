@@ -5,7 +5,7 @@ export function ContactSection() {
   return (
     <section id="contact" className="contact-section" data-surface="contact" aria-labelledby="contact-title">
       <div className="contact-content container-wide">
-        <p className="section-kicker">06 / Start a conversation</p>
+        <p className="section-kicker">04 / Start a conversation</p>
         <h2 id="contact-title" className="contact-heading display">
           Bring a drawing, a problem, or something that should not yet exist.
         </h2>

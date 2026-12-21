@@ -27,10 +27,9 @@ const ROLES = [
   [".hero", "hero"],
   [".works", "gallery"],
   [".measured-copy", "panel"],
-  [".material-section", "panel"],
   [".process-section", "process"],
   [".about-section", "about"],
-  [".capabilities-section", "gallery"],
+  [".capabilities-section", "panel"],
   [".contact-section", "contact"],
   [".mobile-menu", "gallery"],
   [".not-found", "hero"],
@@ -104,8 +103,8 @@ async function colors(browser) {
         }
         // The header takes the pair of whatever is under it once the page scrolls (A26).
         if (await page.locator("header.nav").count()) {
-          const stops = route === "/" ? ["#work", ".works", ".material-section", "#process", "#about",
-            ".capabilities-section", "#contact"] : [null];
+          const stops = route === "/" ? ["#work", ".works", ".capabilities-section", "#process",
+            "#about", "#contact"] : [null];
           for (const stop of stops) {
             await page.evaluate((selector) => {
               const el = selector && document.querySelector(selector);

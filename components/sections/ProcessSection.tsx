@@ -26,7 +26,7 @@ export function ProcessSection() {
       <div className="container-wide">
         <div className="process-header">
           <div>
-            <p className="section-kicker">03 / Process</p>
+            <p className="section-kicker">02 / Process</p>
             <h2 id="process-title" className="display">Form is the last decision.</h2>
           </div>
         </div>

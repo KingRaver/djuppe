@@ -18,7 +18,7 @@ export function AboutSection() {
           </div>
         </Reveal>
         <div className="about-copy">
-          <p className="section-kicker">04 / Djuppe</p>
+          <p className="section-kicker">03 / Djuppe</p>
           <h2 id="about-title" className="display">The hand knows what the drawing cannot.</h2>
           {site.biography.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>

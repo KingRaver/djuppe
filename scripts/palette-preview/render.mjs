@@ -56,7 +56,7 @@ function audit() {
     const color = rgba(style.color);
     if (color[3] === 0) continue;
     const layers = [];
-    let art = Boolean(el.closest(".hero,.material-section,.contact-section"));
+    let art = Boolean(el.closest(".hero,.contact-section"));
     // The contact link fills from a pseudo-element on hover and focus.
     const filled = el.closest(".contact-link:is(:hover,:focus-visible)");
     if (filled) layers.push(rgba(getComputedStyle(filled, "::before").backgroundColor));
@@ -177,16 +177,9 @@ async function states(page, route, palette, width, template) {
       await settle(page, 900);
     }
     if (width === 320) return;
-    for (const [name, selector] of [["work", "#work"], ["archive", ".works"], ["material", ".material-section"],
+    for (const [name, selector] of [["work", "#work"], ["archive", ".works"],
       ["process", "#process"], ["about", "#about"], ["capabilities", ".capabilities-section"], ["contact", "#contact"]]) {
       await step(`header-over-${name}`, () => jumpTo(page, selector, 2));
-    }
-    for (let i = 0; i < 8; i++) {
-      await step(`material-stage-${i + 1}`, async () => {
-        const stage = page.locator(".material-stage").nth(i);
-        await stage.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.55, behavior: "instant" }));
-        await stage.hover();
-      });
     }
     await step("process-active", async () => {
       await jumpTo(page, ".process-drawing", -90);
